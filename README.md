@@ -256,6 +256,18 @@ to the timeline only once it ships, and every item must match the project's own 
 
 The home page also has a "On this page" bar that stays hidden over the hero and appears on scroll (`assets/js/home-nav.js`, `data-home-subnav`).
 
+## Install page from the AI-KIDO build
+
+`install.html` and `fr/install.html` take their version, catalog counts, Node baseline, distribution count and table from a built AI-KIDO package; editorial text stays in the pages and in `content/install-hosts.json` (one EN/FR entry per package, required for every package of the catalog).
+
+```bash
+node ../ai-kido/distribution/scripts/build.mjs --out <pk> --revision <commit>
+node scripts/build-install.mjs check --package <pk>/claude-code    # pages up to date?
+node scripts/build-install.mjs update --package <pk>/claude-code   # only for a published release
+```
+
+Without `--package`, `check` only validates the markers (`data-aikido="…"`) and host texts.
+
 ## Working directory
 
 `workspace/` is listed in `.gitignore`. It is never committed nor published.
