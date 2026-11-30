@@ -152,31 +152,31 @@
             <span class="tag">Roles &amp; agents</span>
             <h3>Give your AI the right expertise</h3>
             <p>Create an expert persona or a technical agent with a defined role, scope and instructions. Extend your team of agents when a new need appears.</p>
-            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/create-persona.md"><code>/create-persona</code></a>
+            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/create-persona.md"><code>/create-persona</code></a>
           </article>
           <article class="card" id="commands">
             <span class="ico"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg></span>
             <span class="tag">Commands</span>
             <h3>Turn recurring work into a workflow</h3>
             <p>Create a guided command, check for duplicates and integrate relevant agents and best practices. Make the steps explicit and reusable.</p>
-            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/create-command.md"><code>/create-command</code></a>
+            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/create-command.md"><code>/create-command</code></a>
             <p>To chain steps between agents and people, describe a workflow with <code>/workflow-new</code>: it is validated and simulated before any agent runs it.</p>
-            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/workflow-new.md"><code>/workflow-new</code></a>
+            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/workflow-new.md"><code>/workflow-new</code></a>
           </article>
           <article class="card" id="skills">
             <span class="ico"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span>
             <span class="tag">Skills &amp; tools</span>
             <h3>Package your team's know-how</h3>
             <p>Create or extend a skill with instructions, metadata and optional scripts or resources. Give your agents reusable capabilities instead of repeating every instruction.</p>
-            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/create-skill.md"><code>/create-skill</code></a>
-            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/skill-manage.md"><code>/skill-manage</code> — search, install and update skills →</a>
+            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/create-skill.md"><code>/create-skill</code></a>
+            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/skill-manage.md"><code>/skill-manage</code> — search, install and update skills →</a>
           </article>
           <article class="card" id="compilation">
             <span class="ico"><svg class="icon" aria-hidden="true"><use href="#code"/></svg></span>
             <span class="tag">Composition</span>
             <h3>Build an agent from a real need</h3>
             <p>Compile a specialized agent from an existing agent, a command, a use case or a manual configuration. Build on your knowledge base rather than a blank prompt.</p>
-            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/compile-agent-from-use.md"><code>/compile-agent-from-use</code></a>
+            <a class="harness-command" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/compile-agent-from-use.md"><code>/compile-agent-from-use</code></a>
           </article>
         </div>
       </div>
@@ -214,7 +214,7 @@
         <img class="banner-img" src="assets/images/pages/harness-evolve.webp" alt="" width="1344" height="576" loading="lazy" decoding="async">
         <div class="harness-evolution">
           <h3>Optimize commands without changing their purpose</h3>
-          <p><a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/optimize-command-with-aikido-agents.md"><code>/optimize-command-with-aikido-agents</code></a> replaces repetitive command steps with specialist agents without changing the workflow. Verify the behavior on your own cases.</p>
+          <p><a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/optimize-command-with-aikido-agents.md"><code>/optimize-command-with-aikido-agents</code></a> replaces repetitive command steps with specialist agents without changing the workflow. Verify the behavior on your own cases.</p>
         </div>
         <p class="note">Executable tools connect through your assistant or <a href="kimono.html">MCP, including Kimono RAG MCP</a>; creating a skill does not connect a service by itself. The <a href="index.html#agents">maintenance agents</a> keep the base organized; your team approves domain results.</p>
       </div>
@@ -265,7 +265,7 @@
             <img class="kido-img" src="assets/images/pages/det-p2-executes.webp" width="512" height="512" loading="lazy" decoding="async" alt="Kido the small robot steps forward and rests a hand on a golden button on a wooden console">
             <span class="tag">Principle 2</span>
             <h3>The tool executes</h3>
-            <p>Anything with an exact answer runs in a script. By default AI-KIDO writes it in Node.js 24+ (<code>.mjs</code>), with no dependency, one JSON object on output and tests run by <code>node --test</code>. See the <a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/system/Skills.md#default-tooling-standard-nodejs">tooling standard</a>.</p>
+            <p>Anything with an exact answer runs in a script. By default AI-KIDO writes it in Node.js 24+ (<code>.mjs</code>), with no dependency, one JSON object on output and tests run by <code>node --test</code>. See the <a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/system/Skills.md#default-tooling-standard-nodejs">tooling standard</a>.</p>
           </article>
           <article class="card">
             <img class="kido-img" src="assets/images/pages/det-p3-cheapest.webp" width="512" height="512" loading="lazy" decoding="async" alt="Kido the small robot hops up onto the first golden step of a wooden staircase and waves">
@@ -287,19 +287,19 @@
           <table class="data">
             <thead><tr><th scope="col">Task</th><th scope="col">Done by a script</th><th scope="col">Left to the model</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Create a skill<br><a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/create-skill.md"><code>/create-skill</code></a>, <a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/skill-manage.md"><code>/skill-manage</code></a></th><td>The skill's own tools are Node.js scripts with tests. Planning is kept apart from approved writes.</td><td>Understand the need and write the instructions the skill gives to agents.</td></tr>
-              <tr><th scope="row">Create an agent<br><a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/create-persona.md"><code>/create-persona</code></a>, <a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/compile-agent-from-use.md"><code>/compile-agent-from-use</code></a></th><td>Once the agent exists, host-sync finds the assistants installed on the machine (by looking at the PATH and the editor extensions, without launching anything) and makes the new agent available in each of them.</td><td>Define the role, the scope and the instructions with you.</td></tr>
-              <tr><th scope="row">Validate a search or analysis plan<br><a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/validate-search-plan.md"><code>/validate-search-plan</code></a></th><td>Checks the header, sections and regular expressions and prints a score.</td><td>Decide how to fix the points flagged.</td></tr>
-              <tr><th scope="row">Download a site as Markdown<br><a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/system/web/commands/download-site.md"><code>/download-site</code></a></th><td>Downloads, converts, refuses to overwrite existing files and publishes nothing if one conversion fails.</td><td>Choose the site and the depth, then use the content.</td></tr>
-              <tr><th scope="row">Test a workflow<br><a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/workflow-test.md"><code>/workflow-test</code></a></th><td>Validates the workflow, walks every path with stub agents up to the loop bound and reports uncovered states and stuck paths.</td><td>Describe the steps and decide what to change when a path fails.</td></tr>
-              <tr><th scope="row">Check dependencies<br><a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/aikido-deps-check.md"><code>/aikido-deps-check</code></a></th><td>Reads the manifests, queries the registries and lists each outdated or nonexistent version with the file that declares it.</td><td>Decide which updates to make and run the tests.</td></tr>
+              <tr><th scope="row">Create a skill<br><a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/create-skill.md"><code>/create-skill</code></a>, <a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/skill-manage.md"><code>/skill-manage</code></a></th><td>The skill's own tools are Node.js scripts with tests. Planning is kept apart from approved writes.</td><td>Understand the need and write the instructions the skill gives to agents.</td></tr>
+              <tr><th scope="row">Create an agent<br><a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/create-persona.md"><code>/create-persona</code></a>, <a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/compile-agent-from-use.md"><code>/compile-agent-from-use</code></a></th><td>Once the agent exists, host-sync finds the assistants installed on the machine (by looking at the PATH and the editor extensions, without launching anything) and makes the new agent available in each of them.</td><td>Define the role, the scope and the instructions with you.</td></tr>
+              <tr><th scope="row">Validate a search or analysis plan<br><a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/validate-search-plan.md"><code>/validate-search-plan</code></a></th><td>Checks the header, sections and regular expressions and prints a score.</td><td>Decide how to fix the points flagged.</td></tr>
+              <tr><th scope="row">Download a site as Markdown<br><a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/system/web/commands/download-site.md"><code>/download-site</code></a></th><td>Downloads, converts, refuses to overwrite existing files and publishes nothing if one conversion fails.</td><td>Choose the site and the depth, then use the content.</td></tr>
+              <tr><th scope="row">Test a workflow<br><a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/workflow-test.md"><code>/workflow-test</code></a></th><td>Validates the workflow, walks every path with stub agents up to the loop bound and reports uncovered states and stuck paths.</td><td>Describe the steps and decide what to change when a path fails.</td></tr>
+              <tr><th scope="row">Check dependencies<br><a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/aikido-deps-check.md"><code>/aikido-deps-check</code></a></th><td>Reads the manifests, queries the registries and lists each outdated or nonexistent version with the file that declares it.</td><td>Decide which updates to make and run the tests.</td></tr>
               <tr><th scope="row">Exchange between agents</th><td>The orchestrator checks every request and every result against a JSON contract before using it.</td><td>Decide the plan and judge the content of the results.</td></tr>
             </tbody>
           </table>
         </div>
 
         <h3 class="harness-components-title">Refactoring agents: build the tool, then run it</h3>
-        <p>Changing a name across 200 files is the textbook case for burning tokens. The AI-KIDO <a href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/agents/agent-aikido-refactoring.md">refactoring agent</a> follows a rule: compare the routes before touching anything, then take the cheapest deterministic one.</p>
+        <p>Changing a name across 200 files is the textbook case for burning tokens. The AI-KIDO <a href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/agents/agent-aikido-refactoring.md">refactoring agent</a> follows a rule: compare the routes before touching anything, then take the cheapest deterministic one.</p>
         <div class="table-wrap" role="region" aria-label="Refactoring routes from cheapest to most expensive" tabindex="0">
           <table class="data">
             <thead><tr><th scope="col">Route</th><th scope="col">Use it when</th></tr></thead>
@@ -320,7 +320,7 @@
           <p>That split keeps the model's tokens for what needs them, and gives your team results it can trust and check.</p>
         </div>
         <div class="btn-row">
-          <a class="btn primary" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/agents/agent-aikido-refactoring.md">Read the refactoring agent</a>
+          <a class="btn primary" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/agents/agent-aikido-refactoring.md">Read the refactoring agent</a>
           <a class="btn" href="local-designer.html">Discover Local Designer</a>
           <a class="btn" href="kimono.html#performance">See the Kimono RAG MCP measurements</a>
         </div>

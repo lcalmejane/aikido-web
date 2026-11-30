@@ -298,10 +298,10 @@
         <div class="caps" aria-label="Compteurs de la boîte à outils publiée">
           <div><span class="big">44</span><h3>Commandes</h3></div>
           <div><span class="big">16</span><h3>Agents internes</h3></div>
-          <div><span class="big">11</span><h3>Skills système</h3></div>
+          <div><span class="big">13</span><h3>Skills système</h3></div>
           <div><span class="big">9</span><h3>Distributions</h3></div>
         </div>
-        <p class="sub">Inclus dans <a href="https://github.com/lcalmejane/aikido/blob/1.5.5/distribution/catalog.json">le catalogue publié en 1.5.5</a>. Les personas du projet et les skills additionnels installés prolongent ce socle.</p>
+        <p class="sub">Inclus dans <a href="https://github.com/lcalmejane/aikido/blob/1.6.0/distribution/catalog.json">le catalogue publié en 1.6.0</a>. Les personas du projet et les skills additionnels installés prolongent ce socle.</p>
         <div class="caps">
           <div><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><h3>Un contexte persistant</h3><p>Une Memory Bank hiérarchique qui garde les connaissances de votre projet disponibles d'une session à l'autre.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#search"/></svg><h3>Tout retrouver</h3><p>Explorez la documentation, le code source, ou les deux en parallèle, avec des plans de recherche adaptés à votre stack.</p></div>
@@ -314,7 +314,7 @@
           <div><svg class="icon" aria-hidden="true"><use href="#play"/></svg><h3>Tester un workflow avant qu’il tourne</h3><p>Décrivez les étapes avec vos mots, simulez chaque chemin avec des agents bouchons et modifiez une étape par un diff que vous approuvez.</p><a href="news/version-1-5-5.html">Voir la version 1.5.5 →</a></div>
           <div><svg class="icon" aria-hidden="true"><use href="#check"/></svg><h3>Relire sur preuves</h3><p><code>/aikido-review</code> ne garde que les remarques appuyées par un scénario concret et la plus petite correction, sans rien modifier.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg><h3>Garder les dépendances à jour</h3><p><code>aikido deps</code> signale les versions dépassées ou inexistantes dans npm, Cargo, Docker et GitHub.</p></div>
-          <div><svg class="icon" aria-hidden="true"><use href="#link"/></svg><h3>Se branche sur vos outils IA</h3><p>Construit sur les standards AGENTS.md et Skills : Claude Code, Claude Cowork, GitHub Copilot, VS Code, Codex, Kiro, Zoo Code, Roo Code, Antigravity et plus.</p><a href="install.html">Choisir son installation →</a></div>
+          <div><svg class="icon" aria-hidden="true"><use href="#link"/></svg><h3>Se branche sur vos outils IA</h3><p>Construit sur les standards AGENTS.md et Skills : Claude Code, Claude Cowork, GitHub Copilot, VS Code, Codex, Kiro, Zoo Code, Antigravity, Devin, Cursor, OpenCode et plus.</p><a href="install.html">Choisir son installation →</a></div>
         </div>
       </div>
     </section>
@@ -378,8 +378,8 @@
         <div>
           <span class="eyebrow">Une Memory Bank qui s'entretient toute seule</span>
           <h2>Un point d'entrée. Des agents qui la gardent en forme.</h2>
-          <p class="sub">Le point d'entrée unique est <code>prompts/index.md</code>. Les points durs (<code>hard_points</code>) font autorité, puis viennent les Truth Tables (<code>gen</code>).</p>
-          <pre class="tree"><code>prompts/
+          <p class="sub">Le point d'entrée unique est <code>.aikido/index.md</code>. Les points durs (<code>hard_points</code>) font autorité, puis viennent les Truth Tables (<code>gen</code>).</p>
+          <pre class="tree"><code>.aikido/
 ├── index.md            # point d'entrée unique
 ├── hard_points/        # vérités immuables (priorité absolue)
 │   ├── agents/  commands/  system/  ...

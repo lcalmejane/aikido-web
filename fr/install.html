@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Distributions et installation – AI-KIDO</title>
-  <meta name="description" data-aikido="description" content="Tout ce qu'offre AI-KIDO et comment l'installer : neuf distributions pour Claude Code, Claude Cowork, GitHub Copilot, VS Code, Codex, Kiro, Zoo Code, Roo Code et Antigravity, avec mises à jour, désinstallation et skills installables.">
+  <meta name="description" data-aikido="description" content="Tout ce qu'offre AI-KIDO et comment l'installer : seize distributions pour Claude Code, Claude Cowork, VS Code, GitHub Copilot, Codex, Kiro, Zoo Code, Devin, Cursor, OpenCode, Hermes, Pi, AWS Transform, Amazon Q, Antigravity et Microsoft Copilot Cowork, avec mises à jour, désinstallation et skills installables.">
   <meta property="og:title" content="Une base de connaissance, tous les assistants – AI-KIDO">
-  <meta property="og:description" data-aikido="og-description" content="Découvrez le contenu de la Memory Bank AI-KIDO, les neuf distributions et comment les installer, les mettre à jour ou les retirer.">
+  <meta property="og:description" data-aikido="og-description" content="Découvrez le contenu de la Memory Bank AI-KIDO, les seize distributions et comment les installer, les mettre à jour ou les retirer.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
@@ -114,11 +114,11 @@
     <section id="content" class="alt">
       <div class="container">
         <h2>Ce que la base de connaissance vous apporte</h2>
-        <p class="sub">Le <a href="https://github.com/lcalmejane/aikido/blob/1.5.5/distribution/catalog.json">catalogue publié en <span data-aikido="version">1.5.5</span></a> comprend <span data-aikido="commands">44</span> commandes, <span data-aikido="agents">16</span> agents internes et <span data-aikido="skills">11</span> skills système, proposés dans <span data-aikido="hosts">9</span> distributions. Le même socle est adapté au format de chaque assistant ; les personas du projet et les skills additionnels installés s’y ajoutent, sans être inclus dans ces compteurs.</p>
+        <p class="sub">Le <a href="https://github.com/lcalmejane/aikido/blob/1.6.0/distribution/catalog.json">catalogue publié en <span data-aikido="version">1.6.0</span></a> comprend <span data-aikido="commands">44</span> commandes, <span data-aikido="agents">16</span> agents internes et <span data-aikido="skills">13</span> skills système, proposés dans <span data-aikido="hosts">16</span> distributions. Le même socle est adapté au format de chaque assistant ; les personas du projet et les skills additionnels installés s’y ajoutent, sans être inclus dans ces compteurs.</p>
         <div class="grid cols-3">
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg></span><h3><span data-aikido="commands">44</span> commandes</h3><p>Initialiser la Memory Bank, analyser un projet, gérer tâches et workflows, créer personas, commandes et skills.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#users"/></svg></span>          <h3><span data-aikido="agents">16</span> agents internes</h3><p>Vérité, RACI, validation, exploration, index, plus un orchestrateur qui s'adapte à votre assistant.</p></article>
-          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><h3><span data-aikido="skills">11</span> skills système</h3>          <p>Analyse, mises à jour, orchestration, refactoring, recherche, structure, task store, tâches, workflows, contrôle des dépendances et outils web.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><h3><span data-aikido="skills">13</span> skills système</h3>          <p>Analyse, mises à jour, orchestration, refactoring, recherche, structure, task store, tâches, workflows, contrôle des dépendances et outils web.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></span><h3>Points durs</h3><p>Des règles immuables qui gardent la Memory Bank structurée, traçable et légère pour un LLM.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></span><h3>Installation relisible</h3><p>Rien n'est écrit en silence : un plan liste chaque fichier, vous confirmez, vous relisez.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg></span><h3>Mise à jour et retrait</h3><p>Mettez à jour, migrez ou retirez l'intégration, sans toucher à la connaissance du projet.</p></article>
@@ -128,7 +128,7 @@
 
     <section id="distributions">
       <div class="container">
-        <h2><span data-aikido="hosts-word">Neuf</span> distributions</h2>
+        <h2><span data-aikido="hosts-word">Seize</span> distributions</h2>
         <p class="sub">Chaque paquet est généré depuis la même source et publié sous un tag de version immuable.</p>
         <div class="table-wrap" role="region" aria-label="Distributions AI-KIDO" tabindex="0">
           <table class="data">
@@ -142,37 +142,44 @@
               <tr><th scope="row">Codex CLI et IDE</th><td><code>codex</code></td><td>Skills, agents personnalisés et instructions de projet dans l'espace de travail</td></tr>
               <tr><th scope="row">Kiro CLI</th><td><code>kiro-cli</code></td><td>Skills, commandes slash, agents et instructions de projet dans l'espace de travail</td></tr>
               <tr><th scope="row">Zoo Code</th><td><code>zoo-code</code></td><td>Commandes slash, modes personnalisés et instructions de projet dans l'espace de travail</td></tr>
-              <tr><th scope="row">Roo Code</th><td><code>roo-code-legacy</code></td><td>Commandes slash, modes personnalisés et instructions de projet dans l'espace de travail</td></tr>
+              <tr><th scope="row">Devin Desktop (Windsurf), CLI, Cloud</th><td><code>devin</code></td><td>Skills de workspace, sous-agents et instructions de projet</td></tr>
+              <tr><th scope="row">Cursor (Grok Build)</th><td><code>cursor</code></td><td>Skills de workspace, sous-agents et instructions de projet</td></tr>
+              <tr><th scope="row">OpenCode</th><td><code>opencode</code></td><td>Commandes slash, Skills, agents et instructions de projet</td></tr>
+              <tr><th scope="row">Hermes Agent</th><td><code>hermes</code></td><td>Skills de workspace, aussi disponibles en commandes slash</td></tr>
+              <tr><th scope="row">Pi Coding Agent</th><td><code>pi</code></td><td>Commandes slash, Skills et instructions de projet</td></tr>
+              <tr><th scope="row">AWS Transform custom</th><td><code>atx</code></td><td>Skills pour les transformations de code</td></tr>
+              <tr><th scope="row">Amazon Q Developer</th><td><code>amazon-q</code></td><td>Règle de projet qui mène à la Memory Bank</td></tr>
               <tr><th scope="row">Google Antigravity</th><td><code>antigravity</code></td><td>Skills, agents et instructions de projet dans l'espace de travail</td></tr>
+              <tr><th scope="row">Microsoft Copilot Cowork</th><td><code>copilot-cowork</code></td><td>Skills ajoutés un par un, commandes regroupées en Skills</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Plugin (Claude Code, Cowork, VS Code) : une installation pour votre compte. Espace de travail (Copilot, Codex, Kiro, Zoo, Roo, Antigravity) : des fichiers relus dans chaque projet.</p>
+        <p>Plugin (Claude Code, Cowork, VS Code) : une installation pour votre compte. Espace de travail (Copilot, Codex, Kiro, Zoo, Antigravity, Devin, Cursor, OpenCode, Hermes, Pi) : des fichiers relus dans chaque projet.</p>
       </div>
     </section>
 
     <section id="install" class="alt">
       <div class="container">
         <h2>Installer en trois étapes</h2>
-        <p class="sub">Version stable : <strong><span data-aikido="version">1.5.5</span></strong>. Le paquet npm public <a href="https://www.npmjs.com/package/@aikido-method/cli"><code>@aikido-method/cli</code></a> regroupe les <span data-aikido="hosts-word">neuf</span> distributions. Prérequis : Node.js <span data-aikido="node">24</span> ou supérieur et npm.</p>
+        <p class="sub">Version stable : <strong><span data-aikido="version">1.6.0</span></strong>. Le paquet npm public <a href="https://www.npmjs.com/package/@aikido-method/cli"><code>@aikido-method/cli</code></a> regroupe les <span data-aikido="hosts-word">seize</span> distributions. Prérequis : Node.js <span data-aikido="node">24</span> ou supérieur et npm.</p>
         <div class="grid cols-3">
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#download"/></svg></span><span class="tag">1</span><h3>Détecter vos assistants</h3><p>Lancez le CLI npm dans votre projet. Il détecte les assistants installés et sélectionne leurs intégrations.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#list"/></svg></span><span class="tag">2</span><h3>Relire le plan</h3><p>Choisissez <code>STANDARD</code>, <code>LIGHT</code> ou <code>UNSET</code> comme point d'entrée et prévisualisez les fichiers à installer.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span><span class="tag">3</span><h3>Appliquer et initialiser</h3><p>Confirmez avec <code>--yes</code>, puis lancez <code>/init-aikido</code> dans votre assistant pour démarrer votre Memory Bank.</p></article>
         </div>
         <pre><code># Depuis le dossier de votre projet
-npx @aikido-method/cli@1.5.5 detect
+npx @aikido-method/cli@1.6.0 detect
 
 # Prévisualiser les fichiers sans les écrire
-npx @aikido-method/cli@1.5.5 init --mode STANDARD
+npx @aikido-method/cli@1.6.0 init --mode STANDARD
 
 # Appliquer l'installation relue
-npx @aikido-method/cli@1.5.5 init --mode STANDARD --yes</code></pre>
+npx @aikido-method/cli@1.6.0 init --mode STANDARD --yes</code></pre>
         <p><code>npx</code> télécharge et lance le CLI public ; aucun compte npm ni token de publication n'est nécessaire. Utilisez <code>--root /chemin/du/projet</code> pour cibler un autre dossier, ou <code>--host codex</code> pour choisir un assistant principal. La connaissance du projet reste locale ; le CLI installé fonctionne hors ligne.</p>
         <h3>Installer depuis une distribution Git épinglée</h3>
         <p>Vous pouvez aussi cloner la version et choisir le dossier du paquet dans le tableau ci-dessus. Cette méthode applique le plan exact par son identifiant.</p>
         <pre><code># 1. Récupérer le paquet
-git clone --depth 1 --branch aikido-dist-v1.5.5 \
+git clone --depth 1 --branch aikido-dist-v1.6.0 \
   https://github.com/lcalmejane/aikido.git aikido-dist
 
 # 2. Prévisualiser ce qui sera installé dans votre projet
@@ -185,23 +192,23 @@ node aikido-dist/&lt;paquet&gt;/scripts/bootstrap-plan.mjs \
   --apply --confirm &lt;plan-id&gt;</code></pre>
         <p><strong>Claude Code</strong> s'installe plutôt depuis une marketplace épinglée :</p>
         <pre><code>claude plugin marketplace add \
-  https://github.com/lcalmejane/aikido.git#aikido-dist-v1.5.5
+  https://github.com/lcalmejane/aikido.git#aikido-dist-v1.6.0
 claude plugin install aikido@aikido</code></pre>
         <p><strong>Claude Cowork</strong> : zippez le paquet <code>claude-cowork</code> et importez-le dans <em>Customize &gt; Plugins &gt; Add &gt; Upload plugin</em>.</p>
         <h3>Mettre à jour ou retirer</h3>
         <pre><code># Prévisualiser la mise à jour, puis l'appliquer après relecture
-npx @aikido-method/cli@1.5.5 update
-npx @aikido-method/cli@1.5.5 update --yes
+npx @aikido-method/cli@1.6.0 update
+npx @aikido-method/cli@1.6.0 update --yes
 
 # Détecter les nouveaux assistants et relire l'intégration
-npx @aikido-method/cli@1.5.5 sync --dry-run
-npx @aikido-method/cli@1.5.5 sync
-npx @aikido-method/cli@1.5.5 check
+npx @aikido-method/cli@1.6.0 sync --dry-run
+npx @aikido-method/cli@1.6.0 sync
+npx @aikido-method/cli@1.6.0 check
 
 # Prévisualiser le retrait, puis confirmer
-npx @aikido-method/cli@1.5.5 uninstall
-npx @aikido-method/cli@1.5.5 uninstall --yes</code></pre>
-        <p>Ces commandes utilisent la version épinglée <span data-aikido="version">1.5.5</span>. Pour adopter une version stable plus récente, vérifiez la version disponible sur npm et remplacez-la dans la commande. Les mises à jour signalent les conflits ; <code>--yes</code> n'écrase pas silencieusement les personnalisations.</p>
+npx @aikido-method/cli@1.6.0 uninstall
+npx @aikido-method/cli@1.6.0 uninstall --yes</code></pre>
+        <p>Ces commandes utilisent la version épinglée <span data-aikido="version">1.6.0</span>. Pour adopter une version stable plus récente, vérifiez la version disponible sur npm et remplacez-la dans la commande. Les mises à jour signalent les conflits ; <code>--yes</code> n'écrase pas silencieusement les personnalisations.</p>
         <p>Mettre à jour la méthode se fait projet par projet : lancez <code>update-plan.mjs</code> du nouveau paquet, relisez le plan, appliquez. <code>--migrate</code> pour un projet sans verrou, <code>--uninstall</code> pour retirer l'intégration. Votre Memory Bank est toujours conservée.</p>
         <div class="btn-row">
           <a class="btn primary" href="https://github.com/lcalmejane/aikido/blob/main/distribution/docs/host-integrations.md">Guide d'installation complet</a>
@@ -223,7 +230,7 @@ npx @aikido-method/cli@1.5.5 uninstall --yes</code></pre>
 /skill-manage get --skill local-designer
 /skill-manage update --skill local-designer</code></pre>
         <div class="btn-row">
-          <a class="btn" href="https://github.com/lcalmejane/aikido/blob/main/prompts/hard_points/commands/skill-manage.md">Référence /skill-manage</a>
+          <a class="btn" href="https://github.com/lcalmejane/aikido/blob/main/.aikido/hard_points/commands/skill-manage.md">Référence /skill-manage</a>
           <a class="btn" href="https://github.com/lcalmejane/aikido-skills">Parcourir le catalogue de skills</a>
           <a class="btn" href="harness.html#skills">Créer vos propres skills</a>
         </div>

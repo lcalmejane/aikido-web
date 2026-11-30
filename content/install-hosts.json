@@ -3,44 +3,196 @@
   "about": "Editorial text per AI-KIDO distribution for install.html (EN/FR). The package list, order, version and counts come from the built package's catalog.json (scripts/build-install.mjs); every package of the catalog must have an entry here.",
   "hosts": {
     "claude-code": {
-      "en": { "label": "Claude Code", "short": "Claude Code", "appears": "Marketplace plugin with slash commands, Skills and agents" },
-      "fr": { "label": "Claude Code", "short": "Claude Code", "appears": "Plugin de marketplace avec commandes slash, Skills et agents" }
+      "en": {
+        "label": "Claude Code",
+        "short": "Claude Code",
+        "appears": "Marketplace plugin with slash commands, Skills and agents"
+      },
+      "fr": {
+        "label": "Claude Code",
+        "short": "Claude Code",
+        "appears": "Plugin de marketplace avec commandes slash, Skills et agents"
+      }
     },
     "claude-cowork": {
-      "en": { "label": "Claude Cowork", "short": "Claude Cowork", "appears": "Account plugin with slash commands, Skills and agents" },
-      "fr": { "label": "Claude Cowork", "short": "Claude Cowork", "appears": "Plugin de compte avec commandes slash, Skills et agents" }
+      "en": {
+        "label": "Claude Cowork",
+        "short": "Claude Cowork",
+        "appears": "Account plugin with slash commands, Skills and agents"
+      },
+      "fr": {
+        "label": "Claude Cowork",
+        "short": "Claude Cowork",
+        "appears": "Plugin de compte avec commandes slash, Skills et agents"
+      }
     },
     "copilot-vscode": {
-      "en": { "label": "VS Code / GitHub Copilot", "short": "VS Code", "appears": "Agent Plugin with slash prompts, Skills and agents" },
-      "fr": { "label": "VS Code / GitHub Copilot", "short": "VS Code", "appears": "Agent Plugin avec prompts slash, Skills et agents" }
+      "en": {
+        "label": "VS Code / GitHub Copilot",
+        "short": "VS Code",
+        "appears": "Agent Plugin with slash prompts, Skills and agents"
+      },
+      "fr": {
+        "label": "VS Code / GitHub Copilot",
+        "short": "VS Code",
+        "appears": "Agent Plugin avec prompts slash, Skills et agents"
+      }
     },
     "copilot-github": {
-      "en": { "label": "GitHub Copilot coding agent", "short": "GitHub Copilot", "appears": "Repository Skills, agents and project instructions" },
-      "fr": { "label": "Agent de code GitHub Copilot", "short": "GitHub Copilot", "appears": "Skills, agents et instructions de projet dans le dépôt" }
+      "en": {
+        "label": "GitHub Copilot coding agent",
+        "short": "GitHub Copilot",
+        "appears": "Repository Skills, agents and project instructions"
+      },
+      "fr": {
+        "label": "Agent de code GitHub Copilot",
+        "short": "GitHub Copilot",
+        "appears": "Skills, agents et instructions de projet dans le dépôt"
+      }
     },
     "codex": {
-      "en": { "label": "Codex CLI and IDE", "short": "Codex", "appears": "Workspace Skills, custom agents and project instructions" },
-      "fr": { "label": "Codex CLI et IDE", "short": "Codex", "appears": "Skills, agents personnalisés et instructions de projet dans l'espace de travail" }
+      "en": {
+        "label": "Codex CLI and IDE",
+        "short": "Codex",
+        "appears": "Workspace Skills, custom agents and project instructions"
+      },
+      "fr": {
+        "label": "Codex CLI et IDE",
+        "short": "Codex",
+        "appears": "Skills, agents personnalisés et instructions de projet dans l'espace de travail"
+      }
     },
     "kiro-cli": {
-      "en": { "label": "Kiro CLI", "short": "Kiro", "appears": "Workspace Skills, slash commands, agents and project instructions" },
-      "fr": { "label": "Kiro CLI", "short": "Kiro", "appears": "Skills, commandes slash, agents et instructions de projet dans l'espace de travail" }
+      "en": {
+        "label": "Kiro CLI",
+        "short": "Kiro",
+        "appears": "Workspace Skills, slash commands, agents and project instructions"
+      },
+      "fr": {
+        "label": "Kiro CLI",
+        "short": "Kiro",
+        "appears": "Skills, commandes slash, agents et instructions de projet dans l'espace de travail"
+      }
     },
     "zoo-code": {
-      "en": { "label": "Zoo Code", "short": "Zoo Code", "appears": "Workspace slash commands, custom modes and project instructions" },
-      "fr": { "label": "Zoo Code", "short": "Zoo Code", "appears": "Commandes slash, modes personnalisés et instructions de projet dans l'espace de travail" }
-    },
-    "roo-code-legacy": {
-      "en": { "label": "Roo Code", "short": "Roo Code", "appears": "Workspace slash commands, custom modes and project instructions" },
-      "fr": { "label": "Roo Code", "short": "Roo Code", "appears": "Commandes slash, modes personnalisés et instructions de projet dans l'espace de travail" }
+      "en": {
+        "label": "Zoo Code",
+        "short": "Zoo Code",
+        "appears": "Workspace slash commands, custom modes and project instructions"
+      },
+      "fr": {
+        "label": "Zoo Code",
+        "short": "Zoo Code",
+        "appears": "Commandes slash, modes personnalisés et instructions de projet dans l'espace de travail"
+      }
     },
     "antigravity": {
-      "en": { "label": "Google Antigravity", "short": "Antigravity", "appears": "Workspace Skills, agents and project instructions" },
-      "fr": { "label": "Google Antigravity", "short": "Antigravity", "appears": "Skills, agents et instructions de projet dans l'espace de travail" }
+      "en": {
+        "label": "Google Antigravity",
+        "short": "Antigravity",
+        "appears": "Workspace Skills, agents and project instructions"
+      },
+      "fr": {
+        "label": "Google Antigravity",
+        "short": "Antigravity",
+        "appears": "Skills, agents et instructions de projet dans l'espace de travail"
+      }
     },
     "copilot-cowork": {
-      "en": { "label": "Microsoft Copilot Cowork", "short": "Microsoft Copilot Cowork", "appears": "Skills uploaded one by one, commands bundled as Skills" },
-      "fr": { "label": "Microsoft Copilot Cowork", "short": "Microsoft Copilot Cowork", "appears": "Skills ajoutés un par un, commandes regroupées en Skills" }
+      "en": {
+        "label": "Microsoft Copilot Cowork",
+        "short": "Microsoft Copilot Cowork",
+        "appears": "Skills uploaded one by one, commands bundled as Skills"
+      },
+      "fr": {
+        "label": "Microsoft Copilot Cowork",
+        "short": "Microsoft Copilot Cowork",
+        "appears": "Skills ajoutés un par un, commandes regroupées en Skills"
+      }
+    },
+    "devin": {
+      "en": {
+        "label": "Devin Desktop (Windsurf), CLI, Cloud",
+        "short": "Devin",
+        "appears": "Workspace Skills, subagents and project instructions"
+      },
+      "fr": {
+        "label": "Devin Desktop (Windsurf), CLI, Cloud",
+        "short": "Devin",
+        "appears": "Skills de workspace, sous-agents et instructions de projet"
+      }
+    },
+    "cursor": {
+      "en": {
+        "label": "Cursor (Grok Build)",
+        "short": "Cursor",
+        "appears": "Workspace Skills, subagents and project instructions"
+      },
+      "fr": {
+        "label": "Cursor (Grok Build)",
+        "short": "Cursor",
+        "appears": "Skills de workspace, sous-agents et instructions de projet"
+      }
+    },
+    "opencode": {
+      "en": {
+        "label": "OpenCode",
+        "short": "OpenCode",
+        "appears": "Slash commands, Skills, agents and project instructions"
+      },
+      "fr": {
+        "label": "OpenCode",
+        "short": "OpenCode",
+        "appears": "Commandes slash, Skills, agents et instructions de projet"
+      }
+    },
+    "hermes": {
+      "en": {
+        "label": "Hermes Agent",
+        "short": "Hermes",
+        "appears": "Workspace Skills, also available as slash commands"
+      },
+      "fr": {
+        "label": "Hermes Agent",
+        "short": "Hermes",
+        "appears": "Skills de workspace, aussi disponibles en commandes slash"
+      }
+    },
+    "pi": {
+      "en": {
+        "label": "Pi Coding Agent",
+        "short": "Pi",
+        "appears": "Slash commands, Skills and project instructions"
+      },
+      "fr": {
+        "label": "Pi Coding Agent",
+        "short": "Pi",
+        "appears": "Commandes slash, Skills et instructions de projet"
+      }
+    },
+    "atx": {
+      "en": {
+        "label": "AWS Transform custom",
+        "short": "AWS Transform",
+        "appears": "Skills for code transformations"
+      },
+      "fr": {
+        "label": "AWS Transform custom",
+        "short": "AWS Transform",
+        "appears": "Skills pour les transformations de code"
+      }
+    },
+    "amazon-q": {
+      "en": {
+        "label": "Amazon Q Developer",
+        "short": "Amazon Q",
+        "appears": "Project rule leading to the Memory Bank"
+      },
+      "fr": {
+        "label": "Amazon Q Developer",
+        "short": "Amazon Q",
+        "appears": "Règle de projet qui mène à la Memory Bank"
+      }
     }
   },
   "descriptions": {
