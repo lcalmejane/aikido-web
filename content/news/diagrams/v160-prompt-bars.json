@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "v160-prompt-bars",
+  "type": "bars",
+  "title": {
+    "en": "Size of the prompts, 1.5.5 and 1.6.0 (KB)",
+    "fr": "Taille des prompts, 1.5.5 et 1.6.0 (Ko)"
+  },
+  "desc": {
+    "en": "Horizontal bars compare the size in kilobytes: the 17 agent files go from 231 to 54, the 43 command files from 346 to 135.",
+    "fr": "Des barres horizontales comparent la taille en kilo-octets : les 17 fichiers d’agents passent de 231 à 54, les 43 fichiers de commandes de 346 à 135."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Agents, 1.5.5",
+        "fr": "Agents, 1.5.5"
+      },
+      "value": 231,
+      "note": {
+        "en": "17 files",
+        "fr": "17 fichiers"
+      }
+    },
+    {
+      "label": {
+        "en": "Agents, 1.6.0",
+        "fr": "Agents, 1.6.0"
+      },
+      "value": 54,
+      "note": {
+        "en": "same 17 files, details on demand",
+        "fr": "les mêmes 17 fichiers, détail à la demande"
+      },
+      "accent": true
+    },
+    {
+      "label": {
+        "en": "Commands, 1.5.5",
+        "fr": "Commandes, 1.5.5"
+      },
+      "value": 346,
+      "note": {
+        "en": "43 files",
+        "fr": "43 fichiers"
+      }
+    },
+    {
+      "label": {
+        "en": "Commands, 1.6.0",
+        "fr": "Commandes, 1.6.0"
+      },
+      "value": 135,
+      "note": {
+        "en": "same 43 files, details on demand",
+        "fr": "les mêmes 43 fichiers, détail à la demande"
+      },
+      "accent": true
+    }
+  ]
+}

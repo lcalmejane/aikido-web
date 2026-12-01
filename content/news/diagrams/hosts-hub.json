@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "hosts-hub",
+  "type": "hub",
+  "title": {
+    "en": "One Memory Bank, read by each assistant in its own format",
+    "fr": "Une Memory Bank, lue par chaque assistant dans son format"
+  },
+  "desc": {
+    "en": "The .aikido folder in the center feeds Claude Code, VS Code Copilot, Codex, Devin, Cursor, OpenCode, Hermes, Pi and the other distributions.",
+    "fr": "Le dossier .aikido au centre alimente Claude Code, VS Code Copilot, Codex, Devin, Cursor, OpenCode, Hermes, Pi et les autres distributions."
+  },
+  "center": {
+    "label": {
+      "en": ".aikido/",
+      "fr": ".aikido/"
+    },
+    "note": {
+      "en": "one memory",
+      "fr": "une seule mémoire"
+    }
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Claude Code",
+        "fr": "Claude Code"
+      }
+    },
+    {
+      "label": {
+        "en": "VS Code Copilot",
+        "fr": "VS Code Copilot"
+      }
+    },
+    {
+      "label": {
+        "en": "Codex",
+        "fr": "Codex"
+      }
+    },
+    {
+      "label": {
+        "en": "Devin",
+        "fr": "Devin"
+      }
+    },
+    {
+      "label": {
+        "en": "Cursor",
+        "fr": "Cursor"
+      }
+    },
+    {
+      "label": {
+        "en": "OpenCode",
+        "fr": "OpenCode"
+      }
+    },
+    {
+      "label": {
+        "en": "Hermes",
+        "fr": "Hermes"
+      }
+    },
+    {
+      "label": {
+        "en": "Pi",
+        "fr": "Pi"
+      }
+    }
+  ]
+}

@@ -240,6 +240,24 @@
         "en": "Kido, the small robot in a karate gi, gestures toward a brass balance scale on a low table: paper scrolls in one pan, wooden gears on the table beside it",
         "fr": "Kido, le petit robot en kimono, désigne une balance en laiton posée sur une table basse : des rouleaux de papier dans un plateau, des engrenages en bois sur la table à côté"
       }
+    },
+    "hero-version-1-6-0": {
+      "src": "assets/images/news/version-1-6-0.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a karate gi, hops lightly with one slim notebook; behind it, large scrolls stay neatly on a shelf",
+        "fr": "Kido, le petit robot en kimono, sautille avec un mince carnet ; derrière lui, de gros rouleaux restent rangés sur une étagère"
+      }
+    },
+    "hero-sixteen-assistants": {
+      "src": "assets/images/news/sixteen-assistants.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a karate gi, shows one open book to a circle of round cushions",
+        "fr": "Kido, le petit robot en kimono, montre un même livre ouvert à un cercle de coussins"
+      }
     }
   }
 }

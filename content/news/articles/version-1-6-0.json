@@ -1,0 +1,281 @@
+{
+  "slug": "version-1-6-0",
+  "nature": "release",
+  "domains": [
+    "memory",
+    "orchestration"
+  ],
+  "date": "2026-12-01",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-version-1-6-0",
+  "layout": "revue",
+  "en": {
+    "title": "Version 1.6.0: three times less prompt, the same results",
+    "summary": "AI-KIDO 1.6.0 cuts the prompts of its agents and commands to a third. The detail is read only when needed, and we compared the results before keeping each rewrite.",
+    "body": [
+      "<p>Camille asks her assistant a simple question about her library: which rule did the team set for error messages? Before searching, the assistant reads the role of the agent in charge of the search. In version 1.5.5, that role alone weighed 42 KB. It explained how to search, and also how to report, recover and escalate, for cases that this question would never meet.</p>",
+      {
+        "h2": "The idea in one picture"
+      },
+      "<p>A good colleague does not recite the whole manual before answering. They know their job by heart and open the manual at the right page when a case calls for it. Version 1.6.0 applies this to every AI-KIDO agent and command: a short core that is always read, and references opened only when the task needs them.</p>",
+      {
+        "diagram": "v160-prompt-bars",
+        "caption": "Size of the Markdown files shipped in <code>hard_points</code>, tags 1.5.5 and 1.6.0, references excluded. References weigh 157 KB and are opened one at a time."
+      },
+      {
+        "h2": "What changes for Camille"
+      },
+      "<p>She types the same question. The agent now starts from a 3 KB core: what to search, in which order, what to return. The detailed protocol still exists, one link away, for the searches that need it.</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Which rule did we set for error messages? Give me the file."
+          }
+        ]
+      },
+      {
+        "stats": [
+          {
+            "value": "42 → 3 KB",
+            "label": "the role of the Memory Bank search agent"
+          },
+          {
+            "value": "231 → 54 KB",
+            "label": "the 17 agent files together"
+          },
+          {
+            "value": "346 → 135 KB",
+            "label": "the 43 command files together"
+          }
+        ]
+      },
+      "<p>These are sizes of files, not tokens: what a conversation saves depends on the assistant and on what it opens. Anyone can check them on the public tags.</p>",
+      {
+        "code": "git ls-tree -r -l 1.5.5 prompts/hard_points/agents \\\n  | awk '/\\.md$/{s+=$4}END{print s}'\n230891\ngit ls-tree -r -l 1.6.0 .aikido/hard_points/agents \\\n  | awk '/\\.md$/ && !/references\\//{s+=$4}END{print s}'\n54059",
+        "lang": "bash",
+        "caption": "Run on the <a href=\"https://github.com/lcalmejane/aikido/\">public repository</a> on 1 December 2026. The numbers are bytes."
+      },
+      {
+        "h2": "Shorter, but not at any price"
+      },
+      "<p>Cutting a prompt is easy. Knowing that nothing was lost is the real work. So each rewrite faced the same question: does the new version still do the job?</p>",
+      "<p>We ran seven task sets, 28 cases, with the old prompt and with the new one. A reviewer read both answers without knowing which was which. The result was the same on both sides: 27 out of 28. The executor and the reviewer were Claude models, with one run per case.</p>",
+      {
+        "pullstat": {
+          "value": "27 / 28",
+          "label": "cases passed before and after, blind comparison on seven task sets (Claude, 29 November 2026)"
+        }
+      },
+      "<p>The <a href=\"https://github.com/lcalmejane/aikido/tree/1.6.0/distribution/evals\" title=\"AI-KIDO — Evaluation suites, 1.6.0\">evaluation suites</a> are in the repository. The <a href=\"https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/optimize/SKILL.md\" title=\"AI-KIDO — optimize skill, 1.6.0\">optimize skill</a> that measures, proposes and keeps or reverts a rewrite now ships with AI-KIDO, and a size budget is checked at each build.</p>",
+      {
+        "callout": "A prompt is not improved because it is shorter. It is improved when it is shorter and the same cases still pass.",
+        "title": "Remember"
+      },
+      {
+        "h2": "Compiling, one step further"
+      },
+      "<p>Our article on <a href=\"news/automation-share.html\">the automated share</a> showed how repeatable steps become scripts. In 1.6.0 those scripts run without a shell. A step that truly needs one is left as written, and the report says so.</p>",
+      "<p>Skills that come from elsewhere can be optimized too, in three levels, and the original is kept so that you can go back.</p>",
+      {
+        "h2": "Also in 1.6.0"
+      },
+      {
+        "cards": [
+          {
+            "title": "One visible folder",
+            "text": "The Memory Bank moves from prompts/ to .aikido/. The update shows the move, then applies it and keeps your knowledge."
+          },
+          {
+            "title": "Sixteen distributions",
+            "text": "Devin, Cursor, OpenCode, Hermes, Pi and others join the list."
+          },
+          {
+            "title": "Conflicts you can settle",
+            "text": "/check-cli shows each difference and lets you take the AI-KIDO version, with a backup, or keep yours."
+          },
+          {
+            "title": "Reviews with a score",
+            "text": "An automated review now gives a score out of ten and covers every acceptance criterion."
+          }
+        ]
+      },
+      "<p>The assistants have their own article: <a href=\"news/sixteen-assistants.html\">the same memory, wherever you work</a>.</p>",
+      {
+        "h2": "Try it"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.0 update\nnpx @aikido-method/cli@1.6.0 update --yes",
+        "lang": "bash",
+        "caption": "The first command only shows the plan, including the move of <code>prompts/</code> for a 1.5 project."
+      },
+      {
+        "steps": [
+          "Commit your project, then run the first command and read the plan.",
+          "Run the second one. It moves the knowledge base, updates, and stops if a file you changed needs your decision.",
+          "Type <code>/check-cli</code> in your assistant to see where you stand."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Changelog — version 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/CHANGELOG.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "optimize skill — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/optimize/SKILL.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Evaluation suites — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/tree/1.6.0/distribution/evals"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "aikido-atx skill — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/aikido-atx/SKILL.md"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Version 1.6.0 : trois fois moins de prompt, les mêmes résultats",
+    "summary": "AI-KIDO 1.6.0 ramène au tiers les prompts de ses agents et commandes. Le détail ne se lit qu’au besoin, et les résultats ont été comparés avant de garder chaque réécriture.",
+    "body": [
+      "<p>Camille pose à son assistant une question simple sur sa bibliothèque : quelle règle l’équipe a-t-elle fixée pour les messages d’erreur ? Avant de chercher, l’assistant lit le rôle de l’agent chargé de la recherche. Dans la version 1.5.5, ce rôle pesait à lui seul 42 Ko. Il expliquait comment chercher, mais aussi comment rendre compte, reprendre ou faire remonter, pour des cas que cette question ne rencontrerait jamais.</p>",
+      {
+        "h2": "L’idée en une image"
+      },
+      "<p>Un bon collègue ne récite pas tout le manuel avant de répondre. Il connaît son métier et ouvre le manuel à la bonne page quand le cas le demande. La version 1.6.0 applique cela à chaque agent et à chaque commande d’AI-KIDO : un noyau court, toujours lu, et des références ouvertes seulement quand la tâche en a besoin.</p>",
+      {
+        "diagram": "v160-prompt-bars",
+        "caption": "Taille des fichiers Markdown livrés dans <code>hard_points</code>, tags 1.5.5 et 1.6.0, hors références. Les références pèsent 157 Ko et s’ouvrent une par une."
+      },
+      {
+        "h2": "Ce qui change pour Camille"
+      },
+      "<p>Elle tape la même question. L’agent part maintenant d’un noyau de 3 Ko : quoi chercher, dans quel ordre, que rendre. Le protocole détaillé existe toujours, à un lien de là, pour les recherches qui le demandent.</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Quelle règle avons-nous fixée pour les messages d’erreur ? Donne-moi le fichier."
+          }
+        ]
+      },
+      {
+        "stats": [
+          {
+            "value": "42 → 3 Ko",
+            "label": "le rôle de l’agent de recherche dans la Memory Bank"
+          },
+          {
+            "value": "231 → 54 Ko",
+            "label": "les 17 fichiers d’agents réunis"
+          },
+          {
+            "value": "346 → 135 Ko",
+            "label": "les 43 fichiers de commandes réunis"
+          }
+        ]
+      },
+      "<p>Ce sont des tailles de fichiers, pas des tokens : ce qu’une conversation économise dépend de l’assistant et de ce qu’il ouvre. Chacun peut les vérifier sur les tags publics.</p>",
+      {
+        "code": "git ls-tree -r -l 1.5.5 prompts/hard_points/agents \\\n  | awk '/\\.md$/{s+=$4}END{print s}'\n230891\ngit ls-tree -r -l 1.6.0 .aikido/hard_points/agents \\\n  | awk '/\\.md$/ && !/references\\//{s+=$4}END{print s}'\n54059",
+        "lang": "bash",
+        "caption": "Exécuté sur le <a href=\"https://github.com/lcalmejane/aikido/\">dépôt public</a> le 1er décembre 2026. Les nombres sont des octets."
+      },
+      {
+        "h2": "Plus court, mais pas à n’importe quel prix"
+      },
+      "<p>Couper un prompt est facile. Savoir que rien ne s’est perdu, voilà le vrai travail. Chaque réécriture a donc affronté la même question : la nouvelle version fait-elle encore le travail ?</p>",
+      "<p>Nous avons joué sept jeux de tâches, 28 cas, avec l’ancien prompt et avec le nouveau. Un relecteur a lu les deux réponses sans savoir laquelle était laquelle. Le résultat est le même des deux côtés : 27 sur 28. L’exécutant et le relecteur étaient des modèles Claude, avec un passage par cas.</p>",
+      {
+        "pullstat": {
+          "value": "27 / 28",
+          "label": "cas réussis avant et après, comparaison à l’aveugle sur sept jeux de tâches (Claude, 29 novembre 2026)"
+        }
+      },
+      "<p>Les <a href=\"https://github.com/lcalmejane/aikido/tree/1.6.0/distribution/evals\" title=\"AI-KIDO — Jeux d’évaluation, 1.6.0\">jeux d’évaluation</a> sont dans le dépôt. Le <a href=\"https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/optimize/SKILL.md\" title=\"AI-KIDO — skill optimize, 1.6.0\">skill optimize</a>, qui mesure, propose et garde ou annule une réécriture, est maintenant livré avec AI-KIDO, et un budget de taille est contrôlé à chaque construction.</p>",
+      {
+        "callout": "Un prompt n’est pas meilleur parce qu’il est plus court. Il est meilleur quand il est plus court et que les mêmes cas passent toujours.",
+        "title": "À retenir"
+      },
+      {
+        "h2": "Compiler, un pas plus loin"
+      },
+      "<p>Notre article sur <a href=\"news/automation-share.html\">la part automatisée</a> montrait comment des étapes répétables deviennent des scripts. En 1.6.0, ces scripts s’exécutent sans shell. Une étape qui en a vraiment besoin reste telle quelle, et le rapport le dit.</p>",
+      "<p>Les skills venus d’ailleurs s’optimisent aussi, sur trois niveaux, et l’original est conservé pour pouvoir revenir en arrière.</p>",
+      {
+        "h2": "Aussi dans la 1.6.0"
+      },
+      {
+        "cards": [
+          {
+            "title": "Un seul dossier",
+            "text": "La Memory Bank passe de prompts/ à .aikido/. La mise à jour montre le déplacement, puis l’applique en gardant vos connaissances."
+          },
+          {
+            "title": "Seize distributions",
+            "text": "Devin, Cursor, OpenCode, Hermes, Pi et d’autres rejoignent la liste."
+          },
+          {
+            "title": "Des conflits que l’on tranche",
+            "text": "/check-cli montre chaque écart et vous laisse prendre la version AI-KIDO, avec sauvegarde, ou garder la vôtre."
+          },
+          {
+            "title": "Des revues notées",
+            "text": "Une revue automatique donne désormais une note sur dix et couvre chaque critère d’acceptation."
+          }
+        ]
+      },
+      "<p>Les assistants ont leur propre article : <a href=\"news/sixteen-assistants.html\">la même mémoire, où que vous travailliez</a>.</p>",
+      {
+        "h2": "Essayer"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.0 update\nnpx @aikido-method/cli@1.6.0 update --yes",
+        "lang": "bash",
+        "caption": "La première commande montre seulement le plan, y compris le déplacement de <code>prompts/</code> pour un projet 1.5."
+      },
+      {
+        "steps": [
+          "Commitez votre projet, puis lancez la première commande et lisez le plan.",
+          "Lancez la seconde. Elle déplace la base de connaissance, met à jour, et s’arrête si un fichier que vous avez modifié attend votre décision.",
+          "Tapez <code>/check-cli</code> dans votre assistant pour voir où vous en êtes."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Changelog — version 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/CHANGELOG.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "optimize skill — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/optimize/SKILL.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Evaluation suites — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/tree/1.6.0/distribution/evals"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "aikido-atx skill — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/aikido-atx/SKILL.md"
+          }
+        ]
+      }
+    ]
+  }
+}

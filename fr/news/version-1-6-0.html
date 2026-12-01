@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Version 1.6.0 : trois fois moins de prompt, les mêmes résultats – AI-KIDO</title>
+  <meta name="description" content="AI-KIDO 1.6.0 ramène au tiers les prompts de ses agents et commandes. Le détail ne se lit qu’au besoin, et les résultats ont été comparés avant de garder chaque réécriture.">
+  <meta property="og:title" content="Version 1.6.0 : trois fois moins de prompt, les mêmes résultats – AI-KIDO">
+  <meta property="og:description" content="AI-KIDO 1.6.0 ramène au tiers les prompts de ses agents et commandes. Le détail ne se lit qu’au besoin, et les résultats ont été comparés avant de garder chaque réécriture.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Kido, le petit robot en kimono, sautille avec un mince carnet ; derrière lui, de gros rouleaux restent rangés sur une étagère">
+  <meta property="og:url" content="https://www.ai-kido.fr/fr/news/version-1-6-0.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/fr/news/version-1-6-0.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/version-1-6-0.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/version-1-6-0.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/version-1-6-0.html">
+  <link rel="icon" href="../../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css?v=10">
+  <link rel="stylesheet" href="../../assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="../../assets/css/news-layouts.css?v=4">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Version 1.6.0 : trois fois moins de prompt, les mêmes résultats","description":"AI-KIDO 1.6.0 ramène au tiers les prompts de ses agents et commandes. Le détail ne se lit qu’au besoin, et les résultats ont été comparés avant de garder chaque réécriture.","datePublished":"2026-12-01","inLanguage":"fr","mainEntityOfPage":"https://www.ai-kido.fr/fr/news/version-1-6-0.html","image":"https://www.ai-kido.fr/assets/images/news/version-1-6-0.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <details class="nav-group">
+          <summary>Méthode <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Accueil</a>
+            <a href="../harness.html">Création de harnais</a>
+            <a href="../history.html">Historique</a>
+          </div>
+        </details>
+        <a href="../install.html">Installer</a>
+        <a href="../news.html" aria-current="page">Actualités</a>
+        <details class="nav-group">
+          <summary>Outils <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Langue">
+          <a href="../../news/version-1-6-0.html" hreflang="en" lang="en">EN</a>
+          <a class="active" href="version-1-6-0.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre" title="Passer au thème sombre"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-revue hero-wide w-narrow acc-navy lead-plain h2-numbered title-normal meta-byline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← Toutes les actualités</a></p>
+        <header class="article-head">
+          <p class="news-meta byline"><span class="by">Par <strong>AI-KIDO</strong></span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-01">1er décembre 2026</time><span class="sep" aria-hidden="true">·</span><span class="read">3 min de lecture</span><span class="tag">Version</span></p>
+          <h1>Version 1.6.0 : trois fois moins de prompt, les mêmes résultats</h1>
+          <p class="lead">AI-KIDO 1.6.0 ramène au tiers les prompts de ses agents et commandes. Le détail ne se lit qu’au besoin, et les résultats ont été comparés avant de garder chaque réécriture.</p>
+        </header>
+        <img class="article-hero" src="../../assets/images/news/version-1-6-0.webp" alt="Kido, le petit robot en kimono, sautille avec un mince carnet ; derrière lui, de gros rouleaux restent rangés sur une étagère" width="960" height="576" decoding="async">
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>Dans cet article</summary><nav class="article-toc" aria-label="Dans cet article"><strong>Dans cet article</strong><ol><li><a href="#l-idee-en-une-image">L’idée en une image</a></li><li><a href="#ce-qui-change-pour-camille">Ce qui change pour Camille</a></li><li><a href="#plus-court-mais-pas-a-n-importe-quel-prix">Plus court, mais pas à n’importe quel prix</a></li><li><a href="#compiler-un-pas-plus-loin">Compiler, un pas plus loin</a></li><li><a href="#aussi-dans-la-1-6-0">Aussi dans la 1.6.0</a></li><li><a href="#essayer">Essayer</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Essayer AI-KIDO</summary><aside class="article-cta" aria-label="Essayer AI-KIDO"><strong>Essayer AI-KIDO</strong><p>Installez la Memory Bank en une commande et laissez votre assistant la lire.</p><a class="cta-btn" href="../install.html">Installer</a></aside></details>
+        </div>
+          <nav class="article-toc" aria-label="Dans cet article"><strong>Dans cet article</strong><ol><li><a href="#l-idee-en-une-image">L’idée en une image</a></li><li><a href="#ce-qui-change-pour-camille">Ce qui change pour Camille</a></li><li><a href="#plus-court-mais-pas-a-n-importe-quel-prix">Plus court, mais pas à n’importe quel prix</a></li><li><a href="#compiler-un-pas-plus-loin">Compiler, un pas plus loin</a></li><li><a href="#aussi-dans-la-1-6-0">Aussi dans la 1.6.0</a></li><li><a href="#essayer">Essayer</a></li></ol></nav><aside class="article-cta" aria-label="Essayer AI-KIDO"><strong>Essayer AI-KIDO</strong><p>Installez la Memory Bank en une commande et laissez votre assistant la lire.</p><a class="cta-btn" href="../install.html">Installer</a></aside>
+          <div class="article-body">
+          <p>Camille pose à son assistant une question simple sur sa bibliothèque : quelle règle l’équipe a-t-elle fixée pour les messages d’erreur ? Avant de chercher, l’assistant lit le rôle de l’agent chargé de la recherche. Dans la version 1.5.5, ce rôle pesait à lui seul 42 Ko. Il expliquait comment chercher, mais aussi comment rendre compte, reprendre ou faire remonter, pour des cas que cette question ne rencontrerait jamais.</p>
+        <h2 id="l-idee-en-une-image">L’idée en une image</h2>
+        <p>Un bon collègue ne récite pas tout le manuel avant de répondre. Il connaît son métier et ouvre le manuel à la bonne page quand le cas le demande. La version 1.6.0 applique cela à chaque agent et à chaque commande d’AI-KIDO : un noyau court, toujours lu, et des références ouvertes seulement quand la tâche en a besoin.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 304" role="img" aria-label="Des barres horizontales comparent la taille en kilo-octets : les 17 fichiers d’agents passent de 231 à 54, les 43 fichiers de commandes de 346 à 135." focusable="false"><title>Taille des prompts, 1.5.5 et 1.6.0 (Ko)</title><text class="dg-t" x="16" y="26">Agents, 1.5.5</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="154" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">231</text></g><text class="dg-s" x="16" y="70">17 fichiers</text><text class="dg-t" x="16" y="98">Agents, 1.6.0</text><g class="dg-node dg-accent" style="--i:1"><rect class="dg-track" x="16" y="107" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="107" width="36" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="122">54</text></g><text class="dg-s" x="16" y="142">les mêmes 17 fichiers, détail à la demande</text><text class="dg-t" x="16" y="170">Commandes, 1.5.5</text><g class="dg-node" style="--i:2"><rect class="dg-track" x="16" y="179" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="179" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="194">346</text></g><text class="dg-s" x="16" y="214">43 fichiers</text><text class="dg-t" x="16" y="242">Commandes, 1.6.0</text><g class="dg-node dg-accent" style="--i:3"><rect class="dg-track" x="16" y="251" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="251" width="90" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="266">135</text></g><text class="dg-s" x="16" y="286">les mêmes 43 fichiers, détail à la demande</text></svg>
+          <figcaption>Taille des fichiers Markdown livrés dans <code>hard_points</code>, tags 1.5.5 et 1.6.0, hors références. Les références pèsent 157 Ko et s’ouvrent une par une.</figcaption>
+        </figure>
+        <h2 id="ce-qui-change-pour-camille">Ce qui change pour Camille</h2>
+        <p>Elle tape la même question. L’agent part maintenant d’un noyau de 3 Ko : quoi chercher, dans quel ordre, que rendre. Le protocole détaillé existe toujours, à un lien de là, pour les recherches qui le demandent.</p>
+        <ol class="chat" aria-label="Prompt">
+          <li class="chat-msg chat-you"><span class="chat-who">Vous</span><div class="chat-bubble"><span class="chat-text">Quelle règle avons-nous fixée pour les messages d’erreur ? Donne-moi le fichier.</span></div></li>
+        </ol>
+        <ul class="stats">
+          <li><strong>42 → 3 Ko</strong><span>le rôle de l’agent de recherche dans la Memory Bank</span></li>
+          <li><strong>231 → 54 Ko</strong><span>les 17 fichiers d’agents réunis</span></li>
+          <li><strong>346 → 135 Ko</strong><span>les 43 fichiers de commandes réunis</span></li>
+        </ul>
+        <p>Ce sont des tailles de fichiers, pas des tokens : ce qu’une conversation économise dépend de l’assistant et de ce qu’il ouvre. Chacun peut les vérifier sur les tags publics.</p>
+        <figure class="code-block">
+          <div class="code-lang">bash</div>
+          <pre tabindex="0"><code class="language-bash">git ls-tree -r -l 1.5.5 prompts/hard_points/agents \
+  | awk '/\.md$/{s+=$4}END{print s}'
+230891
+git ls-tree -r -l 1.6.0 .aikido/hard_points/agents \
+  | awk '/\.md$/ &amp;&amp; !/references\//{s+=$4}END{print s}'
+54059</code></pre>
+          <figcaption>Exécuté sur le <a href="https://github.com/lcalmejane/aikido/">dépôt public</a> le 1er décembre 2026. Les nombres sont des octets.</figcaption>
+        </figure>
+        <h2 id="plus-court-mais-pas-a-n-importe-quel-prix">Plus court, mais pas à n’importe quel prix</h2>
+        <p>Couper un prompt est facile. Savoir que rien ne s’est perdu, voilà le vrai travail. Chaque réécriture a donc affronté la même question : la nouvelle version fait-elle encore le travail ?</p>
+        <p>Nous avons joué sept jeux de tâches, 28 cas, avec l’ancien prompt et avec le nouveau. Un relecteur a lu les deux réponses sans savoir laquelle était laquelle. Le résultat est le même des deux côtés : 27 sur 28. L’exécutant et le relecteur étaient des modèles Claude, avec un passage par cas.</p>
+        <div class="pullstat"><strong>27 / 28</strong><span>cas réussis avant et après, comparaison à l’aveugle sur sept jeux de tâches (Claude, 29 novembre 2026)</span></div>
+        <p>Les <a href="https://github.com/lcalmejane/aikido/tree/1.6.0/distribution/evals" title="AI-KIDO — Jeux d’évaluation, 1.6.0">jeux d’évaluation</a> sont dans le dépôt. Le <a href="https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/optimize/SKILL.md" title="AI-KIDO — skill optimize, 1.6.0">skill optimize</a>, qui mesure, propose et garde ou annule une réécriture, est maintenant livré avec AI-KIDO, et un budget de taille est contrôlé à chaque construction.</p>
+        <aside class="callout"><strong class="callout-title">À retenir</strong><p>Un prompt n’est pas meilleur parce qu’il est plus court. Il est meilleur quand il est plus court et que les mêmes cas passent toujours.</p></aside>
+        <h2 id="compiler-un-pas-plus-loin">Compiler, un pas plus loin</h2>
+        <p>Notre article sur <a href="../news/automation-share.html">la part automatisée</a> montrait comment des étapes répétables deviennent des scripts. En 1.6.0, ces scripts s’exécutent sans shell. Une étape qui en a vraiment besoin reste telle quelle, et le rapport le dit.</p>
+        <p>Les skills venus d’ailleurs s’optimisent aussi, sur trois niveaux, et l’original est conservé pour pouvoir revenir en arrière.</p>
+        <h2 id="aussi-dans-la-1-6-0">Aussi dans la 1.6.0</h2>
+        <ul class="mini-cards">
+          <li><strong>Un seul dossier</strong><span>La Memory Bank passe de prompts/ à .aikido/. La mise à jour montre le déplacement, puis l’applique en gardant vos connaissances.</span></li>
+          <li><strong>Seize distributions</strong><span>Devin, Cursor, OpenCode, Hermes, Pi et d’autres rejoignent la liste.</span></li>
+          <li><strong>Des conflits que l’on tranche</strong><span>/check-cli montre chaque écart et vous laisse prendre la version AI-KIDO, avec sauvegarde, ou garder la vôtre.</span></li>
+          <li><strong>Des revues notées</strong><span>Une revue automatique donne désormais une note sur dix et couvre chaque critère d’acceptation.</span></li>
+        </ul>
+        <p>Les assistants ont leur propre article : <a href="../news/sixteen-assistants.html">la même mémoire, où que vous travailliez</a>.</p>
+        <h2 id="essayer">Essayer</h2>
+        <figure class="code-block">
+          <div class="code-lang">bash</div>
+          <pre tabindex="0"><code class="language-bash">npx @aikido-method/cli@1.6.0 update
+npx @aikido-method/cli@1.6.0 update --yes</code></pre>
+          <figcaption>La première commande montre seulement le plan, y compris le déplacement de <code>prompts/</code> pour un projet 1.5.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>Commitez votre projet, puis lancez la première commande et lisez le plan.</li>
+          <li>Lancez la seconde. Elle déplace la base de connaissance, met à jour, et s’arrête si un fichier que vous avez modifié attend votre décision.</li>
+          <li>Tapez <code>/check-cli</code> dans votre assistant pour voir où vous en êtes.</li>
+        </ol>
+        <ol class="references" aria-label="Références">
+          <li id="ref-1"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.0/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 1.6.0</a></li>
+          <li id="ref-2"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/optimize/SKILL.md" rel="noopener noreferrer" target="_blank">optimize skill — 1.6.0</a></li>
+          <li id="ref-3"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/tree/1.6.0/distribution/evals" rel="noopener noreferrer" target="_blank">Evaluation suites — 1.6.0</a></li>
+          <li id="ref-4"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.0/.aikido/hard_points/system/aikido-atx/SKILL.md" rel="noopener noreferrer" target="_blank">aikido-atx skill — 1.6.0</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="Actualités">
+          <a class="newer" href="sixteen-assistants.html" rel="next">← Plus récent : La même mémoire, où que vous travailliez</a>
+          <a class="older" href="automation-share.html" rel="prev">Plus ancien : Compiler vos commandes : du prompt au script →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Une mémoire pour l’IA. Une méthode pour votre équipe.</p>
+          <p>Structurez les connaissances, partagez les règles et construisez les harnais adaptés à vos projets.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigation de pied de page">
+          <div class="footer-group">
+            <h2>La méthode</h2>
+            <ul>
+              <li><a href=".././">Découvrir AI-KIDO</a></li>
+              <li><a href="../harness.html">Créer un harnais</a></li>
+              <li><a href="../history.html">L’histoire</a></li>
+              <li><a href="../news.html">Actualités</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Les outils</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Ressources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Mesures Kimono RAG MCP</a></li>
+              <li><a href="../technical-friends.html">Sites amis techniques</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Méthode sous licence MIT</a>
+        <nav class="footer-languages" aria-label="Langue">
+          <a href="../../news/version-1-6-0.html" hreflang="en" lang="en">English</a>
+          <a href="version-1-6-0.html" hreflang="fr" lang="fr" aria-current="page">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Propulsé par la méthode AI-KIDO · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

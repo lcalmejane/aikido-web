@@ -1,0 +1,291 @@
+{
+  "slug": "sixteen-assistants",
+  "nature": "presentation",
+  "domains": [
+    "memory",
+    "development"
+  ],
+  "date": "2026-12-01",
+  "tag": {
+    "en": "Overview",
+    "fr": "Présentation"
+  },
+  "image": "hero-sixteen-assistants",
+  "layout": "magazine",
+  "en": {
+    "title": "The same memory, wherever you work",
+    "summary": "Assistants change names, formats and owners. Your project’s knowledge should not move each time. AI-KIDO 1.6.0 gives it to sixteen distributions, each in its own format.",
+    "body": [
+      "<p>On Monday, Camille’s editor had changed its name. Her colleague had just switched to another assistant, and a third one works from the terminal. Each tool has its folder, its way of calling a command, its idea of an agent. What none of them should ask the team to do again is explain the project.</p>",
+      {
+        "h2": "The idea in one picture"
+      },
+      "<p>The knowledge lives in one folder of the project, <code>.aikido/</code>. Each distribution is a thin layer that leads an assistant to it, in the format that assistant expects.</p>",
+      {
+        "diagram": "hosts-hub",
+        "caption": "One Memory Bank in the center; each assistant reads it through its own files. Eight of the sixteen distributions are shown."
+      },
+      {
+        "h2": "A landscape that keeps moving"
+      },
+      "<p>In a few months, <a href=\"https://docs.devin.ai/desktop/devin-desktop-faq\" title=\"Devin Docs — Devin Desktop FAQ\">Windsurf became Devin Desktop</a>, and <a href=\"https://grok.com/news/cursor-is-now-grok-build\" title=\"Grok — Cursor is now Grok Build\">Cursor is becoming Grok Build</a>. Names change; the projects stay.</p>",
+      "<p>Formats move too. <a href=\"https://code.visualstudio.com/docs/agent-customization/migrate-customizations\" title=\"Visual Studio Code — Migrate customizations to the Copilot harness\">VS Code asks its users to convert prompt files into skills</a>. AI-KIDO 1.6.0 now writes its commands there as skills, called on request, so there is nothing left to convert.</p>",
+      {
+        "h2": "What Camille’s colleague does"
+      },
+      "<p>He opens the project with OpenCode. He asks for the plan first, reads the list of files, then applies it.</p>",
+      {
+        "code": "npx @aikido-method/cli@1.6.0 init --host opencode\nnpx @aikido-method/cli@1.6.0 init --host opencode --yes",
+        "lang": "bash",
+        "caption": "The first command writes nothing. The second applies the plan it showed."
+      },
+      "<p>He types <code>/</code> and finds the same commands as Camille. He asks the same question as she did on Friday, and the assistant starts from the same rules.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "What stays",
+            "items": [
+              "The project’s rules and decisions, in <code>.aikido/</code>",
+              "The commands, with the same names",
+              "The plan shown before any write"
+            ]
+          },
+          "right": {
+            "title": "What adapts",
+            "items": [
+              "The folder the assistant reads",
+              "The way a command is called",
+              "The limits given to each agent, when the assistant supports them"
+            ]
+          }
+        }
+      },
+      {
+        "h2": "Read by the assistant itself"
+      },
+      "<p>A correct file on disk proves little if the assistant does not read it. So we installed the public command-line tools in disposable containers, gave them a fresh project and listed what they had loaded.</p>",
+      {
+        "stats": [
+          {
+            "value": "43 + 13",
+            "label": "commands and skills listed by OpenCode 1.19.6, with 16 agents"
+          },
+          {
+            "value": "56 / 56",
+            "label": "skills enabled by Hermes Agent 0.23.5 after its own security scan"
+          },
+          {
+            "value": "16",
+            "label": "agents loaded by Devin CLI, with its diagnostic reporting no failure"
+          }
+        ]
+      },
+      "<p>These checks, made on 30 November 2026, cover loading, before any conversation. They were worth it: in <a href=\"https://opencode.ai/docs/agents/\" title=\"OpenCode — Agents\">OpenCode</a>, the stable version and the next one describe an agent’s permissions differently. Reading the file back from the tool itself is what let us pick the form that both understand, so that a read-only agent really is read-only.</p>",
+      {
+        "callout": "A distribution is finished when the assistant shows what it has loaded, not when the files are in place.",
+        "title": "Remember"
+      },
+      {
+        "h2": "The sixteen distributions"
+      },
+      {
+        "cards": [
+          {
+            "title": "In the editor",
+            "text": "VS Code Copilot, Cursor, Devin Desktop, Zoo Code, Antigravity, Amazon Q Developer."
+          },
+          {
+            "title": "In the terminal",
+            "text": "Claude Code, Codex, Kiro CLI, OpenCode, Pi, Hermes Agent."
+          },
+          {
+            "title": "In the cloud or at work",
+            "text": "GitHub Copilot, Claude Cowork, Microsoft Copilot Cowork."
+          },
+          {
+            "title": "For code transformations",
+            "text": "AWS Transform custom, with skills made for transformations."
+          }
+        ]
+      },
+      "<p>Already on Roo Code? Your project updates with the Zoo Code distribution, which reads the same files. The details of the optimization work are in <a href=\"news/version-1-6-0.html\">the 1.6.0 article</a>.</p>",
+      {
+        "h2": "Try it"
+      },
+      {
+        "steps": [
+          "Run <code>npx @aikido-method/cli@1.6.0 detect</code> to see the assistants found on your machine.",
+          "Choose yours on the <a href=\"install.html\">installation page</a> and read the plan before applying it.",
+          "Already installed? <code>aikido sync</code> adds the assistants found since."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Grok",
+            "title": "Cursor is now Grok Build",
+            "url": "https://grok.com/news/cursor-is-now-grok-build"
+          },
+          {
+            "publisher": "Devin Docs",
+            "title": "Devin Desktop FAQ",
+            "url": "https://docs.devin.ai/desktop/devin-desktop-faq"
+          },
+          {
+            "publisher": "Visual Studio Code",
+            "title": "Migrate customizations to the Copilot harness in VS Code",
+            "url": "https://code.visualstudio.com/docs/agent-customization/migrate-customizations"
+          },
+          {
+            "publisher": "OpenCode",
+            "title": "Agents",
+            "url": "https://opencode.ai/docs/agents/"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Host integrations — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/distribution/docs/host-integrations.md"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "La même mémoire, où que vous travailliez",
+    "summary": "Les assistants changent de nom, de format et de maison. La connaissance du projet ne devrait pas déménager à chaque fois. AI-KIDO 1.6.0 la donne à seize distributions, chacune dans son format.",
+    "body": [
+      "<p>Lundi, l’éditeur de Camille avait changé de nom. Son collègue venait de passer à un autre assistant, et une troisième personne travaille dans le terminal. Chaque outil a son dossier, sa façon d’appeler une commande, son idée de l’agent. Ce qu’aucun ne devrait redemander à l’équipe, c’est d’expliquer le projet.</p>",
+      {
+        "h2": "L’idée en une image"
+      },
+      "<p>La connaissance vit dans un seul dossier du projet, <code>.aikido/</code>. Chaque distribution est une fine couche qui y conduit un assistant, dans le format que cet assistant attend.</p>",
+      {
+        "diagram": "hosts-hub",
+        "caption": "Une Memory Bank au centre ; chaque assistant la lit par ses propres fichiers. Huit des seize distributions sont représentées."
+      },
+      {
+        "h2": "Un paysage qui bouge"
+      },
+      "<p>En quelques mois, <a href=\"https://docs.devin.ai/desktop/devin-desktop-faq\" title=\"Devin Docs — Devin Desktop FAQ\">Windsurf est devenu Devin Desktop</a>, et <a href=\"https://grok.com/news/cursor-is-now-grok-build\" title=\"Grok — Cursor is now Grok Build\">Cursor devient Grok Build</a>. Les noms changent ; les projets restent.</p>",
+      "<p>Les formats bougent aussi. <a href=\"https://code.visualstudio.com/docs/agent-customization/migrate-customizations\" title=\"Visual Studio Code — Migrate customizations to the Copilot harness\">VS Code demande de convertir les fichiers de prompt en skills</a>. AI-KIDO 1.6.0 y écrit maintenant ses commandes sous forme de skills, appelés sur demande : il ne reste rien à convertir.</p>",
+      {
+        "h2": "Ce que fait le collègue de Camille"
+      },
+      "<p>Il ouvre le projet avec OpenCode. Il demande d’abord le plan, lit la liste des fichiers, puis l’applique.</p>",
+      {
+        "code": "npx @aikido-method/cli@1.6.0 init --host opencode\nnpx @aikido-method/cli@1.6.0 init --host opencode --yes",
+        "lang": "bash",
+        "caption": "La première commande n’écrit rien. La seconde applique le plan qu’elle a montré."
+      },
+      "<p>Il tape <code>/</code> et retrouve les mêmes commandes que Camille. Il pose la question qu’elle posait vendredi, et l’assistant part des mêmes règles.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Ce qui reste",
+            "items": [
+              "Les règles et décisions du projet, dans <code>.aikido/</code>",
+              "Les commandes, avec les mêmes noms",
+              "Le plan montré avant toute écriture"
+            ]
+          },
+          "right": {
+            "title": "Ce qui s’adapte",
+            "items": [
+              "Le dossier que lit l’assistant",
+              "La façon d’appeler une commande",
+              "Les limites données à chaque agent, quand l’assistant les gère"
+            ]
+          }
+        }
+      },
+      {
+        "h2": "Lu par l’assistant lui-même"
+      },
+      "<p>Un fichier correct sur le disque prouve peu si l’assistant ne le lit pas. Nous avons donc installé les outils publics en ligne de commande dans des conteneurs jetables, donné à chacun un projet neuf et relevé ce qu’il avait chargé.</p>",
+      {
+        "stats": [
+          {
+            "value": "43 + 13",
+            "label": "commandes et skills listés par OpenCode 1.19.6, avec 16 agents"
+          },
+          {
+            "value": "56 / 56",
+            "label": "skills activés par Hermes Agent 0.23.5 après son propre scan de sécurité"
+          },
+          {
+            "value": "16",
+            "label": "agents chargés par Devin CLI, dont le diagnostic ne signale aucun échec"
+          }
+        ]
+      },
+      "<p>Ces contrôles du 30 novembre 2026 portent sur le chargement, avant toute conversation. Ils en valaient la peine : dans <a href=\"https://opencode.ai/docs/agents/\" title=\"OpenCode — Agents\">OpenCode</a>, la version stable et la suivante décrivent différemment les permissions d’un agent. C’est en relisant le fichier depuis l’outil lui-même que nous avons choisi la forme que les deux comprennent, pour qu’un agent en lecture seule le soit vraiment.</p>",
+      {
+        "callout": "Une distribution est finie quand l’assistant montre ce qu’il a chargé, pas quand les fichiers sont en place.",
+        "title": "À retenir"
+      },
+      {
+        "h2": "Les seize distributions"
+      },
+      {
+        "cards": [
+          {
+            "title": "Dans l’éditeur",
+            "text": "VS Code Copilot, Cursor, Devin Desktop, Zoo Code, Antigravity, Amazon Q Developer."
+          },
+          {
+            "title": "Dans le terminal",
+            "text": "Claude Code, Codex, Kiro CLI, OpenCode, Pi, Hermes Agent."
+          },
+          {
+            "title": "Dans le cloud ou au bureau",
+            "text": "GitHub Copilot, Claude Cowork, Microsoft Copilot Cowork."
+          },
+          {
+            "title": "Pour transformer du code",
+            "text": "AWS Transform custom, avec des skills faits pour les transformations."
+          }
+        ]
+      },
+      "<p>Vous utilisez Roo Code ? Votre projet se met à jour avec la distribution Zoo Code, qui lit les mêmes fichiers. Le détail du travail d’optimisation est dans <a href=\"news/version-1-6-0.html\">l’article sur la 1.6.0</a>.</p>",
+      {
+        "h2": "Essayer"
+      },
+      {
+        "steps": [
+          "Lancez <code>npx @aikido-method/cli@1.6.0 detect</code> pour voir les assistants trouvés sur votre machine.",
+          "Choisissez le vôtre sur la <a href=\"install.html\">page d’installation</a> et lisez le plan avant de l’appliquer.",
+          "Déjà installé ? <code>aikido sync</code> ajoute les assistants trouvés depuis."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Grok",
+            "title": "Cursor is now Grok Build",
+            "url": "https://grok.com/news/cursor-is-now-grok-build"
+          },
+          {
+            "publisher": "Devin Docs",
+            "title": "Devin Desktop FAQ",
+            "url": "https://docs.devin.ai/desktop/devin-desktop-faq"
+          },
+          {
+            "publisher": "Visual Studio Code",
+            "title": "Migrate customizations to the Copilot harness in VS Code",
+            "url": "https://code.visualstudio.com/docs/agent-customization/migrate-customizations"
+          },
+          {
+            "publisher": "OpenCode",
+            "title": "Agents",
+            "url": "https://opencode.ai/docs/agents/"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Host integrations — 1.6.0",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.0/distribution/docs/host-integrations.md"
+          }
+        ]
+      }
+    ]
+  }
+}
