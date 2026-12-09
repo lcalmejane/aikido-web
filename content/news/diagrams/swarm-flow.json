@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "id": "swarm-flow",
+  "type": "flow",
+  "animate": true,
+  "title": {
+    "en": "From one card to a swarm",
+    "fr": "D’une carte à un swarm"
+  },
+  "desc": {
+    "en": "Seven steps, each with who acts: you confirm the plan; the orchestrator groups the sub-tasks into batches; the Task Store makes each card wait for its condition; the orchestrator gives each sub-task its model; the agents of a batch work in one shared Kimono RAG MCP session; Git keeps each finished step as a local commit; you merge the branch.",
+    "fr": "Sept étapes, chacune avec qui agit : vous confirmez le plan ; l’orchestrateur regroupe les sous-tâches en lots ; le Task Store fait attendre chaque carte sa condition ; l’orchestrateur donne à chaque sous-tâche son modèle ; les agents d’un lot travaillent dans une même session Kimono RAG MCP ; Git garde chaque étape terminée en commit local ; vous fusionnez la branche."
+  },
+  "nodes": [
+    {
+      "actor": "you",
+      "label": {
+        "en": "Read the plan, then confirm it",
+        "fr": "Lisez le plan, puis confirmez-le"
+      },
+      "note": {
+        "en": "nothing starts before your yes",
+        "fr": "rien ne démarre avant votre oui"
+      }
+    },
+    {
+      "actor": "orch",
+      "label": {
+        "en": "Group the sub-tasks into batches",
+        "fr": "Regrouper les sous-tâches en lots"
+      },
+      "note": {
+        "en": "never two agents on the same files at once",
+        "fr": "jamais deux agents sur les mêmes fichiers en même temps"
+      }
+    },
+    {
+      "actor": "store",
+      "label": {
+        "en": "Make each card wait for its turn",
+        "fr": "Faire attendre chaque carte son tour"
+      },
+      "note": {
+        "en": "the docs wait for the parser to be integrated",
+        "fr": "la doc attend que l’analyseur soit intégré"
+      }
+    },
+    {
+      "actor": "orch",
+      "label": {
+        "en": "Give each sub-task its model",
+        "fr": "Donner à chaque sous-tâche son modèle"
+      },
+      "note": {
+        "en": "small for the changelog, large for the parser",
+        "fr": "petit pour le journal, grand pour l’analyseur"
+      }
+    },
+    {
+      "actor": "kimono",
+      "label": {
+        "en": "Work together on one workbench",
+        "fr": "Travailler ensemble sur un même établi"
+      },
+      "note": {
+        "en": "each agent sees the others’ writes, without overwriting",
+        "fr": "chaque agent voit les écritures des autres, sans écraser"
+      }
+    },
+    {
+      "actor": "git",
+      "label": {
+        "en": "Save each finished step",
+        "fr": "Garder chaque étape terminée"
+      },
+      "note": {
+        "en": "a local commit, never pushed",
+        "fr": "un commit local, jamais poussé"
+      }
+    },
+    {
+      "actor": "you",
+      "label": {
+        "en": "Review and merge the branch",
+        "fr": "Relisez et fusionnez la branche"
+      },
+      "note": {
+        "en": "the last word stays yours",
+        "fr": "le dernier mot vous revient"
+      }
+    }
+  ],
+  "actors": {
+    "you": {
+      "label": {
+        "en": "You",
+        "fr": "Vous"
+      },
+      "color": 1
+    },
+    "orch": {
+      "label": {
+        "en": "Orchestrator",
+        "fr": "Orchestrateur"
+      },
+      "color": 3
+    },
+    "store": {
+      "label": {
+        "en": "Task Store",
+        "fr": "Task Store"
+      },
+      "color": 2
+    },
+    "kimono": {
+      "label": {
+        "en": "Kimono",
+        "fr": "Kimono"
+      },
+      "color": 4
+    },
+    "git": {
+      "label": {
+        "en": "Git",
+        "fr": "Git"
+      },
+      "color": 5
+    }
+  }
+}

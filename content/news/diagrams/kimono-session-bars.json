@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-session-bars",
+  "type": "bars",
+  "title": {
+    "en": "Four agents, ten edits each (ms, median of 5 runs)",
+    "fr": "Quatre agents, dix modifications chacun (ms, médiane de 5 essais)"
+  },
+  "desc": {
+    "en": "Horizontal bars compare the time for the same work: 155 ms with one shared Kimono session, 4,460 ms with one Git worktree per agent, one commit per edit and the merges.",
+    "fr": "Des barres horizontales comparent le temps du même travail : 155 ms avec une session Kimono partagée, 4 460 ms avec un worktree Git par agent, un commit par modification et les fusions."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Shared Kimono session",
+        "fr": "Session Kimono partagée"
+      },
+      "value": 155,
+      "note": {
+        "en": "one worktree for all, one checkpoint per agent",
+        "fr": "un worktree pour tous, un checkpoint par agent"
+      }
+    },
+    {
+      "label": {
+        "en": "Git worktrees and merges",
+        "fr": "Worktrees Git et fusions"
+      },
+      "value": 4460,
+      "note": {
+        "en": "one worktree per agent, one commit per edit",
+        "fr": "un worktree par agent, un commit par modification"
+      }
+    }
+  ]
+}

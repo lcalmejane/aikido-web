@@ -258,6 +258,33 @@
         "en": "Kido, the small robot in a karate gi, shows one open book to a circle of round cushions",
         "fr": "Kido, le petit robot en kimono, montre un même livre ouvert à un cercle de coussins"
       }
+    },
+    "hero-version-1-6-1": {
+      "src": "assets/images/news/version-1-6-1.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a karate gi, holds up a glowing golden card beside a low wooden table where three piles of cards (thin, medium and tall) stand in front of three small helper robots of matching sizes",
+        "fr": "Kido, le petit robot en kimono, lève une carte dorée lumineuse à côté d’une table basse en bois où trois piles de cartes (fine, moyenne et haute) attendent devant trois petits robots assistants de tailles assorties"
+      }
+    },
+    "hero-kimono-work-sessions": {
+      "src": "assets/images/news/kimono-work-sessions.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a karate gi, presses a glowing golden seal onto a shared open notebook while three small helper robots kneel around the same low wooden table, brushes in hand",
+        "fr": "Kido, le petit robot en kimono, appose un sceau doré lumineux sur un carnet ouvert partagé, tandis que trois petits robots assistants, pinceau en main, sont agenouillés autour de la même table basse en bois"
+      }
+    },
+    "hero-card-to-swarm": {
+      "src": "assets/images/news/card-to-swarm.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a karate gi, stands on a large golden card and raises a wooden baton as smaller cards float away; three helper robots already work side by side at a shared table while three more wait in line with their cards, waving cheerfully",
+        "fr": "Kido, le petit robot en kimono, debout sur une grande carte dorée, lève une baguette en bois pendant que de petites cartes s’envolent ; trois robots assistants travaillent déjà côte à côte à une table commune, trois autres attendent en file, leurs cartes en main, et saluent joyeusement"
+      }
     }
   }
 }

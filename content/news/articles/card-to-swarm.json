@@ -1,0 +1,213 @@
+{
+  "slug": "card-to-swarm",
+  "nature": "guide",
+  "domains": [
+    "orchestration",
+    "search"
+  ],
+  "date": "2026-12-09",
+  "tag": {
+    "en": "Method",
+    "fr": "Méthode"
+  },
+  "image": "hero-card-to-swarm",
+  "layout": "reportage",
+  "en": {
+    "title": "From one card to a swarm, without the agents stepping on each other",
+    "summary": "AI-KIDO 1.6.1 and Kimono RAG MCP 0.9.19 let an orchestrator split one request among several agents: who starts when, who writes where, with which model, on one shared workbench.",
+    "body": [
+      "<p>Camille writes a single card: rework her project’s parser, with its tests, its command line, its documentation and its changelog. With one agent, the work moves file by file. With several, it goes faster, on three conditions: two agents must never change the same file at the same time, the documentation must describe the new parser, not the old one, and a simple task, such as adding a line to the changelog, must not take up the most powerful model, which is also the most expensive.</p>",
+      "<p>This guide follows that card from start to finish, with AI-KIDO 1.6.1 and Kimono RAG MCP 0.9.19. You need an orchestrator able to hand work to other agents: a Core Agent, or an assistant that can launch sub-agents.</p>",
+      {
+        "diagram": "swarm-flow",
+        "caption": "Who does what, step by step. Each colour is one actor: you open and close the chain, the tools keep the order in between."
+      },
+      {
+        "h2": "First the plan, then the work"
+      },
+      "<p>The orchestrator splits the card into sub-tasks and estimates, for each one, the files it will change. Nothing starts yet. With a Core Agent, the plan is sent in two steps: the first call shows what will be created, the second creates it. Sending the same plan twice creates nothing twice.</p>",
+      {
+        "code": "node task.mjs task plan send --file refactor.plan.json\nnode task.mjs task plan send --file refactor.plan.json --confirm",
+        "lang": "bash",
+        "caption": "Preview first, then confirmation. If the Core Agent is configured but does not answer, the command is refused instead of running on your machine."
+      },
+      {
+        "h2": "Who works side by side, who waits"
+      },
+      "<p>The parser and the command line will both change <code>src/parser/</code>. If they worked at the same time, they would get in each other’s way. So AI-KIDO sorts the sub-tasks into batches: the agents of one batch work in parallel, and batches run one after the other. A folder shared by two sub-tasks is given to only one of them, and a sub-task whose files are unknown is set aside instead of being placed at random.</p>",
+      "<p>Here is what the orchestrator receives for Camille’s four sub-tasks:</p>",
+      {
+        "code": "{\n  \"batches\": [[\"parser\", \"tests\"], [\"cli\"], [\"changelog\"]],\n  \"shared\": [{ \"path\": \"src/parser/**\", \"subtasks\": [\"parser\", \"cli\"], \"owner\": \"parser\" }],\n  \"unknown\": [\"changelog\"],\n  \"conflicts\": [{ \"between\": [\"parser\", \"cli\"], \"paths\": [\"src/parser/**\"] }]\n}",
+        "lang": "json",
+        "caption": "Real output of <code>planSubtaskBatches</code> (AI-KIDO 1.6.1) for these four sub-tasks: parser and tests first, then the command line, with the changelog set aside. It guides the orchestrator and is never copied into the agents’ instructions."
+      },
+      "<p>The same comparison feeds the backlog’s dependency study. When it finds two cards writing in the same place, an agent can propose to link them and explain why; Camille accepts or refuses.</p>",
+      {
+        "h2": "When the documentation may start"
+      },
+      "<p>The documentation card waits for the parser card, and not just for its acceptance: its work must be integrated into the project. That is what the <code>until: integrated</code> condition says. Until then, the documentation agent does not start. If the parser card is cancelled, the documentation card says so and offers three choices: remove the link, restart the other card, or cancel itself too.</p>",
+      {
+        "h2": "The right model for each sub-task"
+      },
+      "<p>Each sub-task has a difficulty level, set by Camille or computed without any model. The parser goes to the most powerful model, the changelog to a smaller one. At confirmation, the chosen model and up to five backup models are frozen. If an attempt fails, the next one moves up a level, never down. And if no authorized model fits, the sub-task stops instead of going to an unexpected model.</p>",
+      {
+        "h2": "One workbench for the whole batch"
+      },
+      "<p>The agents of a batch do not each copy the project. The orchestrator opens a Kimono RAG MCP session on the task’s worktree, that is, the Git working copy set aside for the task, and gives its identifier to every agent. When the tests agent writes a file, the parser agent finds it on its next search. If an agent tries to replace a file that another one has just changed, the write is refused: it rereads the file, then tries again.</p>",
+      "<p>Each finished step becomes a local commit under the agent’s name. In the repository’s test, four agents making ten edits each finish in about 155 ms with the session, against about 4.5 s when each agent has its own Git worktree and everything must be merged afterwards. The <a href=\"news/kimono-work-sessions.html\">Kimono article</a> details this measure and its limits.</p>",
+      {
+        "pullstat": {
+          "value": "155 ms vs 4,460 ms",
+          "label": "four agents, ten edits each: one shared Kimono session, against one Git worktree per agent (median of 5 runs, Apple M4 Max, 9 December 2026)"
+        }
+      },
+      {
+        "h2": "Nothing happens behind your back"
+      },
+      "<p>The swarm goes faster, but you keep control of every decision. A proposed link waits for Camille’s approval. A model that is not authorized is never used. If the Core Agent does not answer, the command stops instead of quietly switching to your machine. Commits are never pushed, and if a session is abandoned, its uncommitted files are listed, not committed. On a shared project, a team member sees other people’s cards masked.</p>",
+      {
+        "callout": "Parallel agents are only faster if they never undo each other’s work. Order first, then speed.",
+        "title": "Remember"
+      },
+      {
+        "h2": "What you need"
+      },
+      {
+        "steps": [
+          "Update AI-KIDO to 1.6.1: run <code>npx @aikido-method/cli@1.6.1 update</code>, then the same command with <code>--yes</code>.",
+          "Update the Kimono RAG MCP extension to 0.9.19 from the VS Code Marketplace.",
+          "List on each card the files it will change, link those that must wait, and let your orchestrator propose the batches before you confirm."
+        ]
+      },
+      "<p>Each piece has its own article: <a href=\"news/version-1-6-1.html\">the order, difficulty and model of tasks in AI-KIDO 1.6.1</a>, and <a href=\"news/kimono-work-sessions.html\">the shared workbench of Kimono RAG MCP 0.9.19</a>. The general principles of a swarm, when to work in parallel and how to reuse context, are explained in <a href=\"news/swarm-team.html\">our article on swarms</a>.</p>",
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Release 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/releases/tag/1.6.1"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "parallel-plan.mjs — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/task-store/parallel-plan.mjs"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Task Store CLI — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/distribution/npm/docs/task-store.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Swarm rules — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/orchestrator/swarm.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Release v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "D’une carte à un swarm, sans que les agents se marchent dessus",
+    "summary": "AI-KIDO 1.6.1 et Kimono RAG MCP 0.9.19 permettent à un orchestrateur de répartir une demande entre plusieurs agents : qui démarre quand, qui écrit où, avec quel modèle, et sur un même établi.",
+    "body": [
+      "<p>Camille écrit une seule carte : refaire l’analyseur de son projet, avec ses tests, sa ligne de commande, sa documentation et son journal des modifications. Avec un seul agent, le travail avance fichier par fichier. Avec plusieurs, il va plus vite, à trois conditions : deux agents ne doivent jamais modifier le même fichier en même temps, la documentation doit décrire le nouvel analyseur, pas l’ancien, et une tâche simple, comme ajouter une ligne au journal, ne doit pas occuper le modèle le plus puissant, qui est aussi le plus cher.</p>",
+      "<p>Ce guide suit cette carte du début à la fin, avec AI-KIDO 1.6.1 et Kimono RAG MCP 0.9.19. Il faut un orchestrateur capable de confier du travail à d’autres agents : un Core Agent, ou un assistant qui sait lancer des sous-agents.</p>",
+      {
+        "diagram": "swarm-flow",
+        "caption": "Qui fait quoi, étape par étape. Chaque couleur est un acteur : vous ouvrez et fermez la chaîne, les outils gardent l’ordre entre les deux."
+      },
+      {
+        "h2": "D’abord le plan, ensuite le travail"
+      },
+      "<p>L’orchestrateur découpe la carte en sous-tâches et estime, pour chacune, les fichiers qu’elle va modifier. Rien ne démarre encore. Avec un Core Agent, le plan est envoyé en deux temps : le premier appel montre ce qui sera créé, le second le crée. Envoyer deux fois le même plan ne crée rien en double.</p>",
+      {
+        "code": "node task.mjs task plan send --file refactor.plan.json\nnode task.mjs task plan send --file refactor.plan.json --confirm",
+        "lang": "bash",
+        "caption": "D’abord l’aperçu, puis la confirmation. Si le Core Agent est configuré mais ne répond pas, la commande est refusée au lieu de s’exécuter sur votre machine."
+      },
+      {
+        "h2": "Qui travaille côte à côte, qui attend"
+      },
+      "<p>L’analyseur et la ligne de commande vont tous deux modifier <code>src/parser/</code>. S’ils travaillaient en même temps, ils se gêneraient. AI-KIDO range donc les sous-tâches en lots : les agents d’un même lot travaillent en parallèle, et les lots passent l’un après l’autre. Un dossier commun à deux sous-tâches est confié à une seule d’entre elles, et une sous-tâche dont on ne connaît pas les fichiers est mise à part au lieu d’être placée au hasard.</p>",
+      "<p>Voici ce que l’orchestrateur reçoit pour les quatre sous-tâches de Camille :</p>",
+      {
+        "code": "{\n  \"batches\": [[\"parser\", \"tests\"], [\"cli\"], [\"changelog\"]],\n  \"shared\": [{ \"path\": \"src/parser/**\", \"subtasks\": [\"parser\", \"cli\"], \"owner\": \"parser\" }],\n  \"unknown\": [\"changelog\"],\n  \"conflicts\": [{ \"between\": [\"parser\", \"cli\"], \"paths\": [\"src/parser/**\"] }]\n}",
+        "lang": "json",
+        "caption": "Résultat réel de <code>planSubtaskBatches</code> (AI-KIDO 1.6.1) pour ces quatre sous-tâches : l’analyseur et les tests d’abord, puis la ligne de commande, et le journal à part. Ce résultat guide l’orchestrateur ; il n’est jamais recopié dans les consignes des agents."
+      },
+      "<p>La même comparaison sert à l’étude des dépendances du backlog. Quand elle trouve deux cartes qui écrivent au même endroit, un agent peut proposer de les relier, en expliquant pourquoi ; Camille accepte ou refuse.</p>",
+      {
+        "h2": "Quand la documentation peut démarrer"
+      },
+      "<p>La carte de documentation attend celle de l’analyseur, et pas seulement qu’elle soit acceptée : il faut que son travail soit intégré au projet. C’est ce qu’indique la condition <code>until: integrated</code>. Tant que ce n’est pas le cas, l’agent de documentation ne démarre pas. Si la carte de l’analyseur est annulée, la carte de documentation le signale et propose trois choix : supprimer le lien, relancer l’autre carte ou s’annuler elle aussi.</p>",
+      {
+        "h2": "Un modèle adapté à chaque sous-tâche"
+      },
+      "<p>Chaque sous-tâche a un niveau de difficulté, indiqué par Camille ou calculé sans modèle. L’analyseur part sur le modèle le plus puissant, le journal sur un plus petit. Au moment de la confirmation, le modèle choisi et jusqu’à cinq modèles de secours sont figés. Si un essai échoue, le suivant passe au niveau au-dessus, jamais en dessous. Et si aucun modèle autorisé ne convient, la sous-tâche s’arrête au lieu de partir sur un modèle imprévu.</p>",
+      {
+        "h2": "Un même établi pour tout le lot"
+      },
+      "<p>Les agents d’un lot ne copient pas chacun le projet. L’orchestrateur ouvre une session Kimono RAG MCP sur le worktree de la tâche, c’est-à-dire la copie de travail Git qui lui est réservée, et donne son identifiant à chaque agent. Quand l’agent des tests écrit un fichier, l’agent de l’analyseur le trouve à sa recherche suivante. Si un agent essaie de remplacer un fichier qu’un autre vient de modifier, l’écriture est refusée : il relit le fichier, puis recommence.</p>",
+      "<p>Chaque étape terminée devient un commit local, au nom de l’agent. Dans le test du dépôt, quatre agents qui font dix modifications chacun terminent en 155 ms environ avec la session, contre 4,5 s environ quand chaque agent a son propre worktree Git et qu’il faut ensuite tout fusionner. L’<a href=\"news/kimono-work-sessions.html\">article sur Kimono</a> détaille cette mesure et ses limites.</p>",
+      {
+        "pullstat": {
+          "value": "155 ms contre 4 460 ms",
+          "label": "quatre agents, dix modifications chacun : une session Kimono partagée, contre un worktree Git par agent (médiane de 5 essais, Apple M4 Max, 9 décembre 2026)"
+        }
+      },
+      {
+        "h2": "Rien ne se passe dans votre dos"
+      },
+      "<p>Le swarm va plus vite, mais vous gardez la main sur chaque décision. Un lien proposé attend l’accord de Camille. Un modèle non autorisé n’est jamais utilisé. Si le Core Agent ne répond pas, la commande s’arrête au lieu de passer en douce sur votre machine. Les commits ne sont jamais poussés, et si une session est abandonnée, ses fichiers non commités sont listés, pas commités. Sur un projet partagé, un membre de l’équipe voit les cartes des autres en mode masqué.</p>",
+      {
+        "callout": "Des agents en parallèle ne vont plus vite que s’ils ne défont jamais le travail des autres. D’abord l’ordre, ensuite la vitesse.",
+        "title": "À retenir"
+      },
+      {
+        "h2": "Ce qu’il vous faut"
+      },
+      {
+        "steps": [
+          "Mettez AI-KIDO à jour en 1.6.1 : lancez <code>npx @aikido-method/cli@1.6.1 update</code>, puis la même commande avec <code>--yes</code>.",
+          "Mettez l’extension Kimono RAG MCP à jour en 0.9.19 depuis le VS Code Marketplace.",
+          "Indiquez sur chaque carte les fichiers qu’elle va modifier, reliez celles qui doivent attendre, et laissez votre orchestrateur proposer les lots avant de confirmer."
+        ]
+      },
+      "<p>Chaque brique a son propre article : <a href=\"news/version-1-6-1.html\">l’ordre, la difficulté et le modèle des tâches dans AI-KIDO 1.6.1</a>, et <a href=\"news/kimono-work-sessions.html\">l’établi commun de Kimono RAG MCP 0.9.19</a>. Les principes généraux d’un swarm, quand paralléliser et comment réutiliser le contexte, sont expliqués dans <a href=\"news/swarm-team.html\">notre article sur les swarms</a>.</p>",
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Version 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/releases/tag/1.6.1"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "parallel-plan.mjs — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/task-store/parallel-plan.mjs"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "CLI du Task Store — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/distribution/npm/docs/task-store.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Règles du swarm — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/orchestrator/swarm.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Version v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19"
+          }
+        ]
+      }
+    ]
+  }
+}

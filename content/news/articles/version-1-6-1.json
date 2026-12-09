@@ -1,0 +1,305 @@
+{
+  "slug": "version-1-6-1",
+  "nature": "release",
+  "domains": [
+    "orchestration",
+    "development"
+  ],
+  "date": "2026-12-09",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-version-1-6-1",
+  "layout": "guide",
+  "en": {
+    "title": "Version 1.6.1: tasks that know their order, their size and their model",
+    "summary": "With AI-KIDO 1.6.1, a card waits for the right moment to start, write conflicts are found in advance, and each task, measured without any model, goes to the smallest model able to do it.",
+    "body": [
+      "<p>Camille is preparing a refactor of her project’s parser. Her backlog holds five cards: the parser, its tests, its documentation, the command line that uses it, and the changelog. In 1.6.0, a card could only say that it depended on another one. In 1.6.1, each card can also say when it can start, which files it will touch, whether it is simple or hard, and which model it needs.</p>",
+      {
+        "h2": "A card waits for the right moment"
+      },
+      "<p>The documentation must describe the new parser, not the old one. So it is not enough for the parser card to be accepted: its changes must have reached the project. Camille links the two cards with this condition:</p>",
+      {
+        "code": "node task.mjs task link <docs card> --after <parser card> --until integrated",
+        "lang": "bash",
+        "caption": "The documentation card waits until the parser work is integrated. With <code>--join any</code>, a card waiting for several others would start as soon as one of them is ready."
+      },
+      "<p>A card can also wait until another one is accepted (<code>accepted</code>), finished (<code>finished</code>), failed (<code>failed</code>) or cancelled (<code>cancelled</code>), with a delay if needed. If Camille says nothing, AI-KIDO chooses: “integrated” when the second card reads files the first one changes, “accepted” otherwise. A link that is only there for information never blocks anyone.</p>",
+      "<p>Sometimes a condition can no longer be met, for example because the card being waited for was cancelled. The waiting card then says so and offers three choices: remove the link, restart the other card, or cancel itself too. AI-KIDO also refuses a link that would create a loop, and shows that loop.</p>",
+      {
+        "h2": "Conflicts found before they happen"
+      },
+      "<p>Each card can list the files it plans to change. The dependency study compares these lists. Here, the parser card and the command-line card both plan to write in <code>src/parser/</code>: the study reports a write conflict. It also reports cards that listed nothing, links that duplicate others, and loops.</p>",
+      "<p>An agent can then propose to link two cards and explain why: one must come before the other, they share a resource, or one needs information from the other. The link stays a proposal until Camille accepts or refuses it.</p>",
+      {
+        "h2": "Each task states how hard it is"
+      },
+      "<p>Every command, skill, agent, workflow and card now carries a difficulty level: <code>low</code> (simple), <code>medium</code> or <code>high</code> (hard). Camille can set it herself on a card. Otherwise AI-KIDO computes it without calling any model, from simple criteria: the share of steps a script cannot do, the length of the request, the number of steps and branches, the files touched, the confirmations asked for, and a few words that signal a risk.</p>",
+      {
+        "code": "node .aikido/hard_points/system/optimize/complexity.mjs \\\n  .aikido/hard_points/commands/aikido-delete-task.md\n# → medium, 4 points\nnode .aikido/hard_points/system/optimize/complexity.mjs \\\n  .aikido/hard_points/commands/analyse-project.md\n# → high, 7 points",
+        "lang": "bash",
+        "caption": "The same input always gives the same level, with the same reasons. The result is written at the top of the file, with a fingerprint of the input."
+      },
+      {
+        "stats": [
+          {
+            "value": "4 → medium",
+            "label": "deleting a finished task: 83 % of the steps need a model, one word signals a risk"
+          },
+          {
+            "value": "7 → high",
+            "label": "analysing a project: 96 % of the steps need a model, 654 words, one word signals a risk"
+          },
+          {
+            "value": "0",
+            "label": "model calls to compute a level"
+          }
+        ]
+      },
+      {
+        "h2": "The smallest model that will do, then one step up"
+      },
+      "<p>Whoever sets up the assistants states, for each available model (called a “route”), the level it can handle: a small, fast model for <code>low</code>, a mid-sized one for <code>medium</code>, the most powerful for <code>high</code>. Services that pick their own model, such as OmniRoute, Copilot Auto or Claude Code, are declared <code>auto</code>. No more price grid as in earlier versions: no price is entered, the only rule is that a <code>low</code> model costs less than a <code>medium</code> one, which costs less than a <code>high</code> one.</p>",
+      {
+        "diagram": "v161-routing-flow",
+        "caption": "How the orchestrator picks a route (<code>routing</code> v3 rules), in order."
+      },
+      "<p>So the changelog card goes to a mid-sized model, and the parser card to the most powerful one. If an attempt fails, the next one moves up a level, never down. A model that too rarely succeeds at this kind of task is left out. And if no authorized model fits, the orchestrator answers <code>blocked</code> instead of using one that nobody authorized.</p>",
+      {
+        "callout": "Giving every task to the most powerful model costs money for nothing; giving it to the smallest makes difficult tasks fail and start over. The level of the task decides, not a price list.",
+        "title": "Remember"
+      },
+      {
+        "h2": "A launch that does not change along the way"
+      },
+      "<p>When Camille confirms a task, AI-KIDO freezes its launch settings in an “envelope”: the workflow, where it runs, the chosen model and up to five backup models in order, the allowed tools, the context, the rights and the limits. The envelope holds references only, never a secret, and each new attempt gets its own. A workflow step can also require its own model.</p>",
+      "<p>If her project uses a Core Agent, the command line can send it a whole plan in two steps: the first call shows what will be created, the second creates it. Sending the same plan twice creates nothing twice. If the Core Agent is configured but does not answer, commands are refused (<code>host_unavailable</code>) instead of quietly running on Camille’s machine; every answer says where it ran.</p>",
+      {
+        "h2": "Workflows that follow the work"
+      },
+      {
+        "cards": [
+          {
+            "title": "Chained workflows",
+            "text": "When a card finishes, a <code>workflow-chain/1</code> rule can create the next cards, hand over to another workflow, or send the card back to an earlier step. A chain can be checked and simulated before use, and its loops are limited."
+          },
+          {
+            "title": "Synchronized workflows",
+            "text": "<code>workflow-sync/1</code> compares two copies of the same workflow with their original version. If both were changed differently, that is a conflict to settle: the newest one does not win by default."
+          },
+          {
+            "title": "Changing workflow",
+            "text": "A card can move to another workflow, or back to an earlier step. Beforehand, AI-KIDO shows exactly what changes: work to redo, tools gained or lost, cards affected. The card’s history is kept."
+          },
+          {
+            "title": "Repeating tasks",
+            "text": "<code>task series</code> saves a recurring card on a Core Agent, which launches it on each due date. If a date is missed, a single catch-up run is offered."
+          }
+        ]
+      },
+      {
+        "h2": "A backlog shared by a team"
+      },
+      "<p>On a shared project, each person has a role. A member sees every card of the project but changes only their own; other people’s cards appear masked, without their prompt or detailed result. An admin can see and change everything. Each card gets a short number in the project, can be moved in the list or to another backlog, and can carry an estimate in sessions or minutes. When nobody knows, the estimate stays empty instead of being made up.</p>",
+      {
+        "h2": "What it changes for a swarm"
+      },
+      "<p>Together, these changes let an orchestrator split a request among several agents working in parallel without getting in each other’s way: it knows who starts when, who writes where and with which model. The <a href=\"news/card-to-swarm.html\">next article</a> follows a whole refactor from one card to a swarm, with Kimono RAG MCP as the shared workbench.</p>",
+      {
+        "h2": "Also in 1.6.1"
+      },
+      "<p>The <code>ai-hub/2</code> profile describes eight families of capabilities; each one is declared, then checked by a test. <code>workflow/2</code> states what a card may change in its workflow and keeps the layout of its diagram. Finally, broken links in the knowledge base are repaired.</p>",
+      {
+        "h2": "Try it"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.1 update\nnpx @aikido-method/cli@1.6.1 update --yes",
+        "lang": "bash",
+        "caption": "The first command only shows what will change; the second applies the changes. Cards that still use <code>dependsOn</code> must move to <code>predecessors</code>; plans keep <code>dependsOn</code>."
+      },
+      {
+        "steps": [
+          "Commit your project, run the first command and read what it plans to do.",
+          "Run the second one. It stops if a file you changed needs your decision.",
+          "Compute the level of one of your commands or cards, and compare it with what you would have guessed."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Release 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/releases/tag/1.6.1"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Task Store CLI — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/distribution/npm/docs/task-store.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Orchestration system skill — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/orchestrator/SKILL.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "complexity.mjs — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/optimize/complexity.mjs"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "task-launch/1 — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/task-store/references/task-launch.schema.json"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Version 1.6.1 : des tâches qui connaissent leur ordre, leur taille et leur modèle",
+    "summary": "Avec AI-KIDO 1.6.1, une carte attend le bon moment pour démarrer, les conflits d’écriture sont repérés à l’avance, et chaque tâche, mesurée sans modèle, part sur le plus petit modèle capable de la faire.",
+    "body": [
+      "<p>Camille prépare la refonte de l’analyseur (le parser) de son projet. Son backlog compte cinq cartes : l’analyseur, ses tests, sa documentation, la ligne de commande qui l’utilise, et le journal des modifications. En 1.6.0, une carte pouvait seulement dire qu’elle dépendait d’une autre. En 1.6.1, chaque carte peut aussi dire quand elle peut démarrer, quels fichiers elle va toucher, si elle est simple ou difficile, et de quel modèle elle a besoin.</p>",
+      {
+        "h2": "Une carte attend le bon moment"
+      },
+      "<p>La documentation doit décrire le nouvel analyseur, pas l’ancien. Il ne suffit donc pas que la carte de l’analyseur soit acceptée : ses changements doivent être arrivés dans le projet. Camille relie les deux cartes avec cette condition :</p>",
+      {
+        "code": "node task.mjs task link <carte docs> --after <carte analyseur> --until integrated",
+        "lang": "bash",
+        "caption": "La carte de documentation attend que le travail sur l’analyseur soit intégré. Avec <code>--join any</code>, une carte qui attend plusieurs autres démarrerait dès que l’une d’elles est prête."
+      },
+      "<p>Une carte peut aussi attendre qu’une autre soit acceptée (<code>accepted</code>), terminée (<code>finished</code>), en échec (<code>failed</code>) ou annulée (<code>cancelled</code>), avec un délai si besoin. Si Camille ne précise rien, AI-KIDO choisit : « intégrée » quand la seconde carte lit des fichiers que la première modifie, « acceptée » sinon. Un lien qui sert seulement d’information ne bloque jamais personne.</p>",
+      "<p>Parfois, la condition ne peut plus être remplie, par exemple parce que la carte attendue a été annulée. La carte qui attendait le signale alors et propose trois choix : supprimer le lien, relancer l’autre carte ou s’annuler elle aussi. AI-KIDO refuse aussi un lien qui créerait une boucle, et montre cette boucle.</p>",
+      {
+        "h2": "Des conflits repérés avant qu’ils arrivent"
+      },
+      "<p>Chaque carte peut indiquer les fichiers qu’elle prévoit de modifier. L’étude des dépendances compare ces listes. Ici, la carte de l’analyseur et celle de la ligne de commande prévoient toutes deux d’écrire dans <code>src/parser/</code> : l’étude signale un conflit d’écriture. Elle signale aussi les cartes qui n’ont rien indiqué, les liens qui font double emploi et les boucles.</p>",
+      "<p>Un agent peut alors proposer de relier deux cartes, en expliquant pourquoi : l’une doit passer avant l’autre, elles se partagent une ressource, ou l’une a besoin d’une information de l’autre. Le lien reste une proposition tant que Camille ne l’a pas accepté ou refusé.</p>",
+      {
+        "h2": "Chaque tâche indique sa difficulté"
+      },
+      "<p>Chaque commande, skill, agent, workflow et carte porte maintenant un niveau de difficulté : <code>low</code> (simple), <code>medium</code> (moyen) ou <code>high</code> (difficile). Camille peut l’indiquer elle-même sur une carte. Sinon, AI-KIDO le calcule sans faire appel à un modèle, à partir de critères simples : la part des étapes qu’un script ne sait pas faire, la longueur de la demande, le nombre d’étapes et de branches, les fichiers touchés, les confirmations demandées et quelques mots qui signalent un risque.</p>",
+      {
+        "code": "node .aikido/hard_points/system/optimize/complexity.mjs \\\n  .aikido/hard_points/commands/aikido-delete-task.md\n# → medium, 4 points\nnode .aikido/hard_points/system/optimize/complexity.mjs \\\n  .aikido/hard_points/commands/analyse-project.md\n# → high, 7 points",
+        "lang": "bash",
+        "caption": "La même entrée donne toujours le même niveau, avec les mêmes raisons. Le résultat est écrit en tête du fichier, avec une empreinte de l’entrée."
+      },
+      {
+        "stats": [
+          {
+            "value": "4 → medium",
+            "label": "supprimer une tâche terminée : 83 % des étapes demandent un modèle, un mot signale un risque"
+          },
+          {
+            "value": "7 → high",
+            "label": "analyser un projet : 96 % des étapes demandent un modèle, 654 mots, un mot signale un risque"
+          },
+          {
+            "value": "0",
+            "label": "appel à un modèle pour calculer un niveau"
+          }
+        ]
+      },
+      {
+        "h2": "Le plus petit modèle qui suffit, puis un cran au-dessus"
+      },
+      "<p>La personne qui configure les assistants indique, pour chaque modèle disponible (on parle de « route »), le niveau qu’il peut traiter : un petit modèle rapide pour <code>low</code>, un modèle moyen pour <code>medium</code>, le plus puissant pour <code>high</code>. Les services qui choisissent eux-mêmes leur modèle, comme OmniRoute, Copilot Auto ou Claude Code, sont déclarés <code>auto</code>. Plus besoin de grille de prix comme dans les versions précédentes : on ne saisit aucun prix, on pose seulement qu’un modèle <code>low</code> coûte moins qu’un <code>medium</code>, qui coûte moins qu’un <code>high</code>.</p>",
+      {
+        "diagram": "v161-routing-flow",
+        "caption": "Comment l’orchestrateur choisit une route (règles <code>routing</code> v3), dans l’ordre."
+      },
+      "<p>La carte du journal des modifications part donc sur un modèle moyen, celle de l’analyseur sur le plus puissant. Si un essai échoue, le suivant passe au niveau au-dessus, jamais en dessous. Un modèle qui réussit trop rarement ce type de tâche est écarté. Et si aucun modèle autorisé ne convient, l’orchestrateur répond <code>blocked</code> au lieu d’en utiliser un que personne n’a autorisé.</p>",
+      {
+        "callout": "Confier chaque tâche au modèle le plus puissant coûte cher pour rien ; la confier au plus petit fait échouer les tâches difficiles, qu’il faut recommencer. C’est le niveau de la tâche qui décide, pas une liste de prix.",
+        "title": "À retenir"
+      },
+      {
+        "h2": "Un lancement qui ne change pas en cours de route"
+      },
+      "<p>Quand Camille confirme une tâche, AI-KIDO fige ses paramètres de lancement dans une « enveloppe » : le workflow, l’endroit où elle s’exécute, le modèle choisi et jusqu’à cinq modèles de secours dans l’ordre, les outils permis, le contexte, les droits et les limites. L’enveloppe ne contient que des références, jamais de secret, et chaque nouvel essai reçoit la sienne. Une étape de workflow peut aussi imposer son propre modèle.</p>",
+      "<p>Si son projet utilise un Core Agent, la ligne de commande peut lui envoyer un plan complet en deux temps : le premier appel montre ce qui sera créé, le second le crée. Envoyer deux fois le même plan ne crée rien en double. Si le Core Agent est configuré mais ne répond pas, les commandes sont refusées (<code>host_unavailable</code>) au lieu de s’exécuter discrètement sur la machine de Camille ; chaque réponse indique où elle s’est exécutée.</p>",
+      {
+        "h2": "Des workflows qui suivent le travail"
+      },
+      {
+        "cards": [
+          {
+            "title": "Des workflows enchaînés",
+            "text": "Quand une carte se termine, une règle <code>workflow-chain/1</code> peut créer les cartes suivantes, passer la main à un autre workflow ou renvoyer la carte à une étape précédente. On peut vérifier et simuler une chaîne avant de l’utiliser, et ses boucles sont limitées."
+          },
+          {
+            "title": "Des workflows synchronisés",
+            "text": "<code>workflow-sync/1</code> compare deux copies d’un même workflow à leur version d’origine. Si les deux ont été modifiées différemment, c’est un conflit à trancher : la plus récente ne gagne pas d’office."
+          },
+          {
+            "title": "Changer de workflow",
+            "text": "Une carte peut passer dans un autre workflow, ou revenir à une étape antérieure. Avant, AI-KIDO montre précisément ce qui change : travail à refaire, outils gagnés ou perdus, cartes concernées. L’historique de la carte est conservé."
+          },
+          {
+            "title": "Des tâches qui se répètent",
+            "text": "<code>task series</code> enregistre une carte récurrente sur un Core Agent, qui la lance à chaque échéance. Si une échéance est manquée, une seule exécution de rattrapage est proposée."
+          }
+        ]
+      },
+      {
+        "h2": "Un backlog partagé par une équipe"
+      },
+      "<p>Sur un projet partagé, chaque personne a un rôle. Un membre voit toutes les cartes du projet mais ne modifie que les siennes ; celles des autres s’affichent masquées, sans leur prompt ni leur résultat détaillé. Un admin peut tout voir et tout modifier. Chaque carte reçoit un numéro court dans le projet, peut être déplacée dans la liste ou vers un autre backlog, et peut porter une estimation en sessions ou en minutes. Quand personne ne sait, l’estimation reste vide au lieu d’être inventée.</p>",
+      {
+        "h2": "Ce que cela change pour un swarm"
+      },
+      "<p>Ensemble, ces nouveautés permettent à un orchestrateur de répartir une demande entre plusieurs agents qui travaillent en parallèle sans se gêner : il sait qui démarre quand, qui écrit où et avec quel modèle. L’<a href=\"news/card-to-swarm.html\">article suivant</a> suit toute une refonte, d’une carte à un swarm, avec Kimono RAG MCP comme établi commun.</p>",
+      {
+        "h2": "Aussi dans la 1.6.1"
+      },
+      "<p>Le profil <code>ai-hub/2</code> décrit huit familles de capacités ; chacune est déclarée, puis vérifiée par un test. <code>workflow/2</code> précise ce qu’une carte a le droit de modifier dans son workflow et garde la disposition de son schéma. Enfin, des liens cassés de la base de connaissance sont réparés.</p>",
+      {
+        "h2": "Essayer"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.1 update\nnpx @aikido-method/cli@1.6.1 update --yes",
+        "lang": "bash",
+        "caption": "La première commande montre seulement ce qui va changer ; la seconde applique les changements. Les cartes qui utilisent encore <code>dependsOn</code> doivent passer à <code>predecessors</code> ; les plans, eux, gardent <code>dependsOn</code>."
+      },
+      {
+        "steps": [
+          "Commitez votre projet, lancez la première commande et lisez ce qu’elle prévoit.",
+          "Lancez la seconde. Elle s’arrête si un fichier que vous avez modifié demande votre décision.",
+          "Calculez le niveau d’une de vos commandes ou de vos cartes, et comparez-le à ce que vous auriez estimé."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Version 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/releases/tag/1.6.1"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "CLI du Task Store — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/distribution/npm/docs/task-store.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Skill système d’orchestration — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/orchestrator/SKILL.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "complexity.mjs — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/optimize/complexity.mjs"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "task-launch/1 — 1.6.1",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/task-store/references/task-launch.schema.json"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From one card to a swarm, without the agents stepping on each other – AI-KIDO</title>
+  <meta name="description" content="AI-KIDO 1.6.1 and Kimono RAG MCP 0.9.19 let an orchestrator split one request among several agents: who starts when, who writes where, with which model, on one shared workbench.">
+  <meta property="og:title" content="From one card to a swarm, without the agents stepping on each other – AI-KIDO">
+  <meta property="og:description" content="AI-KIDO 1.6.1 and Kimono RAG MCP 0.9.19 let an orchestrator split one request among several agents: who starts when, who writes where, with which model, on one shared workbench.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Kido, the small robot in a karate gi, stands on a large golden card and raises a wooden baton as smaller cards float away; three helper robots already work side by side at a shared table while three more wait in line with their cards, waving cheerfully">
+  <meta property="og:url" content="https://www.ai-kido.fr/news/card-to-swarm.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/news/card-to-swarm.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/card-to-swarm.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/card-to-swarm.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/card-to-swarm.html">
+  <link rel="icon" href="../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/home.css?v=10">
+  <link rel="stylesheet" href="../assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="../assets/css/news-layouts.css?v=5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From one card to a swarm, without the agents stepping on each other","description":"AI-KIDO 1.6.1 and Kimono RAG MCP 0.9.19 let an orchestrator split one request among several agents: who starts when, who writes where, with which model, on one shared workbench.","datePublished":"2026-12-09","inLanguage":"en","mainEntityOfPage":"https://www.ai-kido.fr/news/card-to-swarm.html","image":"https://www.ai-kido.fr/assets/images/news/card-to-swarm.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary>Method <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Home</a>
+            <a href="../harness.html">Harness creation</a>
+            <a href="../history.html">History</a>
+          </div>
+        </details>
+        <a href="../install.html">Install</a>
+        <a href="../news.html" aria-current="page">News</a>
+        <details class="nav-group">
+          <summary>Tools <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Language">
+          <a class="active" href="card-to-swarm.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="../fr/news/card-to-swarm.html" hreflang="fr" lang="fr">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-reportage hero-left w-narrow acc-terra lead-large h2-ruled dropcap title-normal meta-inline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← All news</a></p>
+        <header class="article-head">
+          <p class="news-meta"><span class="tag">Method</span><time datetime="2026-12-09">9 December 2026</time></p>
+          <h1>From one card to a swarm, without the agents stepping on each other</h1>
+          <p class="lead">AI-KIDO 1.6.1 and Kimono RAG MCP 0.9.19 let an orchestrator split one request among several agents: who starts when, who writes where, with which model, on one shared workbench.</p>
+        </header>
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>In this article</summary><nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#first-the-plan-then-the-work">First the plan, then the work</a></li><li><a href="#who-works-side-by-side-who-waits">Who works side by side, who waits</a></li><li><a href="#when-the-documentation-may-start">When the documentation may start</a></li><li><a href="#the-right-model-for-each-sub-task">The right model for each sub-task</a></li><li><a href="#one-workbench-for-the-whole-batch">One workbench for the whole batch</a></li><li><a href="#nothing-happens-behind-your-back">Nothing happens behind your back</a></li><li><a href="#what-you-need">What you need</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Try AI-KIDO</summary><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside></details>
+        </div>
+          <aside class="article-side"><img class="article-hero" src="../assets/images/news/card-to-swarm.webp" alt="Kido, the small robot in a karate gi, stands on a large golden card and raises a wooden baton as smaller cards float away; three helper robots already work side by side at a shared table while three more wait in line with their cards, waving cheerfully" width="960" height="576" decoding="async"><nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#first-the-plan-then-the-work">First the plan, then the work</a></li><li><a href="#who-works-side-by-side-who-waits">Who works side by side, who waits</a></li><li><a href="#when-the-documentation-may-start">When the documentation may start</a></li><li><a href="#the-right-model-for-each-sub-task">The right model for each sub-task</a></li><li><a href="#one-workbench-for-the-whole-batch">One workbench for the whole batch</a></li><li><a href="#nothing-happens-behind-your-back">Nothing happens behind your back</a></li><li><a href="#what-you-need">What you need</a></li></ol></nav><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside></aside>
+          <div class="article-body">
+          <p>Camille writes a single card: rework her project’s parser, with its tests, its command line, its documentation and its changelog. With one agent, the work moves file by file. With several, it goes faster, on three conditions: two agents must never change the same file at the same time, the documentation must describe the new parser, not the old one, and a simple task, such as adding a line to the changelog, must not take up the most powerful model, which is also the most expensive.</p>
+        <p>This guide follows that card from start to finish, with AI-KIDO 1.6.1 and Kimono RAG MCP 0.9.19. You need an orchestrator able to hand work to other agents: a Core Agent, or an assistant that can launch sub-agents.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-flow dg-animated" viewBox="0 0 360 786" role="img" aria-label="Seven steps, each with who acts: you confirm the plan; the orchestrator groups the sub-tasks into batches; the Task Store makes each card wait for its condition; the orchestrator gives each sub-task its model; the agents of a batch work in one shared Kimono RAG MCP session; Git keeps each finished step as a local commit; you merge the branch." focusable="false"><title>From one card to a swarm</title><g class="dg-actor dg-c1"><circle class="dg-chip" cx="27" cy="20" r="6"/><text class="dg-legend" x="38" y="24">You</text></g><g class="dg-actor dg-c3"><circle class="dg-chip" cx="79.4" cy="20" r="6"/><text class="dg-legend" x="90.4" y="24">Orchestrator</text></g><g class="dg-actor dg-c2"><circle class="dg-chip" cx="193" cy="20" r="6"/><text class="dg-legend" x="204" y="24">Task Store</text></g><g class="dg-actor dg-c4"><circle class="dg-chip" cx="27" cy="44" r="6"/><text class="dg-legend" x="38" y="48">Kimono</text></g><g class="dg-actor dg-c5"><circle class="dg-chip" cx="99.8" cy="44" r="6"/><text class="dg-legend" x="110.8" y="48">Git</text></g><g class="dg-node dg-actor dg-c1" style="--i:0"><rect class="dg-box" x="20" y="66" width="320" height="72" rx="10"/><text class="dg-kicker" x="194" y="86" text-anchor="middle">YOU</text><circle class="dg-step" cx="40" cy="102" r="13"/><text class="dg-step-n" x="40" y="107" text-anchor="middle">1</text><text class="dg-t dg-b" x="194" y="102.5" text-anchor="middle"><tspan x="194" dy="0">Read the plan, then confirm it</tspan></text><text class="dg-s" x="194" y="122.5" text-anchor="middle"><tspan x="194" dy="0">nothing starts before your yes</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="138" x2="180" y2="157"/><path class="dg-head" d="M175 154 L180 162 L185 154 Z"/></g><g class="dg-node dg-actor dg-c3" style="--i:1"><rect class="dg-box" x="20" y="162" width="320" height="87" rx="10"/><text class="dg-kicker" x="194" y="182" text-anchor="middle">ORCHESTRATOR</text><circle class="dg-step" cx="40" cy="205.5" r="13"/><text class="dg-step-n" x="40" y="210.5" text-anchor="middle">2</text><text class="dg-t dg-b" x="194" y="198.5" text-anchor="middle"><tspan x="194" dy="0">Group the sub-tasks into batches</tspan></text><text class="dg-s" x="194" y="218.5" text-anchor="middle"><tspan x="194" dy="0">never two agents on the same files at</tspan><tspan x="194" dy="15">once</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="249" x2="180" y2="268"/><path class="dg-head" d="M175 265 L180 273 L185 265 Z"/></g><g class="dg-node dg-actor dg-c2" style="--i:2"><rect class="dg-box" x="20" y="273" width="320" height="87" rx="10"/><text class="dg-kicker" x="194" y="293" text-anchor="middle">TASK STORE</text><circle class="dg-step" cx="40" cy="316.5" r="13"/><text class="dg-step-n" x="40" y="321.5" text-anchor="middle">3</text><text class="dg-t dg-b" x="194" y="309.5" text-anchor="middle"><tspan x="194" dy="0">Make each card wait for its turn</tspan></text><text class="dg-s" x="194" y="329.5" text-anchor="middle"><tspan x="194" dy="0">the docs wait for the parser to be</tspan><tspan x="194" dy="15">integrated</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="360" x2="180" y2="379"/><path class="dg-head" d="M175 376 L180 384 L185 376 Z"/></g><g class="dg-node dg-actor dg-c3" style="--i:3"><rect class="dg-box" x="20" y="384" width="320" height="87" rx="10"/><text class="dg-kicker" x="194" y="404" text-anchor="middle">ORCHESTRATOR</text><circle class="dg-step" cx="40" cy="427.5" r="13"/><text class="dg-step-n" x="40" y="432.5" text-anchor="middle">4</text><text class="dg-t dg-b" x="194" y="420.5" text-anchor="middle"><tspan x="194" dy="0">Give each sub-task its model</tspan></text><text class="dg-s" x="194" y="440.5" text-anchor="middle"><tspan x="194" dy="0">small for the changelog, large for the</tspan><tspan x="194" dy="15">parser</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="471" x2="180" y2="490"/><path class="dg-head" d="M175 487 L180 495 L185 487 Z"/></g><g class="dg-node dg-actor dg-c4" style="--i:4"><rect class="dg-box" x="20" y="495" width="320" height="87" rx="10"/><text class="dg-kicker" x="194" y="515" text-anchor="middle">KIMONO</text><circle class="dg-step" cx="40" cy="538.5" r="13"/><text class="dg-step-n" x="40" y="543.5" text-anchor="middle">5</text><text class="dg-t dg-b" x="194" y="531.5" text-anchor="middle"><tspan x="194" dy="0">Work together on one workbench</tspan></text><text class="dg-s" x="194" y="551.5" text-anchor="middle"><tspan x="194" dy="0">each agent sees the others’ writes,</tspan><tspan x="194" dy="15">without overwriting</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="582" x2="180" y2="601"/><path class="dg-head" d="M175 598 L180 606 L185 598 Z"/></g><g class="dg-node dg-actor dg-c5" style="--i:5"><rect class="dg-box" x="20" y="606" width="320" height="72" rx="10"/><text class="dg-kicker" x="194" y="626" text-anchor="middle">GIT</text><circle class="dg-step" cx="40" cy="642" r="13"/><text class="dg-step-n" x="40" y="647" text-anchor="middle">6</text><text class="dg-t dg-b" x="194" y="642.5" text-anchor="middle"><tspan x="194" dy="0">Save each finished step</tspan></text><text class="dg-s" x="194" y="662.5" text-anchor="middle"><tspan x="194" dy="0">a local commit, never pushed</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="678" x2="180" y2="697"/><path class="dg-head" d="M175 694 L180 702 L185 694 Z"/></g><g class="dg-node dg-actor dg-c1" style="--i:6"><rect class="dg-box" x="20" y="702" width="320" height="72" rx="10"/><text class="dg-kicker" x="194" y="722" text-anchor="middle">YOU</text><circle class="dg-step" cx="40" cy="738" r="13"/><text class="dg-step-n" x="40" y="743" text-anchor="middle">7</text><text class="dg-t dg-b" x="194" y="738.5" text-anchor="middle"><tspan x="194" dy="0">Review and merge the branch</tspan></text><text class="dg-s" x="194" y="758.5" text-anchor="middle"><tspan x="194" dy="0">the last word stays yours</tspan></text></g></svg>
+          <figcaption>Who does what, step by step. Each colour is one actor: you open and close the chain, the tools keep the order in between.</figcaption>
+        </figure>
+        <h2 id="first-the-plan-then-the-work">First the plan, then the work</h2>
+        <p>The orchestrator splits the card into sub-tasks and estimates, for each one, the files it will change. Nothing starts yet. With a Core Agent, the plan is sent in two steps: the first call shows what will be created, the second creates it. Sending the same plan twice creates nothing twice.</p>
+        <figure class="code-block">
+          <div class="code-lang">bash</div>
+          <pre tabindex="0"><code class="language-bash">node task.mjs task plan send --file refactor.plan.json
+node task.mjs task plan send --file refactor.plan.json --confirm</code></pre>
+          <figcaption>Preview first, then confirmation. If the Core Agent is configured but does not answer, the command is refused instead of running on your machine.</figcaption>
+        </figure>
+        <h2 id="who-works-side-by-side-who-waits">Who works side by side, who waits</h2>
+        <p>The parser and the command line will both change <code>src/parser/</code>. If they worked at the same time, they would get in each other’s way. So AI-KIDO sorts the sub-tasks into batches: the agents of one batch work in parallel, and batches run one after the other. A folder shared by two sub-tasks is given to only one of them, and a sub-task whose files are unknown is set aside instead of being placed at random.</p>
+        <p>Here is what the orchestrator receives for Camille’s four sub-tasks:</p>
+        <figure class="code-block">
+          <div class="code-lang">json</div>
+          <pre tabindex="0"><code class="language-json">{
+  &quot;batches&quot;: [[&quot;parser&quot;, &quot;tests&quot;], [&quot;cli&quot;], [&quot;changelog&quot;]],
+  &quot;shared&quot;: [{ &quot;path&quot;: &quot;src/parser/**&quot;, &quot;subtasks&quot;: [&quot;parser&quot;, &quot;cli&quot;], &quot;owner&quot;: &quot;parser&quot; }],
+  &quot;unknown&quot;: [&quot;changelog&quot;],
+  &quot;conflicts&quot;: [{ &quot;between&quot;: [&quot;parser&quot;, &quot;cli&quot;], &quot;paths&quot;: [&quot;src/parser/**&quot;] }]
+}</code></pre>
+          <figcaption>Real output of <code>planSubtaskBatches</code> (AI-KIDO 1.6.1) for these four sub-tasks: parser and tests first, then the command line, with the changelog set aside. It guides the orchestrator and is never copied into the agents’ instructions.</figcaption>
+        </figure>
+        <p>The same comparison feeds the backlog’s dependency study. When it finds two cards writing in the same place, an agent can propose to link them and explain why; Camille accepts or refuses.</p>
+        <h2 id="when-the-documentation-may-start">When the documentation may start</h2>
+        <p>The documentation card waits for the parser card, and not just for its acceptance: its work must be integrated into the project. That is what the <code>until: integrated</code> condition says. Until then, the documentation agent does not start. If the parser card is cancelled, the documentation card says so and offers three choices: remove the link, restart the other card, or cancel itself too.</p>
+        <h2 id="the-right-model-for-each-sub-task">The right model for each sub-task</h2>
+        <p>Each sub-task has a difficulty level, set by Camille or computed without any model. The parser goes to the most powerful model, the changelog to a smaller one. At confirmation, the chosen model and up to five backup models are frozen. If an attempt fails, the next one moves up a level, never down. And if no authorized model fits, the sub-task stops instead of going to an unexpected model.</p>
+        <h2 id="one-workbench-for-the-whole-batch">One workbench for the whole batch</h2>
+        <p>The agents of a batch do not each copy the project. The orchestrator opens a Kimono RAG MCP session on the task’s worktree, that is, the Git working copy set aside for the task, and gives its identifier to every agent. When the tests agent writes a file, the parser agent finds it on its next search. If an agent tries to replace a file that another one has just changed, the write is refused: it rereads the file, then tries again.</p>
+        <p>Each finished step becomes a local commit under the agent’s name. In the repository’s test, four agents making ten edits each finish in about 155 ms with the session, against about 4.5 s when each agent has its own Git worktree and everything must be merged afterwards. The <a href="../news/kimono-work-sessions.html">Kimono article</a> details this measure and its limits.</p>
+        <div class="pullstat"><strong>155 ms vs 4,460 ms</strong><span>four agents, ten edits each: one shared Kimono session, against one Git worktree per agent (median of 5 runs, Apple M4 Max, 9 December 2026)</span></div>
+        <h2 id="nothing-happens-behind-your-back">Nothing happens behind your back</h2>
+        <p>The swarm goes faster, but you keep control of every decision. A proposed link waits for Camille’s approval. A model that is not authorized is never used. If the Core Agent does not answer, the command stops instead of quietly switching to your machine. Commits are never pushed, and if a session is abandoned, its uncommitted files are listed, not committed. On a shared project, a team member sees other people’s cards masked.</p>
+        <aside class="callout"><strong class="callout-title">Remember</strong><p>Parallel agents are only faster if they never undo each other’s work. Order first, then speed.</p></aside>
+        <h2 id="what-you-need">What you need</h2>
+        <ol class="steps">
+          <li>Update AI-KIDO to 1.6.1: run <code>npx @aikido-method/cli@1.6.1 update</code>, then the same command with <code>--yes</code>.</li>
+          <li>Update the Kimono RAG MCP extension to 0.9.19 from the VS Code Marketplace.</li>
+          <li>List on each card the files it will change, link those that must wait, and let your orchestrator propose the batches before you confirm.</li>
+        </ol>
+        <p>Each piece has its own article: <a href="../news/version-1-6-1.html">the order, difficulty and model of tasks in AI-KIDO 1.6.1</a>, and <a href="../news/kimono-work-sessions.html">the shared workbench of Kimono RAG MCP 0.9.19</a>. The general principles of a swarm, when to work in parallel and how to reuse context, are explained in <a href="../news/swarm-team.html">our article on swarms</a>.</p>
+        <ol class="references" aria-label="References">
+          <li id="ref-1"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/releases/tag/1.6.1" rel="noopener noreferrer" target="_blank">Release 1.6.1</a></li>
+          <li id="ref-2"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/task-store/parallel-plan.mjs" rel="noopener noreferrer" target="_blank">parallel-plan.mjs — 1.6.1</a></li>
+          <li id="ref-3"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/distribution/npm/docs/task-store.md" rel="noopener noreferrer" target="_blank">Task Store CLI — 1.6.1</a></li>
+          <li id="ref-4"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/orchestrator/swarm.md" rel="noopener noreferrer" target="_blank">Swarm rules — 1.6.1</a></li>
+          <li id="ref-5"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19" rel="noopener noreferrer" target="_blank">Release v0.9.19</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="News">
+          <a class="older" href="kimono-work-sessions.html" rel="prev">Older : Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Give your AI a memory. Give your team a method.</p>
+          <p>Structure knowledge, share rules and build the harnesses your projects need.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-group">
+            <h2>The method</h2>
+            <ul>
+              <li><a href=".././">Discover AI-KIDO</a></li>
+              <li><a href="../harness.html">Create a harness</a></li>
+              <li><a href="../history.html">Our story</a></li>
+              <li><a href="../news.html">News</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Kimono RAG MCP benchmarks</a></li>
+              <li><a href="../technical-friends.html">Technical friends</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Method licensed under MIT</a>
+        <nav class="footer-languages" aria-label="Language">
+          <a href="card-to-swarm.html" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../fr/news/card-to-swarm.html" hreflang="fr" lang="fr">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Driven by the AI-KIDO method · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

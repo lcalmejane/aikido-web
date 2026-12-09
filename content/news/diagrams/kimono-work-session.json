@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-work-session",
+  "type": "fork",
+  "title": {
+    "en": "One work session for the agents of a task",
+    "fr": "Une session de travail pour les agents d’une tâche"
+  },
+  "desc": {
+    "en": "The orchestrator opens a session on the task’s worktree. The parser, tests and documentation agents write through it and see each other’s changes. Each finished step becomes a local commit.",
+    "fr": "L’orchestrateur ouvre une session sur le worktree de la tâche. Les agents de l’analyseur, des tests et de la documentation écrivent par cette session et voient les changements des autres. Chaque étape terminée devient un commit local."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Orchestrator opens the session",
+        "fr": "L’orchestrateur ouvre la session"
+      },
+      "note": {
+        "en": "one identifier for the whole task",
+        "fr": "un seul identifiant pour toute la tâche"
+      }
+    },
+    {
+      "label": {
+        "en": "Parser agent",
+        "fr": "Agent analyseur"
+      },
+      "note": {
+        "en": "searches and writes",
+        "fr": "cherche et écrit"
+      }
+    },
+    {
+      "label": {
+        "en": "Tests agent",
+        "fr": "Agent tests"
+      },
+      "note": {
+        "en": "searches and writes",
+        "fr": "cherche et écrit"
+      }
+    },
+    {
+      "label": {
+        "en": "Docs agent",
+        "fr": "Agent documentation"
+      },
+      "note": {
+        "en": "searches and writes",
+        "fr": "cherche et écrit"
+      }
+    },
+    {
+      "label": {
+        "en": "Checkpoint: one local commit per step",
+        "fr": "Checkpoint : un commit local par étape"
+      },
+      "note": {
+        "en": "never pushed",
+        "fr": "jamais poussé"
+      }
+    }
+  ]
+}

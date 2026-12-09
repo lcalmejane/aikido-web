@@ -56,7 +56,7 @@
   <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
   <script src="assets/js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="assets/css/home.css?v=11">
+  <link rel="stylesheet" href="assets/css/home.css?v=12">
   <link rel="preload" as="image" href="assets/images/home/hero-wide.webp" type="image/webp">
 </head>
 <body>
@@ -178,9 +178,9 @@
       <div class="container nb-in">
         <a class="nb-label" href="news.html">News</a>
         <ul class="nb-list">
-            <li><a href="news/sixteen-assistants.html"><img src="assets/images/news/sixteen-assistants.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-01">1 December 2026</time><strong>The same memory, wherever you work</strong></span></a></li>
-            <li><a href="news/version-1-6-0.html"><img src="assets/images/news/version-1-6-0.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-01">1 December 2026</time><strong>Version 1.6.0: three times less prompt, the same results</strong></span></a></li>
-            <li><a href="news/automation-share.html"><img src="assets/images/news/automation-share.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-11-24">24 November 2026</time><strong>Compile your commands: from prompt to script</strong></span></a></li>
+            <li><a href="news/card-to-swarm.html"><img src="assets/images/news/card-to-swarm.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-09">9 December 2026</time><strong>From one card to a swarm, without the agents stepping on each other</strong></span></a></li>
+            <li><a href="news/kimono-work-sessions.html"><img src="assets/images/news/kimono-work-sessions.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-09">9 December 2026</time><strong>Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents</strong></span></a></li>
+            <li><a href="news/version-1-6-1.html"><img src="assets/images/news/version-1-6-1.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-09">9 December 2026</time><strong>Version 1.6.1: tasks that know their order, their size and their model</strong></span></a></li>
         </ul>
         <a class="news-all" href="news.html">All news</a>
       </div>
@@ -305,9 +305,9 @@
           <div><span class="big">44</span><h3>Commands</h3></div>
           <div><span class="big">16</span><h3>Internal agents</h3></div>
           <div><span class="big">13</span><h3>System skills</h3></div>
-          <div><span class="big">9</span><h3>Distributions</h3></div>
+          <div><span class="big">16</span><h3>Distributions</h3></div>
         </div>
-        <p class="sub">Included in <a href="https://github.com/lcalmejane/aikido/blob/1.6.0/distribution/catalog.json">the published 1.6.0 catalog</a>. Project personas and additional installed skills extend this foundation.</p>
+        <p class="sub">Included in <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/distribution/catalog.json">the published 1.6.1 catalog</a>. Project personas and additional installed skills extend this foundation.</p>
         <div class="caps">
           <div><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><h3>A persistent context</h3><p>A hierarchical Memory Bank that keeps your project's knowledge available across sessions.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#search"/></svg><h3>Find anything</h3><p>Explore the documentation, the source code, or both in parallel, with search plans for your stack.</p></div>
@@ -318,6 +318,7 @@
           <div><svg class="icon" aria-hidden="true"><use href="#users"/></svg><h3>Organize who does what</h3><p>Specialized personas and a RACI matrix classify every document and clarify responsibilities.</p><a href="harness.html#personas">Create your own personas →</a></div>
           <div><svg class="icon" aria-hidden="true"><use href="#list"/></svg><h3>Track work as cards</h3><p>Long requests become task cards you can plan, launch, schedule, stop and review, with numbered acceptance criteria.</p><a href="news/task-store.html">See the Task Store →</a></div>
           <div><svg class="icon" aria-hidden="true"><use href="#play"/></svg><h3>Test a workflow before it runs</h3><p>Describe the steps in plain words, simulate every path with stub agents, and change a step through a diff you approve.</p><a href="news/version-1-5-5.html">See version 1.5.5 →</a></div>
+          <div><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><h3>Split work among several agents</h3><p>Cards wait for the right moment, write conflicts are found in advance, and each sub-task goes to the model its difficulty calls for, with all agents on one shared workbench.</p><a href="news/card-to-swarm.html">From one card to a swarm →</a></div>
           <div><svg class="icon" aria-hidden="true"><use href="#check"/></svg><h3>Review on evidence</h3><p><code>/aikido-review</code> keeps only findings backed by a concrete scenario and the smallest fix, and edits nothing.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg><h3>Keep dependencies current</h3><p><code>aikido deps</code> reports outdated or nonexistent versions across npm, Cargo, Docker and GitHub.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#link"/></svg><h3>Plugs into your AI tools</h3><p>Built on the AGENTS.md and Skills standards: Claude Code, Claude Cowork, GitHub Copilot, VS Code, Codex, Kiro, Zoo Code, Antigravity, Devin, Cursor, OpenCode and more.</p><a href="install.html">Choose your installation →</a></div>

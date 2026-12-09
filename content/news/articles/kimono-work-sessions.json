@@ -1,0 +1,221 @@
+{
+  "slug": "kimono-work-sessions",
+  "nature": "release",
+  "domains": [
+    "search",
+    "orchestration"
+  ],
+  "date": "2026-12-09",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-kimono-work-sessions",
+  "layout": "atelier",
+  "en": {
+    "title": "Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents",
+    "summary": "From 0.9.10 to 0.9.19, Kimono RAG MCP shares a team’s knowledge, gives agents shorter answers, and lets the agents of one task work in the same folder without overwriting each other.",
+    "body": [
+      "<p>Since <a href=\"news/kimono-099.html\">version 0.9.9</a>, an orchestrator can freeze a picture of the project and share it with the agents it puts to work. Two limits remained: each team member kept their own knowledge base, and each agent had to copy the project before it could write. Versions 0.9.10 to 0.9.19 remove both limits.</p>",
+      {
+        "h2": "Knowledge the whole team shares"
+      },
+      "<p>In VS Code, the Kimono RAG MCP extension now handles knowledge sharing itself. Four commands let you compare your local knowledge with the team’s, pull other people’s changes, publish yours and reindex. The team’s knowledge lives on a Kimono server or in a Tatami Core project; the extension connects to it on its own, with a token that only opens that project.</p>",
+      "<p>Other extensions no longer need their own copy of Kimono RAG MCP. Since 0.9.10, they ask the extension for the connection chosen in VS Code, local or remote, and are told when it changes. Tatami Agent and the Tatami Core Agent extension work this way, so every tool in the workspace searches the same knowledge.</p>",
+      {
+        "h2": "Shorter answers for agents"
+      },
+      "<p>In a swarm, every tool answer is read by a model, and every word read costs tokens. Since 0.9.14, Kimono RAG MCP therefore answers as briefly as it can by default: it does not repeat what it already said, returns only what matters, and cuts long lists while giving their total. Full detail is still available on request. A client that only uses the specialized tools can also hide the general tool, about 3 KB less description, with <code>KIMONO_GENERAL_TOOL=false</code>.</p>",
+      "<p>Version 0.9.16 follows AI-KIDO 1.6.0, which keeps the Memory Bank in <code>.aikido/</code>. If your project still uses the old layout, Kimono RAG MCP tells you how to migrate it instead of indexing half of it.</p>",
+      {
+        "h2": "Give the task to a team of agents"
+      },
+      "<p>Pick a change that several agents can share. Then ask your assistant, if it supports MCP, to have them all work in a single Kimono RAG MCP session on the task’s worktree, that is, the Git working copy set aside for the task. For example:</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Split this refactor among three agents: one for the parser, one for its tests, one for the documentation. Do all the work in a single Kimono RAG MCP session on the task’s Git worktree, and save a checkpoint at the end of each step."
+          }
+        ]
+      },
+      "<p>The assistant opens the session once and hands its identifier to the three agents. From then on, they all read and write through Kimono RAG MCP instead of each working in a corner.</p>",
+      {
+        "h2": "Every agent sees the same worktree"
+      },
+      "<p>Opening a session on a worktree does not reindex the whole project: Kimono RAG MCP reuses the index of the main folder and rereads only the files that differ. It accepts only a Git worktree of the same repository, or a folder listed in <code>KIMONO_WORK_ROOTS</code>.</p>",
+      "<p>As soon as the tests agent writes a file, the documentation agent finds it on its next search. Another task, with its own session, does not see these writes.</p>",
+      {
+        "diagram": "kimono-work-session",
+        "caption": "One session per task: the agents share the worktree, and each finished step becomes a local commit."
+      },
+      {
+        "h2": "Nobody overwrites anybody"
+      },
+      "<p>Writes go through the session one at a time. With its change, an agent can send the SHA-256 fingerprint of the file as it read it. If another agent changed that file in the meantime, Kimono RAG MCP refuses to write and returns the new fingerprint: the agent rereads the file and tries again, instead of unknowingly erasing a colleague’s work.</p>",
+      "<p>At the end of a step, the checkpoint records a local commit under the agent’s name. Nothing is pushed: merging the task’s branch is your decision.</p>",
+      {
+        "h2": "Faster than one worktree per agent"
+      },
+      "<p>The repository’s test measures the same work done two ways: four agents make ten edits each. With Kimono RAG MCP, they all write through one session, and each saves a checkpoint. With Git alone, each agent has its own worktree, commits after every edit so the others can see it, and the branches are merged at the end.</p>",
+      {
+        "diagram": "kimono-session-bars",
+        "caption": "Median of five runs of the test, version v0.9.19, on an Apple M4 Max, 9 December 2026."
+      },
+      "<p>In this test, the session finishes the same work about 29 times faster. The test is small and artificial: the Git way pays for creating worktrees, one commit per edit and the merges, which is exactly the work the session saves the agents.</p>",
+      {
+        "h2": "A session that closes by itself"
+      },
+      "<p>Every operation keeps the session open. It closes after 30 minutes without activity (set with <code>KIMONO_SESSION_IDLE_MS</code>), when an agent closes it, when the last agent using it leaves, or when its worktree is deleted.</p>",
+      "<p>On closing, files that were changed but not committed are noted in a log: Kimono RAG MCP never commits them for you. The <code>status</code> operation shows open sessions and the latest closed ones. By default, Kimono keeps up to 32 pictures of the project at once, and up to 256 if you configure it.</p>",
+      "<p>AI-KIDO 1.6.1 decides which agent starts when and which one writes where; Kimono RAG MCP gives them a shared workbench. Together they make a real swarm possible: <a href=\"news/card-to-swarm.html\">follow a refactor from one card to a swarm</a>.</p>",
+      {
+        "h2": "Try it"
+      },
+      {
+        "steps": [
+          "Update the Kimono RAG MCP extension to 0.9.19 from the VS Code Marketplace, or pull the server image <code>ghcr.io/lcalmejane/kimono-mcp-server</code>.",
+          "Create a Git worktree for your task, then ask your assistant to split the work, as in the example above.",
+          "Open the worktree’s history: you will find one commit per finished step, under each agent’s name."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Release v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Changelog",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/main/CHANGELOG.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "work-view.ts — v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/src/work-view.ts"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "snapshots.ts — v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/src/snapshots.ts"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "work-session.test.ts — v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/tests/work-session.test.ts"
+          },
+          {
+            "publisher": "VS Code Marketplace",
+            "title": "Kimono RAG MCP",
+            "url": "https://marketplace.visualstudio.com/items?itemName=ai-kido.kimono-rag-mcp"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Kimono RAG MCP 0.9.19 : une connaissance d’équipe et un même établi pour plusieurs agents",
+    "summary": "De la 0.9.10 à la 0.9.19, Kimono RAG MCP partage la connaissance d’une équipe, répond plus court aux agents et laisse les agents d’une même tâche travailler dans un même dossier sans s’écraser.",
+    "body": [
+      "<p>Depuis la <a href=\"news/kimono-099.html\">version 0.9.9</a>, un orchestrateur peut figer une image du projet et la partager avec les agents qu’il fait travailler. Deux limites restaient : chaque membre de l’équipe gardait sa propre base de connaissance, et chaque agent devait copier le projet pour pouvoir écrire. Les versions 0.9.10 à 0.9.19 lèvent ces deux limites.</p>",
+      {
+        "h2": "Une connaissance commune à l’équipe"
+      },
+      "<p>Dans VS Code, l’extension Kimono RAG MCP gère maintenant elle-même le partage de la connaissance. Quatre commandes permettent de comparer votre connaissance locale avec celle de l’équipe, de récupérer les changements des autres, de publier les vôtres et de réindexer. La connaissance de l’équipe se trouve sur un serveur Kimono ou dans un projet Tatami Core ; l’extension s’y connecte seule, avec un jeton qui ne donne accès qu’à ce projet.</p>",
+      "<p>Les autres extensions n’ont plus besoin d’embarquer leur propre copie de Kimono RAG MCP. Depuis la 0.9.10, elles demandent à l’extension la connexion choisie dans VS Code, locale ou distante, et sont prévenues quand elle change. Tatami Agent et l’extension Tatami Core Agent fonctionnent ainsi : tous les outils de l’espace de travail cherchent dans la même connaissance.</p>",
+      {
+        "h2": "Des réponses plus courtes pour les agents"
+      },
+      "<p>Dans un swarm, chaque réponse d’outil est lue par un modèle, et chaque mot lu se paie en tokens. Depuis la 0.9.14, Kimono RAG MCP répond donc au plus court par défaut : il ne répète pas ce qu’il a déjà dit, ne renvoie que l’essentiel et coupe les longues listes en indiquant leur total. Le détail complet reste disponible sur demande. Un client qui n’utilise que les outils spécialisés peut aussi masquer l’outil général, soit environ 3 Ko de description en moins, avec <code>KIMONO_GENERAL_TOOL=false</code>.</p>",
+      "<p>La version 0.9.16 suit AI-KIDO 1.6.0, qui range la Memory Bank dans <code>.aikido/</code>. Si votre projet suit encore l’ancienne organisation, Kimono RAG MCP vous indique comment le migrer, au lieu de l’indexer à moitié.</p>",
+      {
+        "h2": "Confier la tâche à une équipe d’agents"
+      },
+      "<p>Choisissez un changement que plusieurs agents peuvent se répartir. Demandez ensuite à votre assistant, s’il prend en charge MCP, de les faire tous travailler dans une seule session Kimono RAG MCP, sur le worktree de la tâche, c’est-à-dire la copie de travail Git qui lui est réservée. Par exemple :</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Répartis cette refonte entre trois agents : un pour l’analyseur, un pour ses tests, un pour la documentation. Faites tout le travail dans une seule session Kimono RAG MCP, sur le worktree Git de la tâche, et enregistrez un checkpoint à la fin de chaque étape."
+          }
+        ]
+      },
+      "<p>L’assistant ouvre la session une seule fois et transmet son identifiant aux trois agents. À partir de là, ils lisent et écrivent tous par Kimono RAG MCP, au lieu de travailler chacun dans son coin.</p>",
+      {
+        "h2": "Tous les agents voient le même worktree"
+      },
+      "<p>Ouvrir une session sur un worktree ne réindexe pas tout le projet : Kimono RAG MCP réutilise l’index du dossier principal et ne relit que les fichiers qui diffèrent. Il n’accepte qu’un worktree Git du même dépôt, ou un dossier listé dans <code>KIMONO_WORK_ROOTS</code>.</p>",
+      "<p>Dès que l’agent des tests écrit un fichier, l’agent de la documentation le trouve à sa recherche suivante. Une autre tâche, qui a sa propre session, ne voit pas ces écritures.</p>",
+      {
+        "diagram": "kimono-work-session",
+        "caption": "Une session par tâche : les agents partagent le worktree, et chaque étape terminée devient un commit local."
+      },
+      {
+        "h2": "Personne n’écrase personne"
+      },
+      "<p>Les écritures passent par la session une par une. En envoyant sa modification, un agent peut joindre l’empreinte SHA-256 du fichier tel qu’il l’a lu. Si un autre agent a modifié ce fichier entre-temps, Kimono RAG MCP refuse d’écrire et renvoie la nouvelle empreinte : l’agent relit le fichier et recommence, au lieu d’effacer sans le savoir le travail d’un collègue.</p>",
+      "<p>À la fin d’une étape, le checkpoint enregistre un commit local, au nom de l’agent. Rien n’est poussé : c’est vous qui décidez de fusionner la branche de la tâche.</p>",
+      {
+        "h2": "Plus rapide qu’un worktree par agent"
+      },
+      "<p>Le test du dépôt mesure le même travail fait de deux façons : quatre agents font dix modifications chacun. Avec Kimono RAG MCP, ils écrivent tous par une seule session, et chacun enregistre un checkpoint. Avec Git seul, chaque agent a son propre worktree, fait un commit après chaque modification pour que les autres la voient, et les branches sont fusionnées à la fin.</p>",
+      {
+        "diagram": "kimono-session-bars",
+        "caption": "Médiane de cinq exécutions du test, version v0.9.19, sur un Apple M4 Max, le 9 décembre 2026."
+      },
+      "<p>Dans ce test, la session termine le même travail environ 29 fois plus vite. Le test reste petit et artificiel : la méthode Git y paie la création des worktrees, un commit par modification et les fusions, c’est-à-dire justement le travail que la session évite aux agents.</p>",
+      {
+        "h2": "Une session qui se ferme d’elle-même"
+      },
+      "<p>Chaque opération garde la session ouverte. Elle se ferme après 30 minutes sans activité (durée réglable avec <code>KIMONO_SESSION_IDLE_MS</code>), quand un agent la ferme, quand le dernier agent qui l’utilise la quitte, ou quand son worktree est supprimé.</p>",
+      "<p>À la fermeture, les fichiers modifiés mais non commités sont notés dans un journal : Kimono RAG MCP ne les commite jamais à votre place. L’opération <code>status</code> montre les sessions ouvertes et les dernières fermées. Par défaut, Kimono garde jusqu’à 32 images du projet en même temps, et jusqu’à 256 si vous le configurez.</p>",
+      "<p>AI-KIDO 1.6.1 décide quel agent démarre quand et lequel écrit où ; Kimono RAG MCP leur donne un établi commun. Ensemble, ils rendent possible un vrai swarm : <a href=\"news/card-to-swarm.html\">suivez une refonte, d’une carte à un swarm</a>.</p>",
+      {
+        "h2": "Essayer"
+      },
+      {
+        "steps": [
+          "Mettez à jour l’extension Kimono RAG MCP en 0.9.19 depuis le VS Code Marketplace, ou téléchargez l’image serveur <code>ghcr.io/lcalmejane/kimono-mcp-server</code>.",
+          "Créez un worktree Git pour votre tâche, puis demandez à votre assistant de répartir le travail, comme dans l’exemple ci-dessus.",
+          "Ouvrez l’historique du worktree : vous y trouvez un commit par étape terminée, au nom de chaque agent."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Version v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Journal des modifications",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/main/CHANGELOG.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "work-view.ts — v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/src/work-view.ts"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "snapshots.ts — v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/src/snapshots.ts"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "work-session.test.ts — v0.9.19",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/tests/work-session.test.ts"
+          },
+          {
+            "publisher": "VS Code Marketplace",
+            "title": "Kimono RAG MCP",
+            "url": "https://marketplace.visualstudio.com/items?itemName=ai-kido.kimono-rag-mcp"
+          }
+        ]
+      }
+    ]
+  }
+}

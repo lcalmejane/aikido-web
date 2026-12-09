@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "v161-routing-flow",
+  "type": "flow",
+  "title": {
+    "en": "How a task finds its model",
+    "fr": "Comment une tâche trouve son modèle"
+  },
+  "desc": {
+    "en": "Five steps: the task’s level is set or computed; the models able to handle at least that level are kept; the cheapest of them is chosen; after a failure, the next attempt moves up a level; if no model fits, the task stops.",
+    "fr": "Cinq étapes : le niveau de la tâche est indiqué ou calculé ; on garde les modèles capables de traiter au moins ce niveau ; on choisit le moins cher ; après un échec, l’essai suivant monte d’un niveau ; si aucun modèle ne convient, la tâche s’arrête."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Task level: low, medium or high",
+        "fr": "Niveau de la tâche : low, medium ou high"
+      },
+      "note": {
+        "en": "set on the card, or computed without a model",
+        "fr": "indiqué sur la carte, ou calculé sans modèle"
+      }
+    },
+    {
+      "label": {
+        "en": "Keep the models able to handle it",
+        "fr": "Garder les modèles capables de la traiter"
+      },
+      "note": {
+        "en": "authorized, with enough context",
+        "fr": "autorisés, avec assez de contexte"
+      }
+    },
+    {
+      "label": {
+        "en": "Choose the cheapest one",
+        "fr": "Choisir le moins cher"
+      },
+      "note": {
+        "en": "low costs less than medium, which costs less than high",
+        "fr": "low coûte moins que medium, qui coûte moins que high"
+      }
+    },
+    {
+      "label": {
+        "en": "Attempt failed? One level up",
+        "fr": "Essai raté ? Un niveau au-dessus"
+      },
+      "note": {
+        "en": "never down",
+        "fr": "jamais en dessous"
+      }
+    },
+    {
+      "label": {
+        "en": "No model fits: the task stops",
+        "fr": "Aucun modèle ne convient : la tâche s’arrête"
+      },
+      "note": {
+        "en": "never a hidden fallback",
+        "fr": "jamais de solution de repli cachée"
+      }
+    }
+  ]
+}

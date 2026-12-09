@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents – AI-KIDO</title>
+  <meta name="description" content="From 0.9.10 to 0.9.19, Kimono RAG MCP shares a team’s knowledge, gives agents shorter answers, and lets the agents of one task work in the same folder without overwriting each other.">
+  <meta property="og:title" content="Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents – AI-KIDO">
+  <meta property="og:description" content="From 0.9.10 to 0.9.19, Kimono RAG MCP shares a team’s knowledge, gives agents shorter answers, and lets the agents of one task work in the same folder without overwriting each other.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Kido, the small robot in a karate gi, presses a glowing golden seal onto a shared open notebook while three small helper robots kneel around the same low wooden table, brushes in hand">
+  <meta property="og:url" content="https://www.ai-kido.fr/news/kimono-work-sessions.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/news/kimono-work-sessions.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/kimono-work-sessions.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/kimono-work-sessions.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/kimono-work-sessions.html">
+  <link rel="icon" href="../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/home.css?v=10">
+  <link rel="stylesheet" href="../assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="../assets/css/news-layouts.css?v=5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents","description":"From 0.9.10 to 0.9.19, Kimono RAG MCP shares a team’s knowledge, gives agents shorter answers, and lets the agents of one task work in the same folder without overwriting each other.","datePublished":"2026-12-09","inLanguage":"en","mainEntityOfPage":"https://www.ai-kido.fr/news/kimono-work-sessions.html","image":"https://www.ai-kido.fr/assets/images/news/kimono-work-sessions.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary>Method <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Home</a>
+            <a href="../harness.html">Harness creation</a>
+            <a href="../history.html">History</a>
+          </div>
+        </details>
+        <a href="../install.html">Install</a>
+        <a href="../news.html" aria-current="page">News</a>
+        <details class="nav-group">
+          <summary>Tools <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Language">
+          <a class="active" href="kimono-work-sessions.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="../fr/news/kimono-work-sessions.html" hreflang="fr" lang="fr">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-atelier hero-square w-wide acc-terra lead-plain h2-numbered title-normal meta-inline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← All news</a></p>
+        <header class="article-head">
+          <p class="news-meta"><span class="tag">Release</span><time datetime="2026-12-09">9 December 2026</time></p>
+          <h1>Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents</h1>
+          <p class="lead">From 0.9.10 to 0.9.19, Kimono RAG MCP shares a team’s knowledge, gives agents shorter answers, and lets the agents of one task work in the same folder without overwriting each other.</p>
+        </header>
+        <img class="article-hero" src="../assets/images/news/kimono-work-sessions.webp" alt="Kido, the small robot in a karate gi, presses a glowing golden seal onto a shared open notebook while three small helper robots kneel around the same low wooden table, brushes in hand" width="960" height="576" decoding="async">
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>In this article</summary><nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#knowledge-the-whole-team-shares">Knowledge the whole team shares</a></li><li><a href="#shorter-answers-for-agents">Shorter answers for agents</a></li><li><a href="#give-the-task-to-a-team-of-agents">Give the task to a team of agents</a></li><li><a href="#every-agent-sees-the-same-worktree">Every agent sees the same worktree</a></li><li><a href="#nobody-overwrites-anybody">Nobody overwrites anybody</a></li><li><a href="#faster-than-one-worktree-per-agent">Faster than one worktree per agent</a></li><li><a href="#a-session-that-closes-by-itself">A session that closes by itself</a></li><li><a href="#try-it">Try it</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Try AI-KIDO</summary><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside></details>
+        </div>
+          <nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#knowledge-the-whole-team-shares">Knowledge the whole team shares</a></li><li><a href="#shorter-answers-for-agents">Shorter answers for agents</a></li><li><a href="#give-the-task-to-a-team-of-agents">Give the task to a team of agents</a></li><li><a href="#every-agent-sees-the-same-worktree">Every agent sees the same worktree</a></li><li><a href="#nobody-overwrites-anybody">Nobody overwrites anybody</a></li><li><a href="#faster-than-one-worktree-per-agent">Faster than one worktree per agent</a></li><li><a href="#a-session-that-closes-by-itself">A session that closes by itself</a></li><li><a href="#try-it">Try it</a></li></ol></nav><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside>
+          <div class="article-body">
+          <p>Since <a href="../news/kimono-099.html">version 0.9.9</a>, an orchestrator can freeze a picture of the project and share it with the agents it puts to work. Two limits remained: each team member kept their own knowledge base, and each agent had to copy the project before it could write. Versions 0.9.10 to 0.9.19 remove both limits.</p>
+        <h2 id="knowledge-the-whole-team-shares">Knowledge the whole team shares</h2>
+        <p>In VS Code, the Kimono RAG MCP extension now handles knowledge sharing itself. Four commands let you compare your local knowledge with the team’s, pull other people’s changes, publish yours and reindex. The team’s knowledge lives on a Kimono server or in a Tatami Core project; the extension connects to it on its own, with a token that only opens that project.</p>
+        <p>Other extensions no longer need their own copy of Kimono RAG MCP. Since 0.9.10, they ask the extension for the connection chosen in VS Code, local or remote, and are told when it changes. Tatami Agent and the Tatami Core Agent extension work this way, so every tool in the workspace searches the same knowledge.</p>
+        <h2 id="shorter-answers-for-agents">Shorter answers for agents</h2>
+        <p>In a swarm, every tool answer is read by a model, and every word read costs tokens. Since 0.9.14, Kimono RAG MCP therefore answers as briefly as it can by default: it does not repeat what it already said, returns only what matters, and cuts long lists while giving their total. Full detail is still available on request. A client that only uses the specialized tools can also hide the general tool, about 3 KB less description, with <code>KIMONO_GENERAL_TOOL=false</code>.</p>
+        <p>Version 0.9.16 follows AI-KIDO 1.6.0, which keeps the Memory Bank in <code>.aikido/</code>. If your project still uses the old layout, Kimono RAG MCP tells you how to migrate it instead of indexing half of it.</p>
+        <h2 id="give-the-task-to-a-team-of-agents">Give the task to a team of agents</h2>
+        <p>Pick a change that several agents can share. Then ask your assistant, if it supports MCP, to have them all work in a single Kimono RAG MCP session on the task’s worktree, that is, the Git working copy set aside for the task. For example:</p>
+        <ol class="chat" aria-label="Prompt">
+          <li class="chat-msg chat-you"><span class="chat-who">You</span><div class="chat-bubble"><span class="chat-text">Split this refactor among three agents: one for the parser, one for its tests, one for the documentation. Do all the work in a single Kimono RAG MCP session on the task’s Git worktree, and save a checkpoint at the end of each step.</span></div></li>
+        </ol>
+        <p>The assistant opens the session once and hands its identifier to the three agents. From then on, they all read and write through Kimono RAG MCP instead of each working in a corner.</p>
+        <h2 id="every-agent-sees-the-same-worktree">Every agent sees the same worktree</h2>
+        <p>Opening a session on a worktree does not reindex the whole project: Kimono RAG MCP reuses the index of the main folder and rereads only the files that differ. It accepts only a Git worktree of the same repository, or a folder listed in <code>KIMONO_WORK_ROOTS</code>.</p>
+        <p>As soon as the tests agent writes a file, the documentation agent finds it on its next search. Another task, with its own session, does not see these writes.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-fork" viewBox="0 0 360 306" role="img" aria-label="The orchestrator opens a session on the task’s worktree. The parser, tests and documentation agents write through it and see each other’s changes. Each finished step becomes a local commit." focusable="false"><title>One work session for the agents of a task</title><g class="dg-node dg-accent" style="--i:0"><rect class="dg-box" x="20" y="12" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">Orchestrator opens the session</tspan></text><text class="dg-s" x="180" y="50.5" text-anchor="middle"><tspan x="180" dy="0">one identifier for the whole task</tspan></text></g><path class="dg-flow" d="M180 66 V82"/><path class="dg-flow" d="M180 82 H64"/><g class="dg-link"><line class="dg-flow" x1="64" y1="82" x2="64" y2="101"/><path class="dg-head" d="M59 98 L64 106 L69 98 Z"/></g><g class="dg-node " style="--i:1"><rect class="dg-box" x="12" y="106" width="104" height="86" rx="10"/><text class="dg-t dg-b" x="64" y="124.5" text-anchor="middle"><tspan x="64" dy="0">Parser</tspan><tspan x="64" dy="17">agent</tspan></text><text class="dg-s" x="64" y="161.5" text-anchor="middle"><tspan x="64" dy="0">searches and</tspan><tspan x="64" dy="15">writes</tspan></text></g><path class="dg-flow" d="M180 82 H180"/><g class="dg-link"><line class="dg-flow" x1="180" y1="82" x2="180" y2="101"/><path class="dg-head" d="M175 98 L180 106 L185 98 Z"/></g><g class="dg-node " style="--i:2"><rect class="dg-box" x="128" y="106" width="104" height="86" rx="10"/><text class="dg-t dg-b" x="180" y="124.5" text-anchor="middle"><tspan x="180" dy="0">Tests agent</tspan></text><text class="dg-s" x="180" y="144.5" text-anchor="middle"><tspan x="180" dy="0">searches and</tspan><tspan x="180" dy="15">writes</tspan></text></g><path class="dg-flow" d="M180 82 H296"/><g class="dg-link"><line class="dg-flow" x1="296" y1="82" x2="296" y2="101"/><path class="dg-head" d="M291 98 L296 106 L301 98 Z"/></g><g class="dg-node " style="--i:3"><rect class="dg-box" x="244" y="106" width="104" height="86" rx="10"/><text class="dg-t dg-b" x="296" y="124.5" text-anchor="middle"><tspan x="296" dy="0">Docs agent</tspan></text><text class="dg-s" x="296" y="144.5" text-anchor="middle"><tspan x="296" dy="0">searches and</tspan><tspan x="296" dy="15">writes</tspan></text></g><path class="dg-flow" d="M64 192 V216 H180"/><path class="dg-flow" d="M180 192 V216 H180"/><path class="dg-flow" d="M296 192 V216 H180"/><g class="dg-link"><line class="dg-flow" x1="180" y1="216" x2="180" y2="235"/><path class="dg-head" d="M175 232 L180 240 L185 232 Z"/></g><g class="dg-node dg-accent" style="--i:4"><rect class="dg-box" x="20" y="240" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="258.5" text-anchor="middle"><tspan x="180" dy="0">Checkpoint: one local commit per step</tspan></text><text class="dg-s" x="180" y="278.5" text-anchor="middle"><tspan x="180" dy="0">never pushed</tspan></text></g></svg>
+          <figcaption>One session per task: the agents share the worktree, and each finished step becomes a local commit.</figcaption>
+        </figure>
+        <h2 id="nobody-overwrites-anybody">Nobody overwrites anybody</h2>
+        <p>Writes go through the session one at a time. With its change, an agent can send the SHA-256 fingerprint of the file as it read it. If another agent changed that file in the meantime, Kimono RAG MCP refuses to write and returns the new fingerprint: the agent rereads the file and tries again, instead of unknowingly erasing a colleague’s work.</p>
+        <p>At the end of a step, the checkpoint records a local commit under the agent’s name. Nothing is pushed: merging the task’s branch is your decision.</p>
+        <h2 id="faster-than-one-worktree-per-agent">Faster than one worktree per agent</h2>
+        <p>The repository’s test measures the same work done two ways: four agents make ten edits each. With Kimono RAG MCP, they all write through one session, and each saves a checkpoint. With Git alone, each agent has its own worktree, commits after every edit so the others can see it, and the branches are merged at the end.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 160" role="img" aria-label="Horizontal bars compare the time for the same work: 155 ms with one shared Kimono session, 4,460 ms with one Git worktree per agent, one commit per edit and the merges." focusable="false"><title>Four agents, ten edits each (ms, median of 5 runs)</title><text class="dg-t" x="16" y="26">Shared Kimono session</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="8" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">155</text></g><text class="dg-s" x="16" y="70">one worktree for all, one checkpoint per agent</text><text class="dg-t" x="16" y="98">Git worktrees and merges</text><g class="dg-node" style="--i:1"><rect class="dg-track" x="16" y="107" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="107" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="122">4460</text></g><text class="dg-s" x="16" y="142">one worktree per agent, one commit per edit</text></svg>
+          <figcaption>Median of five runs of the test, version v0.9.19, on an Apple M4 Max, 9 December 2026.</figcaption>
+        </figure>
+        <p>In this test, the session finishes the same work about 29 times faster. The test is small and artificial: the Git way pays for creating worktrees, one commit per edit and the merges, which is exactly the work the session saves the agents.</p>
+        <h2 id="a-session-that-closes-by-itself">A session that closes by itself</h2>
+        <p>Every operation keeps the session open. It closes after 30 minutes without activity (set with <code>KIMONO_SESSION_IDLE_MS</code>), when an agent closes it, when the last agent using it leaves, or when its worktree is deleted.</p>
+        <p>On closing, files that were changed but not committed are noted in a log: Kimono RAG MCP never commits them for you. The <code>status</code> operation shows open sessions and the latest closed ones. By default, Kimono keeps up to 32 pictures of the project at once, and up to 256 if you configure it.</p>
+        <p>AI-KIDO 1.6.1 decides which agent starts when and which one writes where; Kimono RAG MCP gives them a shared workbench. Together they make a real swarm possible: <a href="../news/card-to-swarm.html">follow a refactor from one card to a swarm</a>.</p>
+        <h2 id="try-it">Try it</h2>
+        <ol class="steps">
+          <li>Update the Kimono RAG MCP extension to 0.9.19 from the VS Code Marketplace, or pull the server image <code>ghcr.io/lcalmejane/kimono-mcp-server</code>.</li>
+          <li>Create a Git worktree for your task, then ask your assistant to split the work, as in the example above.</li>
+          <li>Open the worktree’s history: you will find one commit per finished step, under each agent’s name.</li>
+        </ol>
+        <ol class="references" aria-label="References">
+          <li id="ref-1"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19" rel="noopener noreferrer" target="_blank">Release v0.9.19</a></li>
+          <li id="ref-2"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog</a></li>
+          <li id="ref-3"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/src/work-view.ts" rel="noopener noreferrer" target="_blank">work-view.ts — v0.9.19</a></li>
+          <li id="ref-4"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/src/snapshots.ts" rel="noopener noreferrer" target="_blank">snapshots.ts — v0.9.19</a></li>
+          <li id="ref-5"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.19/tests/work-session.test.ts" rel="noopener noreferrer" target="_blank">work-session.test.ts — v0.9.19</a></li>
+          <li id="ref-6"><span class="ref-pub">VS Code Marketplace</span> <a href="https://marketplace.visualstudio.com/items?itemName=ai-kido.kimono-rag-mcp" rel="noopener noreferrer" target="_blank">Kimono RAG MCP</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="News">
+          <a class="newer" href="card-to-swarm.html" rel="next">← Newer : From one card to a swarm, without the agents stepping on each other</a>
+          <a class="older" href="version-1-6-1.html" rel="prev">Older : Version 1.6.1: tasks that know their order, their size and their model →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Give your AI a memory. Give your team a method.</p>
+          <p>Structure knowledge, share rules and build the harnesses your projects need.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-group">
+            <h2>The method</h2>
+            <ul>
+              <li><a href=".././">Discover AI-KIDO</a></li>
+              <li><a href="../harness.html">Create a harness</a></li>
+              <li><a href="../history.html">Our story</a></li>
+              <li><a href="../news.html">News</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Kimono RAG MCP benchmarks</a></li>
+              <li><a href="../technical-friends.html">Technical friends</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Method licensed under MIT</a>
+        <nav class="footer-languages" aria-label="Language">
+          <a href="kimono-work-sessions.html" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../fr/news/kimono-work-sessions.html" hreflang="fr" lang="fr">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Driven by the AI-KIDO method · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Version 1.6.1: tasks that know their order, their size and their model – AI-KIDO</title>
+  <meta name="description" content="With AI-KIDO 1.6.1, a card waits for the right moment to start, write conflicts are found in advance, and each task, measured without any model, goes to the smallest model able to do it.">
+  <meta property="og:title" content="Version 1.6.1: tasks that know their order, their size and their model – AI-KIDO">
+  <meta property="og:description" content="With AI-KIDO 1.6.1, a card waits for the right moment to start, write conflicts are found in advance, and each task, measured without any model, goes to the smallest model able to do it.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Kido, the small robot in a karate gi, holds up a glowing golden card beside a low wooden table where three piles of cards (thin, medium and tall) stand in front of three small helper robots of matching sizes">
+  <meta property="og:url" content="https://www.ai-kido.fr/news/version-1-6-1.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/news/version-1-6-1.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/version-1-6-1.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/version-1-6-1.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/version-1-6-1.html">
+  <link rel="icon" href="../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/home.css?v=10">
+  <link rel="stylesheet" href="../assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="../assets/css/news-layouts.css?v=5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Version 1.6.1: tasks that know their order, their size and their model","description":"With AI-KIDO 1.6.1, a card waits for the right moment to start, write conflicts are found in advance, and each task, measured without any model, goes to the smallest model able to do it.","datePublished":"2026-12-09","inLanguage":"en","mainEntityOfPage":"https://www.ai-kido.fr/news/version-1-6-1.html","image":"https://www.ai-kido.fr/assets/images/news/version-1-6-1.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary>Method <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Home</a>
+            <a href="../harness.html">Harness creation</a>
+            <a href="../history.html">History</a>
+          </div>
+        </details>
+        <a href="../install.html">Install</a>
+        <a href="../news.html" aria-current="page">News</a>
+        <details class="nav-group">
+          <summary>Tools <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Language">
+          <a class="active" href="version-1-6-1.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="../fr/news/version-1-6-1.html" hreflang="fr" lang="fr">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-guide hero-left w-wide acc-forest lead-plain h2-numbered title-normal meta-inline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← All news</a></p>
+        <header class="article-head">
+          <p class="news-meta"><span class="tag">Release</span><time datetime="2026-12-09">9 December 2026</time></p>
+          <h1>Version 1.6.1: tasks that know their order, their size and their model</h1>
+          <p class="lead">With AI-KIDO 1.6.1, a card waits for the right moment to start, write conflicts are found in advance, and each task, measured without any model, goes to the smallest model able to do it.</p>
+        </header>
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>In this article</summary><nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#a-card-waits-for-the-right-moment">A card waits for the right moment</a></li><li><a href="#conflicts-found-before-they-happen">Conflicts found before they happen</a></li><li><a href="#each-task-states-how-hard-it-is">Each task states how hard it is</a></li><li><a href="#the-smallest-model-that-will-do-then-one-step-up">The smallest model that will do, then one step up</a></li><li><a href="#a-launch-that-does-not-change-along-the-way">A launch that does not change along the way</a></li><li><a href="#workflows-that-follow-the-work">Workflows that follow the work</a></li><li><a href="#a-backlog-shared-by-a-team">A backlog shared by a team</a></li><li><a href="#what-it-changes-for-a-swarm">What it changes for a swarm</a></li><li><a href="#also-in-1-6-1">Also in 1.6.1</a></li><li><a href="#try-it">Try it</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Try AI-KIDO</summary><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside></details>
+        </div>
+          <aside class="article-side"><img class="article-hero" src="../assets/images/news/version-1-6-1.webp" alt="Kido, the small robot in a karate gi, holds up a glowing golden card beside a low wooden table where three piles of cards (thin, medium and tall) stand in front of three small helper robots of matching sizes" width="960" height="576" decoding="async"><nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#a-card-waits-for-the-right-moment">A card waits for the right moment</a></li><li><a href="#conflicts-found-before-they-happen">Conflicts found before they happen</a></li><li><a href="#each-task-states-how-hard-it-is">Each task states how hard it is</a></li><li><a href="#the-smallest-model-that-will-do-then-one-step-up">The smallest model that will do, then one step up</a></li><li><a href="#a-launch-that-does-not-change-along-the-way">A launch that does not change along the way</a></li><li><a href="#workflows-that-follow-the-work">Workflows that follow the work</a></li><li><a href="#a-backlog-shared-by-a-team">A backlog shared by a team</a></li><li><a href="#what-it-changes-for-a-swarm">What it changes for a swarm</a></li><li><a href="#also-in-1-6-1">Also in 1.6.1</a></li><li><a href="#try-it">Try it</a></li></ol></nav><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside></aside>
+          <div class="article-body">
+          <p>Camille is preparing a refactor of her project’s parser. Her backlog holds five cards: the parser, its tests, its documentation, the command line that uses it, and the changelog. In 1.6.0, a card could only say that it depended on another one. In 1.6.1, each card can also say when it can start, which files it will touch, whether it is simple or hard, and which model it needs.</p>
+        <h2 id="a-card-waits-for-the-right-moment">A card waits for the right moment</h2>
+        <p>The documentation must describe the new parser, not the old one. So it is not enough for the parser card to be accepted: its changes must have reached the project. Camille links the two cards with this condition:</p>
+        <figure class="code-block">
+          <div class="code-lang">bash</div>
+          <pre tabindex="0"><code class="language-bash">node task.mjs task link &lt;docs card&gt; --after &lt;parser card&gt; --until integrated</code></pre>
+          <figcaption>The documentation card waits until the parser work is integrated. With <code>--join any</code>, a card waiting for several others would start as soon as one of them is ready.</figcaption>
+        </figure>
+        <p>A card can also wait until another one is accepted (<code>accepted</code>), finished (<code>finished</code>), failed (<code>failed</code>) or cancelled (<code>cancelled</code>), with a delay if needed. If Camille says nothing, AI-KIDO chooses: “integrated” when the second card reads files the first one changes, “accepted” otherwise. A link that is only there for information never blocks anyone.</p>
+        <p>Sometimes a condition can no longer be met, for example because the card being waited for was cancelled. The waiting card then says so and offers three choices: remove the link, restart the other card, or cancel itself too. AI-KIDO also refuses a link that would create a loop, and shows that loop.</p>
+        <h2 id="conflicts-found-before-they-happen">Conflicts found before they happen</h2>
+        <p>Each card can list the files it plans to change. The dependency study compares these lists. Here, the parser card and the command-line card both plan to write in <code>src/parser/</code>: the study reports a write conflict. It also reports cards that listed nothing, links that duplicate others, and loops.</p>
+        <p>An agent can then propose to link two cards and explain why: one must come before the other, they share a resource, or one needs information from the other. The link stays a proposal until Camille accepts or refuses it.</p>
+        <h2 id="each-task-states-how-hard-it-is">Each task states how hard it is</h2>
+        <p>Every command, skill, agent, workflow and card now carries a difficulty level: <code>low</code> (simple), <code>medium</code> or <code>high</code> (hard). Camille can set it herself on a card. Otherwise AI-KIDO computes it without calling any model, from simple criteria: the share of steps a script cannot do, the length of the request, the number of steps and branches, the files touched, the confirmations asked for, and a few words that signal a risk.</p>
+        <figure class="code-block">
+          <div class="code-lang">bash</div>
+          <pre tabindex="0"><code class="language-bash">node .aikido/hard_points/system/optimize/complexity.mjs \
+  .aikido/hard_points/commands/aikido-delete-task.md
+# → medium, 4 points
+node .aikido/hard_points/system/optimize/complexity.mjs \
+  .aikido/hard_points/commands/analyse-project.md
+# → high, 7 points</code></pre>
+          <figcaption>The same input always gives the same level, with the same reasons. The result is written at the top of the file, with a fingerprint of the input.</figcaption>
+        </figure>
+        <ul class="stats">
+          <li><strong>4 → medium</strong><span>deleting a finished task: 83 % of the steps need a model, one word signals a risk</span></li>
+          <li><strong>7 → high</strong><span>analysing a project: 96 % of the steps need a model, 654 words, one word signals a risk</span></li>
+          <li><strong>0</strong><span>model calls to compute a level</span></li>
+        </ul>
+        <h2 id="the-smallest-model-that-will-do-then-one-step-up">The smallest model that will do, then one step up</h2>
+        <p>Whoever sets up the assistants states, for each available model (called a “route”), the level it can handle: a small, fast model for <code>low</code>, a mid-sized one for <code>medium</code>, the most powerful for <code>high</code>. Services that pick their own model, such as OmniRoute, Copilot Auto or Claude Code, are declared <code>auto</code>. No more price grid as in earlier versions: no price is entered, the only rule is that a <code>low</code> model costs less than a <code>medium</code> one, which costs less than a <code>high</code> one.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-flow" viewBox="0 0 360 405" role="img" aria-label="Five steps: the task’s level is set or computed; the models able to handle at least that level are kept; the cheapest of them is chosen; after a failure, the next attempt moves up a level; if no model fits, the task stops." focusable="false"><title>How a task finds its model</title><g class="dg-node " style="--i:0"><rect class="dg-box" x="20" y="12" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">Task level: low, medium or high</tspan></text><text class="dg-s" x="180" y="50.5" text-anchor="middle"><tspan x="180" dy="0">set on the card, or computed without a model</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="66" x2="180" y2="85"/><path class="dg-head" d="M175 82 L180 90 L185 82 Z"/></g><g class="dg-node " style="--i:1"><rect class="dg-box" x="20" y="90" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="108.5" text-anchor="middle"><tspan x="180" dy="0">Keep the models able to handle it</tspan></text><text class="dg-s" x="180" y="128.5" text-anchor="middle"><tspan x="180" dy="0">authorized, with enough context</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="144" x2="180" y2="163"/><path class="dg-head" d="M175 160 L180 168 L185 160 Z"/></g><g class="dg-node " style="--i:2"><rect class="dg-box" x="20" y="168" width="320" height="69" rx="10"/><text class="dg-t dg-b" x="180" y="186.5" text-anchor="middle"><tspan x="180" dy="0">Choose the cheapest one</tspan></text><text class="dg-s" x="180" y="206.5" text-anchor="middle"><tspan x="180" dy="0">low costs less than medium, which costs less</tspan><tspan x="180" dy="15">than high</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="237" x2="180" y2="256"/><path class="dg-head" d="M175 253 L180 261 L185 253 Z"/></g><g class="dg-node " style="--i:3"><rect class="dg-box" x="20" y="261" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="279.5" text-anchor="middle"><tspan x="180" dy="0">Attempt failed? One level up</tspan></text><text class="dg-s" x="180" y="299.5" text-anchor="middle"><tspan x="180" dy="0">never down</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="315" x2="180" y2="334"/><path class="dg-head" d="M175 331 L180 339 L185 331 Z"/></g><g class="dg-node " style="--i:4"><rect class="dg-box" x="20" y="339" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="357.5" text-anchor="middle"><tspan x="180" dy="0">No model fits: the task stops</tspan></text><text class="dg-s" x="180" y="377.5" text-anchor="middle"><tspan x="180" dy="0">never a hidden fallback</tspan></text></g></svg>
+          <figcaption>How the orchestrator picks a route (<code>routing</code> v3 rules), in order.</figcaption>
+        </figure>
+        <p>So the changelog card goes to a mid-sized model, and the parser card to the most powerful one. If an attempt fails, the next one moves up a level, never down. A model that too rarely succeeds at this kind of task is left out. And if no authorized model fits, the orchestrator answers <code>blocked</code> instead of using one that nobody authorized.</p>
+        <aside class="callout"><strong class="callout-title">Remember</strong><p>Giving every task to the most powerful model costs money for nothing; giving it to the smallest makes difficult tasks fail and start over. The level of the task decides, not a price list.</p></aside>
+        <h2 id="a-launch-that-does-not-change-along-the-way">A launch that does not change along the way</h2>
+        <p>When Camille confirms a task, AI-KIDO freezes its launch settings in an “envelope”: the workflow, where it runs, the chosen model and up to five backup models in order, the allowed tools, the context, the rights and the limits. The envelope holds references only, never a secret, and each new attempt gets its own. A workflow step can also require its own model.</p>
+        <p>If her project uses a Core Agent, the command line can send it a whole plan in two steps: the first call shows what will be created, the second creates it. Sending the same plan twice creates nothing twice. If the Core Agent is configured but does not answer, commands are refused (<code>host_unavailable</code>) instead of quietly running on Camille’s machine; every answer says where it ran.</p>
+        <h2 id="workflows-that-follow-the-work">Workflows that follow the work</h2>
+        <ul class="mini-cards">
+          <li><strong>Chained workflows</strong><span>When a card finishes, a <code>workflow-chain/1</code> rule can create the next cards, hand over to another workflow, or send the card back to an earlier step. A chain can be checked and simulated before use, and its loops are limited.</span></li>
+          <li><strong>Synchronized workflows</strong><span><code>workflow-sync/1</code> compares two copies of the same workflow with their original version. If both were changed differently, that is a conflict to settle: the newest one does not win by default.</span></li>
+          <li><strong>Changing workflow</strong><span>A card can move to another workflow, or back to an earlier step. Beforehand, AI-KIDO shows exactly what changes: work to redo, tools gained or lost, cards affected. The card’s history is kept.</span></li>
+          <li><strong>Repeating tasks</strong><span><code>task series</code> saves a recurring card on a Core Agent, which launches it on each due date. If a date is missed, a single catch-up run is offered.</span></li>
+        </ul>
+        <h2 id="a-backlog-shared-by-a-team">A backlog shared by a team</h2>
+        <p>On a shared project, each person has a role. A member sees every card of the project but changes only their own; other people’s cards appear masked, without their prompt or detailed result. An admin can see and change everything. Each card gets a short number in the project, can be moved in the list or to another backlog, and can carry an estimate in sessions or minutes. When nobody knows, the estimate stays empty instead of being made up.</p>
+        <h2 id="what-it-changes-for-a-swarm">What it changes for a swarm</h2>
+        <p>Together, these changes let an orchestrator split a request among several agents working in parallel without getting in each other’s way: it knows who starts when, who writes where and with which model. The <a href="../news/card-to-swarm.html">next article</a> follows a whole refactor from one card to a swarm, with Kimono RAG MCP as the shared workbench.</p>
+        <h2 id="also-in-1-6-1">Also in 1.6.1</h2>
+        <p>The <code>ai-hub/2</code> profile describes eight families of capabilities; each one is declared, then checked by a test. <code>workflow/2</code> states what a card may change in its workflow and keeps the layout of its diagram. Finally, broken links in the knowledge base are repaired.</p>
+        <h2 id="try-it">Try it</h2>
+        <figure class="code-block">
+          <div class="code-lang">bash</div>
+          <pre tabindex="0"><code class="language-bash">npx @aikido-method/cli@1.6.1 update
+npx @aikido-method/cli@1.6.1 update --yes</code></pre>
+          <figcaption>The first command only shows what will change; the second applies the changes. Cards that still use <code>dependsOn</code> must move to <code>predecessors</code>; plans keep <code>dependsOn</code>.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>Commit your project, run the first command and read what it plans to do.</li>
+          <li>Run the second one. It stops if a file you changed needs your decision.</li>
+          <li>Compute the level of one of your commands or cards, and compare it with what you would have guessed.</li>
+        </ol>
+        <ol class="references" aria-label="References">
+          <li id="ref-1"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/releases/tag/1.6.1" rel="noopener noreferrer" target="_blank">Release 1.6.1</a></li>
+          <li id="ref-2"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/distribution/npm/docs/task-store.md" rel="noopener noreferrer" target="_blank">Task Store CLI — 1.6.1</a></li>
+          <li id="ref-3"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/orchestrator/SKILL.md" rel="noopener noreferrer" target="_blank">Orchestration system skill — 1.6.1</a></li>
+          <li id="ref-4"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/optimize/complexity.mjs" rel="noopener noreferrer" target="_blank">complexity.mjs — 1.6.1</a></li>
+          <li id="ref-5"><span class="ref-pub">AI-KIDO</span> <a href="https://github.com/lcalmejane/aikido/blob/1.6.1/.aikido/hard_points/system/task-store/references/task-launch.schema.json" rel="noopener noreferrer" target="_blank">task-launch/1 — 1.6.1</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="News">
+          <a class="newer" href="kimono-work-sessions.html" rel="next">← Newer : Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents</a>
+          <a class="older" href="sixteen-assistants.html" rel="prev">Older : The same memory, wherever you work →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Give your AI a memory. Give your team a method.</p>
+          <p>Structure knowledge, share rules and build the harnesses your projects need.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-group">
+            <h2>The method</h2>
+            <ul>
+              <li><a href=".././">Discover AI-KIDO</a></li>
+              <li><a href="../harness.html">Create a harness</a></li>
+              <li><a href="../history.html">Our story</a></li>
+              <li><a href="../news.html">News</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Kimono RAG MCP benchmarks</a></li>
+              <li><a href="../technical-friends.html">Technical friends</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Method licensed under MIT</a>
+        <nav class="footer-languages" aria-label="Language">
+          <a href="version-1-6-1.html" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../fr/news/version-1-6-1.html" hreflang="fr" lang="fr">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Driven by the AI-KIDO method · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
