@@ -62,6 +62,10 @@ function diagramErrors(diagrams) {
       for (const [ax, ks] of [['x', ['left', 'right']], ['y', ['top', 'bottom']]]) for (const k of ks) if (!bi(d.axes?.[ax]?.[k])) errors.push(`${at}: axes.${ax}.${k} EN/FR requis`);
       (d.nodes || []).forEach((n, i) => { if (!['tl', 'tr', 'bl', 'br', 'band'].includes(n?.cell)) errors.push(`${at}: nœud ${i} cell doit valoir tl | tr | bl | br | band`); });
     }
+    if (d.actors !== undefined) {
+      for (const [k, a] of Object.entries(d.actors)) { if (!bi(a?.label)) errors.push(`${at}: acteur ${k} sans label EN/FR`); if (![1, 2, 3, 4, 5, 6].includes(a?.color)) errors.push(`${at}: acteur ${k} color doit valoir 1 à 6`); }
+      (d.nodes || []).forEach((n, i) => { if (n?.actor !== undefined && !d.actors[n.actor]) errors.push(`${at}: nœud ${i} acteur ${n.actor} inconnu`); });
+    }
     const nodes = nodesOf(d);
     if (d.type !== 'versus' && d.type !== 'hub' && nodes.length < 2) errors.push(`${at}: au moins 2 nœuds`);
     nodes.forEach((n, i) => {

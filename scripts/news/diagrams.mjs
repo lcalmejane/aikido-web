@@ -6,10 +6,24 @@ import { W, tx, box, arrowDown, wrap, centerText } from './dg-kit.mjs';
 
 const GAP = 24;
 
+/** Légende des acteurs (d.actors : { clé: { label, color: 1..6 } }) : pastilles colorées et nommées, retour à la ligne à 360. */
+function actorLegend(d, lang, y) {
+  const out = []; let x = 20, rowH = 24;
+  for (const a of Object.values(d.actors)) {
+    const t = tx(a.label, lang), w = 22 + t.length * 6.8;
+    if (x + w > W - 16) { x = 20; y += rowH; }
+    out.push(`<g class="dg-actor dg-c${a.color}"><circle class="dg-chip" cx="${x + 7}" cy="${y + 8}" r="6"/><text class="dg-legend" x="${x + 18}" y="${y + 12}">${esc(t)}</text></g>`);
+    x += w + 10;
+  }
+  return { y: y + rowH + 6, svg: out.join('') };
+}
+
 function flow(d, lang) {
   let y = 12; const out = [];
+  if (d.actors) { const l = actorLegend(d, lang, y); out.push(l.svg); y = l.y; }
   d.nodes.forEach((n, i) => {
-    const b = box({ x: 20, y, w: 320, label: tx(n.label, lang), note: tx(n.note, lang), cls: n.accent ? 'dg-accent' : '', i });
+    const a = d.actors && d.actors[n.actor];
+    const b = box({ x: 20, y, w: 320, label: tx(n.label, lang), note: tx(n.note, lang), cls: [n.accent ? 'dg-accent' : '', a ? `dg-actor dg-c${a.color}` : ''].join(' ').trim(), i, kicker: a && tx(a.label, lang), step: a && i + 1 });
     out.push(b.svg); y += b.h;
     if (i < d.nodes.length - 1) { out.push(arrowDown(180, y, y + GAP)); y += GAP; }
   });

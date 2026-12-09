@@ -137,7 +137,7 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
 .feature p { color: var(--muted); font-size: 1.1rem; }
 
 /* Méta-harnais */
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .split .pic img { border-radius: 24px; width: 100%; height: auto; object-fit: cover; box-shadow: 0 30px 60px -28px rgba(17, 21, 36, .5); }
 .wide-pic { margin: 48px 0 0; }
 .wide-pic img { width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 42%; border-radius: 24px; box-shadow: 0 30px 60px -28px rgba(17, 21, 36, .5); }
@@ -228,7 +228,7 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
   .uses > div { border-left: 0; padding: 8px 0 24px; }
   .proof ul { grid-template-columns: repeat(2, 1fr); }
   .proof li:nth-child(3) { border-left: 0; padding-left: 0; }
-  .feature, .split { grid-template-columns: 1fr; }
+  .feature, .split { grid-template-columns: minmax(0, 1fr); }
   .feature.flip .pic { order: 0; }
   .stats { grid-template-columns: 1fr; }
   .stats > div + div { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, .22); margin-top: 28px; }

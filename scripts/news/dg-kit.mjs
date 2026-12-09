@@ -13,7 +13,16 @@ export function centerText(cx, top, h, lines, cls = 'dg-t', lh = 17) {
 }
 
 /** Boîte avec libellé (et note facultative) ; retourne { svg, h }. */
-export function box({ x, y, w, label, note, cls = '', i = 0, chars }) {
+export function box({ x, y, w, label, note, cls = '', i = 0, chars, kicker, step }) {
+  if (kicker || step) {
+    // Étape d'acteur : pastille numérotée à gauche, nom de l'acteur en petit au-dessus du libellé (la couleur n'est jamais seule porteuse d'information).
+    const inner = box({ x: x + 34, y: y + (kicker ? 18 : 0), w: w - 40, label, note, i, chars });
+    const h = inner.h + (kicker ? 18 : 0);
+    const k = kicker ? `<text class="dg-kicker" x="${x + 34 + (w - 40) / 2}" y="${y + 20}" text-anchor="middle">${esc(kicker.toUpperCase())}</text>` : '';
+    const n = step ? `<circle class="dg-step" cx="${x + 20}" cy="${y + h / 2}" r="13"/><text class="dg-step-n" x="${x + 20}" y="${y + h / 2 + 5}" text-anchor="middle">${step}</text>` : '';
+    const body = inner.svg.replace(/^<g[^>]*>/, '').replace(/<\/g>$/, '').replace(/<rect class="dg-box"[^>]*\/>/, '');
+    return { h, svg: `<g class="dg-node ${cls}" style="--i:${i}"><rect class="dg-box" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>${k}${n}${body}</g>` };
+  }
   const max = chars || Math.max(8, Math.floor((w - 20) / 7.6));
   const l1 = wrapText(label, max);
   const l2 = note ? wrapText(note, Math.floor((w - 20) / 6.6)) : [];
