@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-ranking-layers",
+  "type": "layers",
+  "title": {
+    "en": "How a result earns its place",
+    "fr": "Comment un résultat gagne sa place"
+  },
+  "desc": {
+    "en": "Five stacked layers: a base score from words and meaning, then the file role for the kind of question, then where the word sits, then the glossary and graph, and finally one passage per symbol so the first results cover different places.",
+    "fr": "Cinq couches empilées : un score de base issu des mots et du sens, puis le rôle du fichier selon la question, puis l’endroit où se trouve le mot, puis le glossaire et le graphe, enfin un passage par symbole pour que les premiers résultats couvrent des endroits différents."
+  },
+  "nodes": [
+    { "label": { "en": "Words and meaning", "fr": "Les mots et le sens" }, "note": { "en": "text and semantic lists, fused", "fr": "listes texte et sémantique, fusionnées" } },
+    { "label": { "en": "File role", "fr": "Le rôle du fichier" }, "note": { "en": "source first for a code question", "fr": "le source d’abord pour une question de code" } },
+    { "label": { "en": "Where the word sits", "fr": "La place du mot" }, "note": { "en": "symbol name before comment", "fr": "nom de symbole avant commentaire" } },
+    { "label": { "en": "Glossary and graph", "fr": "Glossaire et graphe" }, "note": { "en": "concept hops, much-cited files", "fr": "sauts de concept, fichiers très cités" } },
+    { "label": { "en": "One passage per symbol", "fr": "Un passage par symbole" }, "note": { "en": "varied first results", "fr": "des premiers résultats variés" } }
+  ]
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kimono RAG MCP 0.10.0: ask your code who calls what – AI-KIDO</title>
+  <meta name="description" content="Kimono RAG MCP 0.10.0 maps code with Tree-sitter: agents learn who calls what in one call, get better first results, use your glossary and share one view without managing a session.">
+  <meta property="og:title" content="Kimono RAG MCP 0.10.0: ask your code who calls what – AI-KIDO">
+  <meta property="og:description" content="Kimono RAG MCP 0.10.0 maps code with Tree-sitter: agents learn who calls what in one call, get better first results, use your glossary and share one view without managing a session.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Kido, the small robot in a white karate gi, playfully tugs a glowing golden thread tied to one wooden disc on a dojo wall board, and the whole branching web of linked discs lights up at once along golden threads">
+  <meta property="og:url" content="https://www.ai-kido.fr/news/kimono-010.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/news/kimono-010.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/kimono-010.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/kimono-010.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/kimono-010.html">
+  <link rel="icon" href="../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/home.css?v=10">
+  <link rel="stylesheet" href="../assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="../assets/css/news-layouts.css?v=5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kimono RAG MCP 0.10.0: ask your code who calls what","description":"Kimono RAG MCP 0.10.0 maps code with Tree-sitter: agents learn who calls what in one call, get better first results, use your glossary and share one view without managing a session.","datePublished":"2026-12-11","inLanguage":"en","mainEntityOfPage":"https://www.ai-kido.fr/news/kimono-010.html","image":"https://www.ai-kido.fr/assets/images/news/kimono-call-graph.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary>Method <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Home</a>
+            <a href="../harness.html">Harness creation</a>
+            <a href="../history.html">History</a>
+          </div>
+        </details>
+        <a href="../install.html">Install</a>
+        <a href="../news.html" aria-current="page">News</a>
+        <details class="nav-group">
+          <summary>Tools <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Language">
+          <a class="active" href="kimono-010.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="../fr/news/kimono-010.html" hreflang="fr" lang="fr">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-chronique hero-band w-wide acc-gold lead-serif h2-plain title-caps meta-inline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← All news</a></p>
+        <header class="article-head">
+          <p class="news-meta"><span class="tag">Release</span><time datetime="2026-12-11">11 December 2026</time></p>
+          <h1>Kimono RAG MCP 0.10.0: ask your code who calls what</h1>
+          <p class="lead">Kimono RAG MCP 0.10.0 maps code with Tree-sitter: agents learn who calls what in one call, get better first results, use your glossary and share one view without managing a session.</p>
+        </header>
+        <img class="article-hero" src="../assets/images/news/kimono-call-graph.webp" alt="Kido, the small robot in a white karate gi, playfully tugs a glowing golden thread tied to one wooden disc on a dojo wall board, and the whole branching web of linked discs lights up at once along golden threads" width="960" height="576" decoding="async" style="object-position: 50% 16%">
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>In this article</summary><nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#ask-about-the-structure-get-it-in-one-call">Ask about the structure, get it in one call</a></li><li><a href="#broken-links-and-links-that-are-only-left-out">Broken links, and links that are only left out</a></li><li><a href="#the-whole-context-in-one-answer">The whole context in one answer</a></li><li><a href="#your-words-the-project-s-words">Your words, the project’s words</a></li><li><a href="#better-first-answers">Better first answers</a></li><li><a href="#a-second-opinion-only-when-you-ask">A second opinion, only when you ask</a></li><li><a href="#several-agents-one-view-no-ceremony">Several agents, one view, no ceremony</a></li><li><a href="#many-agents-searching-at-once-nobody-waiting">Many agents searching at once, nobody waiting</a></li><li><a href="#what-we-saw-on-one-real-task">What we saw on one real task</a></li><li><a href="#a-graph-that-follows-your-edits">A graph that follows your edits</a></li><li><a href="#try-it">Try it</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Try AI-KIDO</summary><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside></details>
+        </div>
+          <nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#ask-about-the-structure-get-it-in-one-call">Ask about the structure, get it in one call</a></li><li><a href="#broken-links-and-links-that-are-only-left-out">Broken links, and links that are only left out</a></li><li><a href="#the-whole-context-in-one-answer">The whole context in one answer</a></li><li><a href="#your-words-the-project-s-words">Your words, the project’s words</a></li><li><a href="#better-first-answers">Better first answers</a></li><li><a href="#a-second-opinion-only-when-you-ask">A second opinion, only when you ask</a></li><li><a href="#several-agents-one-view-no-ceremony">Several agents, one view, no ceremony</a></li><li><a href="#many-agents-searching-at-once-nobody-waiting">Many agents searching at once, nobody waiting</a></li><li><a href="#what-we-saw-on-one-real-task">What we saw on one real task</a></li><li><a href="#a-graph-that-follows-your-edits">A graph that follows your edits</a></li><li><a href="#try-it">Try it</a></li></ol></nav><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside>
+          <div class="article-body">
+          <p>You are in VS Code, in a project indexed by Kimono RAG MCP, and you ask your agent: “What calls this function, and which tests would catch a mistake if I change it?” Until now, the agent searched for the function’s name, opened the files it found one by one, and read them to piece the answer together. Every file opened cost tokens, and a caller written slightly differently slipped through.</p>
+        <p>Version 0.10.0, dated 11 December 2026, gives Kimono RAG MCP a map of the code. <a class="src" href="https://tree-sitter.github.io/tree-sitter/" title="Tree-sitter — Introduction" rel="noopener noreferrer" target="_blank">Tree-sitter</a>, the open-source parsing library, reads each source file and finds its functions, classes, imports and calls. Kimono RAG MCP turns them into a graph that agents question directly.</p>
+        <h2 id="ask-about-the-structure-get-it-in-one-call">Ask about the structure, get it in one call</h2>
+        <ol class="chat" aria-label="Prompt">
+          <li class="chat-msg chat-you"><span class="chat-who">You</span><div class="chat-bubble"><span class="chat-text">What calls the function I have open, and which tests would a change to it reach?</span></div></li>
+        </ol>
+        <p>The agent no longer opens files to answer. It calls the new <code>aikido_graph</code> tool once, with the <code>impact</code> operation: the answer lists the symbols that depend on the function, how far away they are, and the test files reached, the most certain first. The same tool answers six families of questions.</p>
+        <figure class="article-figure">
+          <img src="../assets/images/kimono-010-impact-en.png" alt="Impact of src/ontology.ts at depth 2 in the Kimono RAG MCP 0.10.0 panel: 25 dependents, 22 of them sure, and the 4 tests to run after the change, outlined in the map by level" width="1120" height="999" loading="lazy" decoding="async">
+          <figcaption>Impact of a change to src/ontology.ts: the tests to run, by distance, listed and outlined in the map. Real capture of Kimono RAG MCP 0.10.0 on its own public source code.</figcaption>
+        </figure>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-hub" viewBox="0 0 360 284" role="img" aria-label="aikido_graph sits in the center and answers six families of questions from the graph of a snapshot: who calls a symbol, what a change would reach including tests, which links are broken, which files nothing references and which imports loop, where a glossary concept is implemented, and the map of a folder." focusable="false"><title>Structure questions, one tool</title><g class="dg-node dg-accent dg-hub" style="--i:0"><rect class="dg-box" x="90" y="12" width="180" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">aikido_graph</tspan></text><text class="dg-s" x="180" y="50.5" text-anchor="middle"><tspan x="180" dy="0">one graph per snapshot</tspan></text></g><line class="dg-flow" x1="180" y1="66" x2="180" y2="268"/><g class="dg-node " style="--i:1"><rect class="dg-box" x="12" y="82" width="148" height="54" rx="10"/><text class="dg-t dg-b" x="86" y="100.5" text-anchor="middle"><tspan x="86" dy="0">Who calls it?</tspan></text><text class="dg-s" x="86" y="120.5" text-anchor="middle"><tspan x="86" dy="0">links, backlinks</tspan></text></g><line class="dg-flow" x1="160" y1="109" x2="162" y2="109"/><g class="dg-node " style="--i:2"><rect class="dg-box" x="200" y="82" width="148" height="54" rx="10"/><text class="dg-t dg-b" x="274" y="100.5" text-anchor="middle"><tspan x="274" dy="0">What would break?</tspan></text><text class="dg-s" x="274" y="120.5" text-anchor="middle"><tspan x="274" dy="0">impact, tests</tspan></text></g><line class="dg-flow" x1="200" y1="109" x2="198" y2="109"/><g class="dg-node " style="--i:3"><rect class="dg-box" x="12" y="148" width="148" height="54" rx="10"/><text class="dg-t dg-b" x="86" y="166.5" text-anchor="middle"><tspan x="86" dy="0">Broken links</tspan></text><text class="dg-s" x="86" y="186.5" text-anchor="middle"><tspan x="86" dy="0">excluded kept apart</tspan></text></g><line class="dg-flow" x1="160" y1="175" x2="162" y2="175"/><g class="dg-node " style="--i:4"><rect class="dg-box" x="200" y="148" width="148" height="54" rx="10"/><text class="dg-t dg-b" x="274" y="166.5" text-anchor="middle"><tspan x="274" dy="0">Forgotten files</tspan></text><text class="dg-s" x="274" y="186.5" text-anchor="middle"><tspan x="274" dy="0">orphans, cycles</tspan></text></g><line class="dg-flow" x1="200" y1="175" x2="198" y2="175"/><g class="dg-node " style="--i:5"><rect class="dg-box" x="12" y="214" width="148" height="54" rx="10"/><text class="dg-t dg-b" x="86" y="232.5" text-anchor="middle"><tspan x="86" dy="0">Where is X built?</tspan></text><text class="dg-s" x="86" y="252.5" text-anchor="middle"><tspan x="86" dy="0">concept</tspan></text></g><line class="dg-flow" x1="160" y1="241" x2="162" y2="241"/><g class="dg-node " style="--i:6"><rect class="dg-box" x="200" y="214" width="148" height="54" rx="10"/><text class="dg-t dg-b" x="274" y="232.5" text-anchor="middle"><tspan x="274" dy="0">Map of a folder</tspan></text><text class="dg-s" x="274" y="252.5" text-anchor="middle"><tspan x="274" dy="0">tree, focus, find</tspan></text></g><line class="dg-flow" x1="200" y1="241" x2="198" y2="241"/></svg>
+          <figcaption>One tool for structure questions: each family maps to one or two aikido_graph operations.</figcaption>
+        </figure>
+        <p>Calls come from Tree-sitter, without a language server. Each call carries a confidence: an import or a local definition is sure, while a match on the name alone is marked weak, so the agent knows when to check.</p>
+        <p>Before a review, you can also ask what changed since a Git branch, tag or commit. With <code>since</code>, <code>impact</code> lists the files and symbols added, removed or modified, and what they reach.</p>
+        <h2 id="broken-links-and-links-that-are-only-left-out">Broken links, and links that are only left out</h2>
+        <p>In a knowledge base, a link to a file listed in <code>.gitignore</code> used to be reported broken, even though the file sat on your disk. Nothing needed fixing, and the links that really were broken got lost in the noise.</p>
+        <p>Version 0.10.0 separates the two. A target that exists but stays out of the corpus (ignored, hidden, or outside the folder you narrowed the search to) moves to an <code>excluded</code> list, with its reason. Only links whose target does not exist remain broken.</p>
+        <p>Two other audits help in a large project: <code>orphans</code> lists the documents nothing references, entry points excepted, and <code>cycles</code> shows files that import each other in a loop.</p>
+        <h2 id="the-whole-context-in-one-answer">The whole context in one answer</h2>
+        <p>When an agent prepares a change, it needs more than a list of files: the function itself, its signature, who calls it and what it calls. With the <code>pack</code> option, one search returns all of that within a byte budget: the relevant symbols with their text, their callers and callees, the neighbours of each file, and the ranges that did not fit, ready for one more read.</p>
+        <div class="compare"><div class="compare-col compare-before"><h3>Before: file by file</h3><ul><li>Search for the name</li><li>Open each file found</li><li>Find the enclosing function</li><li>Search again for its callers</li></ul></div><div class="compare-col compare-after"><h3>With pack: one call</h3><ul><li>One search with pack</li><li>Symbols, signatures and text</li><li>Callers and callees</li><li>Leftover ranges, ready to read</li></ul></div></div>
+        <figure class="article-figure">
+          <img src="../assets/images/kimono-010-pack-en.png" alt="Search test “who calls rerankStage” in hybrid mode with the pack option: one answer gives the rerankStage function with its signature, what it calls, who calls it and its code" width="1120" height="1113" loading="lazy" decoding="async">
+          <figcaption>One search with pack: for each symbol found, its signature, what it calls, who calls it and its code, in a single answer. Real capture of the Kimono RAG MCP 0.10.0 panel.</figcaption>
+        </figure>
+        <p>Ordinary searches gain two finer options. <code>snap: "symbol"</code> widens each hit to its whole function, class or section, and <code>expand: "graph"</code> adds the direct neighbours of each file found. <code>aikido_file</code> <code>outline</code> now lists the symbols of a code file, as it already listed the headings of a document.</p>
+        <h2 id="your-words-the-project-s-words">Your words, the project’s words</h2>
+        <p>People and code rarely use the same words. Kimono RAG MCP 0.10.0 reads the project glossary as a small ontology: each term becomes a concept, and its aliases lead to it. Two optional glossary columns, <em>Parent</em> and <em>See also</em>, link it to other concepts through <code>is_a</code> and <code>see_also</code> relations.</p>
+        <p>Ask where a concept is implemented: the <code>concept</code> operation returns the concept, then the symbols and files that implement it. When only a neighbouring concept is implemented, the relation leads the search there.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 198" role="img" aria-label="Horizontal bars: the expected code comes first in 4 of 10 cases without glossary enrichment, 6 of 10 with aliases, and 8 of 10 with aliases plus is_a and see_also relations." focusable="false"><title>Glossary questions answered first (hybrid search, 10 cases)</title><text class="dg-t" x="16" y="26">No glossary enrichment</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="115" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">4 / 10</text></g><text class="dg-t" x="16" y="81">Glossary aliases</text><g class="dg-node" style="--i:1"><rect class="dg-track" x="16" y="90" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="90" width="173" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="105">6 / 10</text></g><text class="dg-t" x="16" y="136">Aliases + is_a / see_also</text><g class="dg-node dg-accent" style="--i:2"><rect class="dg-track" x="16" y="145" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="145" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="160">8 / 10</text></g><text class="dg-s" x="16" y="180">concepts one hop away are found too</text></svg>
+          <figcaption>10 French and English questions that name a concept by a glossary term the code never uses, on a small corpus written for these cases (13 files): questions whose expected code comes first, hybrid search, Kimono RAG MCP 0.10.0, 11 December 2026.</figcaption>
+        </figure>
+        <h2 id="better-first-answers">Better first answers</h2>
+        <p>An agent mostly reads the first results. Version 0.10.0 changes how they are ordered, one rule at a time, and the order stays deterministic: no model is called apart from the one that turns the query into a vector.</p>
+        <p><strong>The file role.</strong> A question about code, such as “where is the snapshot resolved?”, used to bring up the changelog that mentions it. Now a question that names identifiers or code words favours source files; tests, generated files, configuration and release notes weigh less.</p>
+        <p><strong>Where the word sits.</strong> A word found in a symbol’s name counts more than the same word in its signature, its documentation, its body or a comment. Ties are no longer broken by file name.</p>
+        <p><strong>Glossary, graph and variety.</strong> Concepts one glossary hop away count, and a file that many others reference gets a small boost. Finally, only one passage per symbol is kept, so the first results show different places rather than ten pieces of one function.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-layers" viewBox="0 0 360 326" role="img" aria-label="Five stacked layers: a base score from words and meaning, then the file role for the kind of question, then where the word sits, then the glossary and graph, and finally one passage per symbol so the first results cover different places." focusable="false"><title>How a result earns its place</title><g class="dg-node dg-layer dg-l0" style="--i:0"><rect class="dg-box" x="20" y="12" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">Words and meaning</tspan></text><text class="dg-s" x="180" y="50.5" text-anchor="middle"><tspan x="180" dy="0">text and semantic lists, fused</tspan></text></g><g class="dg-node dg-layer dg-l1" style="--i:1"><rect class="dg-box" x="20" y="74" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="92.5" text-anchor="middle"><tspan x="180" dy="0">File role</tspan></text><text class="dg-s" x="180" y="112.5" text-anchor="middle"><tspan x="180" dy="0">source first for a code question</tspan></text></g><g class="dg-node dg-layer dg-l2" style="--i:2"><rect class="dg-box" x="20" y="136" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="154.5" text-anchor="middle"><tspan x="180" dy="0">Where the word sits</tspan></text><text class="dg-s" x="180" y="174.5" text-anchor="middle"><tspan x="180" dy="0">symbol name before comment</tspan></text></g><g class="dg-node dg-layer dg-l3" style="--i:3"><rect class="dg-box" x="20" y="198" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="216.5" text-anchor="middle"><tspan x="180" dy="0">Glossary and graph</tspan></text><text class="dg-s" x="180" y="236.5" text-anchor="middle"><tspan x="180" dy="0">concept hops, much-cited files</tspan></text></g><g class="dg-node dg-layer dg-l4" style="--i:4"><rect class="dg-box" x="20" y="260" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="278.5" text-anchor="middle"><tspan x="180" dy="0">One passage per symbol</tspan></text><text class="dg-s" x="180" y="298.5" text-anchor="middle"><tspan x="180" dy="0">varied first results</tspan></text></g></svg>
+          <figcaption>The ranking layers of Kimono RAG MCP 0.10.0, from the base score to the final order.</figcaption>
+        </figure>
+        <p>To measure the effect, the Kimono RAG MCP team uses 28 questions, 13 in French and 15 in English, asked about Kimono’s own source code (175 files), each with the file that should answer it. Two scores: <strong>hit@1</strong> counts the questions whose expected file comes first; <strong>MRR</strong>, the mean reciprocal rank, averages 1 divided by the rank of that file, so 1 means always first and 0.5 typically second.</p>
+        <ul class="stats">
+          <li><strong>2 → 15</strong><span>hybrid search: questions answered first, out of 28</span></li>
+          <li><strong>0 → 17</strong><span>semantic search: questions answered first, out of 28</span></li>
+          <li><strong>6 → 10</strong><span>text search: questions answered first, out of 28</span></li>
+          <li><strong>0.11 → 0.42</strong><span>French questions: hybrid search MRR</span></li>
+        </ul>
+        <p>Each pair compares the first measurement of the work, before these changes, with version 0.10.0, on an Apple M-series Mac using the CPU only. MRR follows the same path: text search 0.341 → 0.528, semantic search 0.181 → 0.638, hybrid search 0.251 → 0.646. A search still takes 12 to 24 ms, the median time of the first call per question.</p>
+        <p>French questions gained the most: hybrid MRR rose from 0.11 to 0.42. English questions still score higher, and a bilingual glossary closes the gap: in the glossary cases above, hybrid search puts the expected code first for 4 of 5 questions in each language.</p>
+        <h2 id="a-second-opinion-only-when-you-ask">A second opinion, only when you ask</h2>
+        <p>For wordy or French questions, Kimono RAG MCP 0.10.0 can ask a cross-encoder, a model that rereads each question and passage together, to reorder the first 20 results. The model, <a class="src" href="https://huggingface.co/BAAI/bge-reranker-v2-m3" title="Hugging Face — BAAI/bge-reranker-v2-m3" rel="noopener noreferrer" target="_blank">bge-reranker-v2-m3</a> (Apache-2.0 licence, about 571 MB), is never bundled: you download it yourself, under your responsibility, with <code>aikido_models install</code> and an explicit confirmation.</p>
+        <p>It stays off by default, and the same 28 questions show why. On the CPU it adds about 0.55 to 0.75 s per search. On the French questions, hybrid MRR rises from 0.417 to 0.594; on code as a whole, text search moves from 0.528 to 0.473 and semantic search from 0.638 to 0.616. Turn it on for one search with <code>rerank: true</code> when a question is prose or French, not for code.</p>
+        <h2 id="several-agents-one-view-no-ceremony">Several agents, one view, no ceremony</h2>
+        <p>Since <a href="../news/kimono-work-sessions.html">version 0.9.19</a>, the agents of one task can share a work session. One chore was still left to each agent: open the session, pass its identifier on every call, then close it. In a swarm, an agent that skipped a step searched another picture of the project.</p>
+        <p>With 0.10.0, the orchestrator, for example the Tatami Core Agent, opens the task’s session itself and binds each sub-agent’s connection to it. The sub-agents simply search, read and write: every answer names the session’s snapshot, so all of them see the same project.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-flow" viewBox="0 0 360 407" role="img" aria-label="The orchestrator opens the task’s session once. Each agent’s connection carries it in a header. Agents search, read and write without opening or closing anything. Every answer names the same snapshot. Another identity cannot use or close the session." focusable="false"><title>A session the agents never have to open</title><g class="dg-node " style="--i:0"><rect class="dg-box" x="20" y="12" width="320" height="71" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">The orchestrator opens the task’s</tspan><tspan x="180" dy="17">session</tspan></text><text class="dg-s" x="180" y="67.5" text-anchor="middle"><tspan x="180" dy="0">once, on the server side</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="83" x2="180" y2="102"/><path class="dg-head" d="M175 99 L180 107 L185 99 Z"/></g><g class="dg-node " style="--i:1"><rect class="dg-box" x="20" y="107" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="125.5" text-anchor="middle"><tspan x="180" dy="0">Each agent’s connection carries it</tspan></text><text class="dg-s" x="180" y="145.5" text-anchor="middle"><tspan x="180" dy="0">x-kimono-work-session header</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="161" x2="180" y2="180"/><path class="dg-head" d="M175 177 L180 185 L185 177 Z"/></g><g class="dg-node " style="--i:2"><rect class="dg-box" x="20" y="185" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="203.5" text-anchor="middle"><tspan x="180" dy="0">Agents search, read and write</tspan></text><text class="dg-s" x="180" y="223.5" text-anchor="middle"><tspan x="180" dy="0">no begin, no end, no snapshotId</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="239" x2="180" y2="258"/><path class="dg-head" d="M175 255 L180 263 L185 255 Z"/></g><g class="dg-node dg-accent" style="--i:3"><rect class="dg-box" x="20" y="263" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="281.5" text-anchor="middle"><tspan x="180" dy="0">Every answer names the same snapshot</tspan></text><text class="dg-s" x="180" y="301.5" text-anchor="middle"><tspan x="180" dy="0">one view for the whole task</tspan></text></g><g class="dg-link"><line class="dg-flow" x1="180" y1="317" x2="180" y2="336"/><path class="dg-head" d="M175 333 L180 341 L185 333 Z"/></g><g class="dg-node " style="--i:4"><rect class="dg-box" x="20" y="341" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="359.5" text-anchor="middle"><tspan x="180" dy="0">Another identity is refused</tspan></text><text class="dg-s" x="180" y="379.5" text-anchor="middle"><tspan x="180" dy="0">the session belongs to its opener</tspan></text></g></svg>
+          <figcaption>A bound session: the orchestrator opens it once, and the agents work in it without opening or closing anything.</figcaption>
+        </figure>
+        <p>A session belongs to the identity that opened it. Another identity is refused, and <code>status</code> or <code>close</code> only ever touch your own sessions. The <code>agent</code> tool profile also shows sub-agents a short list of five tools: snapshot, search, structure, file and graph.</p>
+        <p>Under the hood, the orchestrator makes one call, then adds one header to each agent’s connection:</p>
+        <figure class="code-block">
+          <div class="code-lang">text</div>
+          <pre tabindex="0"><code class="language-text">aikido_snapshot {&quot;operation&quot;:&quot;begin&quot;,&quot;session&quot;:&quot;&lt;taskId&gt;&quot;,&quot;workRoot&quot;:&quot;&lt;worktree&gt;&quot;}
+x-kimono-work-session: &lt;taskId&gt;</code></pre>
+          <figcaption>The orchestrator’s call, then the header each agent’s connection carries (Kimono RAG MCP 0.10.0 documentation).</figcaption>
+        </figure>
+        <h2 id="many-agents-searching-at-once-nobody-waiting">Many agents searching at once, nobody waiting</h2>
+        <p>Picture the orchestrator above launching four sub-agents, or a team sharing one Kimono RAG MCP server. They all search at the same moment, and one of them has just edited a file, so the index is being updated. Before, their searches waited in line, one behind the other, and behind the update.</p>
+        <p><strong>Two lanes.</strong> The semantic worker is the process that holds the embedding model: there is one per model, and each project keeps its own. In 0.10.0 it has a query lane that serves several searches at once, with two model sessions by default on a CPU, and beside it a maintenance lane that runs index updates one at a time. A search that arrives during an update answers from the last published index instead of waiting.</p>
+        <p><strong>Batches in parallel.</strong> When an agent sends several questions in one batch (<code>queries: [...]</code>), they run side by side, each with an equal share of the byte budget, and come back in the order asked. The vectors of the whole batch come from a single model call.</p>
+        <p><strong>Shared pools.</strong> The whole server shares one pool of text-search processes (<code>fgr</code>), and the graph neighbours added by <code>expand: "graph"</code> are fetched in parallel. A cancelled request stops on its own, without restarting the worker.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-versus" viewBox="0 0 360 252" role="img" aria-label="Two columns for 8 simulated agents on one server. Left, before, one queue: 21.95 searches per second, 95 % of searches under 1,019 ms, a batch of 3 questions under 1,065 ms, and under 1,033 ms during an index update. Right, after, a query lane beside a maintenance lane: 25.9 searches per second, 95 % under 691 ms, a batch of 3 under 778 ms, and under 659 ms during an index update." focusable="false"><title>Eight agents searching at once: one queue or two lanes</title><g class="dg-node dg-muted" style="--i:0"><rect class="dg-box" x="12" y="12" width="160" height="35" rx="10"/><text class="dg-t" x="92" y="34.5" text-anchor="middle"><tspan x="92" dy="0">Before: one queue</tspan></text></g><g class="dg-node dg-accent" style="--i:1"><rect class="dg-box" x="188" y="12" width="160" height="35" rx="10"/><text class="dg-t" x="268" y="34.5" text-anchor="middle"><tspan x="268" dy="0">After: two lanes</tspan></text></g><g class="dg-node" style="--i:1"><circle class="dg-vs" cx="180" cy="29.5" r="14"/><text class="dg-t dg-b" x="180" y="33.5" text-anchor="middle">VS</text></g><g class="dg-node dg-muted" style="--i:2"><rect class="dg-box" x="12" y="59" width="160" height="35" rx="10"/><text class="dg-t" x="92" y="81.5" text-anchor="middle"><tspan x="92" dy="0">21.95 searches/s</tspan></text></g><g class="dg-node " style="--i:2"><rect class="dg-box" x="188" y="59" width="160" height="35" rx="10"/><text class="dg-t" x="268" y="81.5" text-anchor="middle"><tspan x="268" dy="0">25.9 searches/s</tspan></text></g><g class="dg-node dg-muted" style="--i:3"><rect class="dg-box" x="12" y="102" width="160" height="35" rx="10"/><text class="dg-t" x="92" y="124.5" text-anchor="middle"><tspan x="92" dy="0">95 % under 1,019 ms</tspan></text></g><g class="dg-node " style="--i:3"><rect class="dg-box" x="188" y="102" width="160" height="35" rx="10"/><text class="dg-t" x="268" y="124.5" text-anchor="middle"><tspan x="268" dy="0">95 % under 691 ms</tspan></text></g><g class="dg-node dg-muted" style="--i:4"><rect class="dg-box" x="12" y="145" width="160" height="35" rx="10"/><text class="dg-t" x="92" y="167.5" text-anchor="middle"><tspan x="92" dy="0">Batch of 3: 1,065 ms</tspan></text></g><g class="dg-node " style="--i:4"><rect class="dg-box" x="188" y="145" width="160" height="35" rx="10"/><text class="dg-t" x="268" y="167.5" text-anchor="middle"><tspan x="268" dy="0">Batch of 3: 778 ms</tspan></text></g><g class="dg-node dg-muted" style="--i:5"><rect class="dg-box" x="12" y="188" width="160" height="52" rx="10"/><text class="dg-t" x="92" y="210.5" text-anchor="middle"><tspan x="92" dy="0">During an update:</tspan><tspan x="92" dy="17">1,033 ms</tspan></text></g><g class="dg-node " style="--i:5"><rect class="dg-box" x="188" y="188" width="160" height="52" rx="10"/><text class="dg-t" x="268" y="210.5" text-anchor="middle"><tspan x="268" dy="0">During an update:</tspan><tspan x="268" dy="17">659 ms</tspan></text></g></svg>
+          <figcaption>Eight simulated agents on one Kimono RAG MCP server, 222-file TypeScript project, Apple M-series Mac with 14 cores, CPU only; “during an update”: 25 files edited every 3 s while the semantic index is updated. 11 December 2026.</figcaption>
+        </figure>
+        <p>To measure it, the Kimono RAG MCP team ran one server over HTTP on an idle Apple M-series Mac with 14 CPU cores, CPU only, on a copy of a 222-file TypeScript project. 1, 2, 4, then 8 simulated agents searched at once, each with its own connection, for 20 seconds per level. Every question was different, so no cache could answer. Calls mixed text, semantic and hybrid searches, with a batch of 3 questions every fifth call. “Before” is 0.10.0 without the two lanes, “after” is with them: one machine, one project.</p>
+        <p>The 95th percentile is the time that 95 % of searches stay under. With 8 agents, the server went from 21.95 to 25.9 searches per second (+18 %), and the 95th percentile fell from 1,019 to 691 ms (−32 %). For a batch of 3 questions, it fell from 1,065 to 778 ms (−27 %).</p>
+        <p>The same run was replayed while 25 files were edited every 3 seconds and the semantic index updated. With 8 agents: 21.75 to 25.45 searches per second, 95th percentile 1,033 → 659 ms (−36 %), batch of 3 questions 1,149 → 771 ms (−33 %). With 4 agents, without updates, the 95th percentile went from 515 to 343 ms, and a single agent’s semantic search from 18 to 11 ms. No run returned an error.</p>
+        <p>Before, the server stayed around 22 searches per second whatever the number of agents: requests waited in line. Now the work runs side by side on the same cores. Under 8 agents, a single text or semantic search can take a little longer at the 95th percentile (text 81 → 208 ms, semantic 440 → 590 ms), while batches and the overall tail become much shorter. The extra query sessions also use memory: the server and its workers went from about 3.3 GB to about 3.6 GB.</p>
+        <p>Each pool has a bounded default, with the same settings in Docker Compose and in the VS Code extension, where <code>0</code> keeps the default:</p><ul><li><code>KIMONO_SEMANTIC_QUERY_CONCURRENCY</code> (<code>kimono.semanticQueryConcurrency</code>): searches served at once by a worker, 4 by default.</li><li><code>KIMONO_SEMANTIC_QUERY_SESSIONS</code> (<code>kimono.semanticQuerySessions</code>): model sessions for queries, 2 on a CPU, 1 on an accelerator. Lower it to save memory.</li><li><code>KIMONO_SEMANTIC_QUEUE_LIMIT</code> (<code>kimono.semanticQueueLimit</code>): requests accepted per lane, 64.</li><li><code>KIMONO_SEARCH_BATCH_CONCURRENCY</code> (<code>kimono.searchBatchConcurrency</code>): questions of a batch run at once, 4.</li><li><code>KIMONO_GREP_CONCURRENCY</code> (<code>kimono.grepConcurrency</code>): text-search processes for the whole server, the CPU count, at least 2.</li><li><code>KIMONO_EXPAND_CONCURRENCY</code> (<code>kimono.expandConcurrency</code>): graph neighbour lookups in flight, 8.</li></ul>
+        <h2 id="what-we-saw-on-one-real-task">What we saw on one real task</h2>
+        <p>On 11 December 2026, we ran one task with the Tatami Core Agent on its Docker stack, in an AI-KIDO project, with Kimono RAG MCP 0.10.0. The agent never opened or closed a Kimono RAG MCP session: the session was bound for it. It called <code>aikido_graph</code> 16 times.</p>
+        <div class="pullstat"><strong>61,605 → 32,012</strong><span>input tokens per model request: median of earlier runs, then this run</span></div>
+        <p>This is one observed run, not a benchmark: one task, one project, one day. It shows what the graph and the bound session aim at: less text sent to the model at every step.</p>
+        <h2 id="a-graph-that-follows-your-edits">A graph that follows your edits</h2>
+        <p>In VS Code, the extension keeps the graph up to date while you work: the file watcher is on by default (<code>kimono.watch</code>), the tool profile defaults to <code>agent</code> (<code>kimono.tools</code>), and the panel gains a graph section. On a server, <code>KIMONO_WATCH</code> turns the watcher on; it starts and stops with the server.</p>
+        <figure class="article-figure">
+          <img src="../assets/images/kimono-010-graph-en.png" alt="Kimono RAG MCP 0.10.0 panel, graph section centred on src/graph-tools.ts: a map with the files that point to it on the left and the files it cites on the right, then the full lists of 6 incoming and 10 outgoing files" width="1120" height="1168" loading="lazy" decoding="async">
+          <figcaption>The new graph section of the panel, centred on one file: what points to it on the left, what it cites on the right. Real capture of Kimono RAG MCP 0.10.0 on its own public source code.</figcaption>
+        </figure>
+        <aside class="callout"><strong class="callout-title">Reindex once</strong><p>The index moves to version 3: passages now follow symbols and carry a short header with their path and their enclosing symbols or headings. After updating, reindex your project once.</p></aside>
+        <h2 id="try-it">Try it</h2>
+        <p>The <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server" title="GitHub — lcalmejane/kimono-mcp-server: MCP server for AI-KIDO knowledge bases with indexed search and protected project Git workflows" rel="noopener noreferrer" target="_blank">Kimono RAG MCP repository</a> describes installation and configuration.</p>
+        <ol class="steps">
+          <li>Update the Kimono RAG MCP extension to 0.10.0 from the VS Code Marketplace, or pull the server image <code>ghcr.io/lcalmejane/kimono-mcp-server</code>, then reindex your project.</li>
+          <li>Open a file of your project and ask your agent what calls one of its functions, and which tests a change would reach.</li>
+          <li>Ask where a term of your glossary is implemented, then which documents nothing links to.</li>
+        </ol>
+        <ol class="references" aria-label="References">
+          <li id="ref-1"><span class="ref-pub">GitHub</span> <a href="https://github.com/lcalmejane/kimono-mcp-server" rel="noopener noreferrer" target="_blank">lcalmejane/kimono-mcp-server: MCP server for AI-KIDO knowledge bases with indexed search and protected project Git workflows</a></li>
+          <li id="ref-2"><span class="ref-pub">Tree-sitter</span> <a href="https://tree-sitter.github.io/tree-sitter/" rel="noopener noreferrer" target="_blank">Introduction</a></li>
+          <li id="ref-3"><span class="ref-pub">Hugging Face</span> <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3" rel="noopener noreferrer" target="_blank">BAAI/bge-reranker-v2-m3</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="News">
+          <a class="older" href="card-to-swarm.html" rel="prev">Older : From one card to a swarm, without the agents stepping on each other →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Give your AI a memory. Give your team a method.</p>
+          <p>Structure knowledge, share rules and build the harnesses your projects need.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-group">
+            <h2>The method</h2>
+            <ul>
+              <li><a href=".././">Discover AI-KIDO</a></li>
+              <li><a href="../harness.html">Create a harness</a></li>
+              <li><a href="../history.html">Our story</a></li>
+              <li><a href="../news.html">News</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Kimono RAG MCP benchmarks</a></li>
+              <li><a href="../technical-friends.html">Technical friends</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Method licensed under MIT</a>
+        <nav class="footer-languages" aria-label="Language">
+          <a href="kimono-010.html" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../fr/news/kimono-010.html" hreflang="fr" lang="fr">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Driven by the AI-KIDO method · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

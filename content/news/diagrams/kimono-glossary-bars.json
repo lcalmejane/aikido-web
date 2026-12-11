@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-glossary-bars",
+  "type": "bars",
+  "title": {
+    "en": "Glossary questions answered first (hybrid search, 10 cases)",
+    "fr": "Questions de glossaire trouvées en premier (recherche hybride, 10 cas)"
+  },
+  "desc": {
+    "en": "Horizontal bars: the expected code comes first in 4 of 10 cases without glossary enrichment, 6 of 10 with aliases, and 8 of 10 with aliases plus is_a and see_also relations.",
+    "fr": "Barres horizontales : le code attendu arrive en premier dans 4 cas sur 10 sans enrichissement par le glossaire, 6 sur 10 avec les alias, et 8 sur 10 avec les alias et les relations is_a et see_also."
+  },
+  "nodes": [
+    { "label": { "en": "No glossary enrichment", "fr": "Sans enrichissement par le glossaire" }, "value": 4, "unit": { "en": "4 / 10", "fr": "4 / 10" } },
+    { "label": { "en": "Glossary aliases", "fr": "Alias du glossaire" }, "value": 6, "unit": { "en": "6 / 10", "fr": "6 / 10" } },
+    { "label": { "en": "Aliases + is_a / see_also", "fr": "Alias + is_a / see_also" }, "value": 8, "unit": { "en": "8 / 10", "fr": "8 / 10" }, "accent": true, "note": { "en": "concepts one hop away are found too", "fr": "les concepts voisins sont trouvés aussi" } }
+  ]
+}

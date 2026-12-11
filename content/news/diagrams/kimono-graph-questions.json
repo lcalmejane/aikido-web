@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-graph-questions",
+  "type": "hub",
+  "title": {
+    "en": "Structure questions, one tool",
+    "fr": "Questions de structure, un seul outil"
+  },
+  "desc": {
+    "en": "aikido_graph sits in the center and answers six families of questions from the graph of a snapshot: who calls a symbol, what a change would reach including tests, which links are broken, which files nothing references and which imports loop, where a glossary concept is implemented, and the map of a folder.",
+    "fr": "aikido_graph est au centre et répond à six familles de questions à partir du graphe d’un instantané : qui appelle un symbole, ce qu’un changement atteindrait, tests compris, quels liens sont cassés, quels fichiers personne ne référence et quels imports tournent en boucle, où un concept du glossaire est implémenté, et la carte d’un dossier."
+  },
+  "center": {
+    "label": { "en": "aikido_graph", "fr": "aikido_graph" },
+    "note": { "en": "one graph per snapshot", "fr": "un graphe par instantané" }
+  },
+  "nodes": [
+    { "label": { "en": "Who calls it?", "fr": "Qui l’appelle ?" }, "note": { "en": "links, backlinks", "fr": "links, backlinks" } },
+    { "label": { "en": "What would break?", "fr": "Qu’est-ce qui casse ?" }, "note": { "en": "impact, tests", "fr": "impact, tests" } },
+    { "label": { "en": "Broken links", "fr": "Liens cassés" }, "note": { "en": "excluded kept apart", "fr": "exclus mis à part" } },
+    { "label": { "en": "Forgotten files", "fr": "Fichiers oubliés" }, "note": { "en": "orphans, cycles", "fr": "orphans, cycles" } },
+    { "label": { "en": "Where is X built?", "fr": "Où est fait X ?" }, "note": { "en": "concept", "fr": "concept" } },
+    { "label": { "en": "Map of a folder", "fr": "Carte d’un dossier" }, "note": { "en": "tree, focus, find", "fr": "tree, focus, find" } }
+  ]
+}

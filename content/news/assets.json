@@ -277,6 +277,15 @@
         "fr": "Kido, le petit robot en kimono, appose un sceau doré lumineux sur un carnet ouvert partagé, tandis que trois petits robots assistants, pinceau en main, sont agenouillés autour de la même table basse en bois"
       }
     },
+    "hero-kimono-call-graph": {
+      "src": "assets/images/news/kimono-call-graph.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a white karate gi, playfully tugs a glowing golden thread tied to one wooden disc on a dojo wall board, and the whole branching web of linked discs lights up at once along golden threads",
+        "fr": "Kido, le petit robot en kimono blanc, tire d’un geste espiègle un fil doré lumineux attaché à un disque de bois sur un panneau du dojo, et tout le réseau ramifié des disques reliés s’illumine d’un coup le long des fils dorés"
+      }
+    },
     "hero-card-to-swarm": {
       "src": "assets/images/news/card-to-swarm.webp",
       "width": 960,
@@ -284,6 +293,42 @@
       "alt": {
         "en": "Kido, the small robot in a karate gi, stands on a large golden card and raises a wooden baton as smaller cards float away; three helper robots already work side by side at a shared table while three more wait in line with their cards, waving cheerfully",
         "fr": "Kido, le petit robot en kimono, debout sur une grande carte dorée, lève une baguette en bois pendant que de petites cartes s’envolent ; trois robots assistants travaillent déjà côte à côte à une table commune, trois autres attendent en file, leurs cartes en main, et saluent joyeusement"
+      }
+    },
+    "kimono-010-graph": {
+      "src": {
+        "en": "assets/images/kimono-010-graph-en.png",
+        "fr": "assets/images/kimono-010-graph-fr.png"
+      },
+      "width": 1120,
+      "height": 1168,
+      "alt": {
+        "en": "Kimono RAG MCP 0.10.0 panel, graph section centred on src/graph-tools.ts: a map with the files that point to it on the left and the files it cites on the right, then the full lists of 6 incoming and 10 outgoing files",
+        "fr": "Panneau de Kimono RAG MCP 0.10.0, section Graphe des fichiers centrée sur src/graph-tools.ts : une carte avec à gauche les fichiers qui pointent vers lui et à droite ceux qu’il cite, puis les listes complètes de 6 précédences et 10 suivants"
+      }
+    },
+    "kimono-010-impact": {
+      "src": {
+        "en": "assets/images/kimono-010-impact-en.png",
+        "fr": "assets/images/kimono-010-impact-fr.png"
+      },
+      "width": 1120,
+      "height": 999,
+      "alt": {
+        "en": "Impact of src/ontology.ts at depth 2 in the Kimono RAG MCP 0.10.0 panel: 25 dependents, 22 of them sure, and the 4 tests to run after the change, outlined in the map by level",
+        "fr": "Impact de src/ontology.ts en profondeur 2 dans le panneau de Kimono RAG MCP 0.10.0 : 25 dépendants, dont 22 sûrs, et les 4 tests à lancer après la modification, encadrés dans la carte par niveau"
+      }
+    },
+    "kimono-010-pack": {
+      "src": {
+        "en": "assets/images/kimono-010-pack-en.png",
+        "fr": "assets/images/kimono-010-pack-fr.png"
+      },
+      "width": 1120,
+      "height": 1113,
+      "alt": {
+        "en": "Search test “who calls rerankStage” in hybrid mode with the pack option: one answer gives the rerankStage function with its signature, what it calls, who calls it and its code",
+        "fr": "Test de recherche « who calls rerankStage » en mode hybride avec l’option pack : une seule réponse donne la fonction rerankStage avec sa signature, ce qu’elle appelle, qui l’appelle et son code"
       }
     }
   }

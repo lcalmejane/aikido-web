@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-concurrency-versus",
+  "type": "versus",
+  "title": {
+    "en": "Eight agents searching at once: one queue or two lanes",
+    "fr": "Huit agents qui cherchent en même temps : une file ou deux voies"
+  },
+  "desc": {
+    "en": "Two columns for 8 simulated agents on one server. Left, before, one queue: 21.95 searches per second, 95 % of searches under 1,019 ms, a batch of 3 questions under 1,065 ms, and under 1,033 ms during an index update. Right, after, a query lane beside a maintenance lane: 25.9 searches per second, 95 % under 691 ms, a batch of 3 under 778 ms, and under 659 ms during an index update.",
+    "fr": "Deux colonnes pour 8 agents simulés sur un serveur. À gauche, avant, une seule file : 21,95 recherches par seconde, 95 % des recherches sous 1 019 ms, un lot de 3 questions sous 1 065 ms, et sous 1 033 ms pendant une mise à jour de l’index. À droite, après, une voie des requêtes à côté d’une voie de maintenance : 25,9 recherches par seconde, 95 % sous 691 ms, un lot de 3 sous 778 ms, et sous 659 ms pendant une mise à jour de l’index."
+  },
+  "left": {
+    "title": {
+      "en": "Before: one queue",
+      "fr": "Avant : une file"
+    },
+    "items": [
+      {
+        "en": "21.95 searches/s",
+        "fr": "21,95 recherches/s"
+      },
+      {
+        "en": "95 % under 1,019 ms",
+        "fr": "95 % sous 1 019 ms"
+      },
+      {
+        "en": "Batch of 3: 1,065 ms",
+        "fr": "Lot de 3 : 1 065 ms"
+      },
+      {
+        "en": "During an update: 1,033 ms",
+        "fr": "Pendant une mise à jour : 1 033 ms"
+      }
+    ]
+  },
+  "right": {
+    "title": {
+      "en": "After: two lanes",
+      "fr": "Après : deux voies"
+    },
+    "items": [
+      {
+        "en": "25.9 searches/s",
+        "fr": "25,9 recherches/s"
+      },
+      {
+        "en": "95 % under 691 ms",
+        "fr": "95 % sous 691 ms"
+      },
+      {
+        "en": "Batch of 3: 778 ms",
+        "fr": "Lot de 3 : 778 ms"
+      },
+      {
+        "en": "During an update: 659 ms",
+        "fr": "Pendant une mise à jour : 659 ms"
+      }
+    ]
+  }
+}

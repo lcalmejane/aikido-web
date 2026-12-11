@@ -1,0 +1,428 @@
+{
+  "slug": "kimono-010",
+  "nature": "release",
+  "domains": [
+    "search",
+    "development"
+  ],
+  "date": "2026-12-11",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-kimono-call-graph",
+  "focus": "50% 16%",
+  "layout": "chronique",
+  "en": {
+    "title": "Kimono RAG MCP 0.10.0: ask your code who calls what",
+    "summary": "Kimono RAG MCP 0.10.0 maps code with Tree-sitter: agents learn who calls what in one call, get better first results, use your glossary and share one view without managing a session.",
+    "body": [
+      "<p>You are in VS Code, in a project indexed by Kimono RAG MCP, and you ask your agent: “What calls this function, and which tests would catch a mistake if I change it?” Until now, the agent searched for the function’s name, opened the files it found one by one, and read them to piece the answer together. Every file opened cost tokens, and a caller written slightly differently slipped through.</p>",
+      "<p>Version 0.10.0, dated 11 December 2026, gives Kimono RAG MCP a map of the code. {ref:2|Tree-sitter}, the open-source parsing library, reads each source file and finds its functions, classes, imports and calls. Kimono RAG MCP turns them into a graph that agents question directly.</p>",
+      {
+        "h2": "Ask about the structure, get it in one call"
+      },
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "What calls the function I have open, and which tests would a change to it reach?"
+          }
+        ]
+      },
+      "<p>The agent no longer opens files to answer. It calls the new <code>aikido_graph</code> tool once, with the <code>impact</code> operation: the answer lists the symbols that depend on the function, how far away they are, and the test files reached, the most certain first. The same tool answers six families of questions.</p>",
+      {
+        "figure": "kimono-010-impact",
+        "width": 1120,
+        "height": 999,
+        "caption": "Impact of a change to src/ontology.ts: the tests to run, by distance, listed and outlined in the map. Real capture of Kimono RAG MCP 0.10.0 on its own public source code."
+      },
+      {
+        "diagram": "kimono-graph-questions",
+        "caption": "One tool for structure questions: each family maps to one or two aikido_graph operations."
+      },
+      "<p>Calls come from Tree-sitter, without a language server. Each call carries a confidence: an import or a local definition is sure, while a match on the name alone is marked weak, so the agent knows when to check.</p>",
+      "<p>Before a review, you can also ask what changed since a Git branch, tag or commit. With <code>since</code>, <code>impact</code> lists the files and symbols added, removed or modified, and what they reach.</p>",
+      {
+        "h2": "Broken links, and links that are only left out"
+      },
+      "<p>In a knowledge base, a link to a file listed in <code>.gitignore</code> used to be reported broken, even though the file sat on your disk. Nothing needed fixing, and the links that really were broken got lost in the noise.</p>",
+      "<p>Version 0.10.0 separates the two. A target that exists but stays out of the corpus (ignored, hidden, or outside the folder you narrowed the search to) moves to an <code>excluded</code> list, with its reason. Only links whose target does not exist remain broken.</p>",
+      "<p>Two other audits help in a large project: <code>orphans</code> lists the documents nothing references, entry points excepted, and <code>cycles</code> shows files that import each other in a loop.</p>",
+      {
+        "h2": "The whole context in one answer"
+      },
+      "<p>When an agent prepares a change, it needs more than a list of files: the function itself, its signature, who calls it and what it calls. With the <code>pack</code> option, one search returns all of that within a byte budget: the relevant symbols with their text, their callers and callees, the neighbours of each file, and the ranges that did not fit, ready for one more read.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Before: file by file",
+            "items": [
+              "Search for the name",
+              "Open each file found",
+              "Find the enclosing function",
+              "Search again for its callers"
+            ]
+          },
+          "right": {
+            "title": "With pack: one call",
+            "items": [
+              "One search with pack",
+              "Symbols, signatures and text",
+              "Callers and callees",
+              "Leftover ranges, ready to read"
+            ]
+          }
+        }
+      },
+      {
+        "figure": "kimono-010-pack",
+        "width": 1120,
+        "height": 1113,
+        "caption": "One search with pack: for each symbol found, its signature, what it calls, who calls it and its code, in a single answer. Real capture of the Kimono RAG MCP 0.10.0 panel."
+      },
+      "<p>Ordinary searches gain two finer options. <code>snap: \"symbol\"</code> widens each hit to its whole function, class or section, and <code>expand: \"graph\"</code> adds the direct neighbours of each file found. <code>aikido_file</code> <code>outline</code> now lists the symbols of a code file, as it already listed the headings of a document.</p>",
+      {
+        "h2": "Your words, the project’s words"
+      },
+      "<p>People and code rarely use the same words. Kimono RAG MCP 0.10.0 reads the project glossary as a small ontology: each term becomes a concept, and its aliases lead to it. Two optional glossary columns, <em>Parent</em> and <em>See also</em>, link it to other concepts through <code>is_a</code> and <code>see_also</code> relations.</p>",
+      "<p>Ask where a concept is implemented: the <code>concept</code> operation returns the concept, then the symbols and files that implement it. When only a neighbouring concept is implemented, the relation leads the search there.</p>",
+      {
+        "diagram": "kimono-glossary-bars",
+        "caption": "10 French and English questions that name a concept by a glossary term the code never uses, on a small corpus written for these cases (13 files): questions whose expected code comes first, hybrid search, Kimono RAG MCP 0.10.0, 11 December 2026."
+      },
+      {
+        "h2": "Better first answers"
+      },
+      "<p>An agent mostly reads the first results. Version 0.10.0 changes how they are ordered, one rule at a time, and the order stays deterministic: no model is called apart from the one that turns the query into a vector.</p>",
+      "<p><strong>The file role.</strong> A question about code, such as “where is the snapshot resolved?”, used to bring up the changelog that mentions it. Now a question that names identifiers or code words favours source files; tests, generated files, configuration and release notes weigh less.</p>",
+      "<p><strong>Where the word sits.</strong> A word found in a symbol’s name counts more than the same word in its signature, its documentation, its body or a comment. Ties are no longer broken by file name.</p>",
+      "<p><strong>Glossary, graph and variety.</strong> Concepts one glossary hop away count, and a file that many others reference gets a small boost. Finally, only one passage per symbol is kept, so the first results show different places rather than ten pieces of one function.</p>",
+      {
+        "diagram": "kimono-ranking-layers",
+        "caption": "The ranking layers of Kimono RAG MCP 0.10.0, from the base score to the final order."
+      },
+      "<p>To measure the effect, the Kimono RAG MCP team uses 28 questions, 13 in French and 15 in English, asked about Kimono’s own source code (175 files), each with the file that should answer it. Two scores: <strong>hit@1</strong> counts the questions whose expected file comes first; <strong>MRR</strong>, the mean reciprocal rank, averages 1 divided by the rank of that file, so 1 means always first and 0.5 typically second.</p>",
+      {
+        "stats": [
+          {
+            "value": "2 → 15",
+            "label": "hybrid search: questions answered first, out of 28"
+          },
+          {
+            "value": "0 → 17",
+            "label": "semantic search: questions answered first, out of 28"
+          },
+          {
+            "value": "6 → 10",
+            "label": "text search: questions answered first, out of 28"
+          },
+          {
+            "value": "0.11 → 0.42",
+            "label": "French questions: hybrid search MRR"
+          }
+        ]
+      },
+      "<p>Each pair compares the first measurement of the work, before these changes, with version 0.10.0, on an Apple M-series Mac using the CPU only. MRR follows the same path: text search 0.341 → 0.528, semantic search 0.181 → 0.638, hybrid search 0.251 → 0.646. A search still takes 12 to 24 ms, the median time of the first call per question.</p>",
+      "<p>French questions gained the most: hybrid MRR rose from 0.11 to 0.42. English questions still score higher, and a bilingual glossary closes the gap: in the glossary cases above, hybrid search puts the expected code first for 4 of 5 questions in each language.</p>",
+      {
+        "h2": "A second opinion, only when you ask"
+      },
+      "<p>For wordy or French questions, Kimono RAG MCP 0.10.0 can ask a cross-encoder, a model that rereads each question and passage together, to reorder the first 20 results. The model, {ref:3|bge-reranker-v2-m3} (Apache-2.0 licence, about 571 MB), is never bundled: you download it yourself, under your responsibility, with <code>aikido_models install</code> and an explicit confirmation.</p>",
+      "<p>It stays off by default, and the same 28 questions show why. On the CPU it adds about 0.55 to 0.75 s per search. On the French questions, hybrid MRR rises from 0.417 to 0.594; on code as a whole, text search moves from 0.528 to 0.473 and semantic search from 0.638 to 0.616. Turn it on for one search with <code>rerank: true</code> when a question is prose or French, not for code.</p>",
+      {
+        "h2": "Several agents, one view, no ceremony"
+      },
+      "<p>Since <a href=\"news/kimono-work-sessions.html\">version 0.9.19</a>, the agents of one task can share a work session. One chore was still left to each agent: open the session, pass its identifier on every call, then close it. In a swarm, an agent that skipped a step searched another picture of the project.</p>",
+      "<p>With 0.10.0, the orchestrator, for example the Tatami Core Agent, opens the task’s session itself and binds each sub-agent’s connection to it. The sub-agents simply search, read and write: every answer names the session’s snapshot, so all of them see the same project.</p>",
+      {
+        "diagram": "kimono-bound-session",
+        "caption": "A bound session: the orchestrator opens it once, and the agents work in it without opening or closing anything."
+      },
+      "<p>A session belongs to the identity that opened it. Another identity is refused, and <code>status</code> or <code>close</code> only ever touch your own sessions. The <code>agent</code> tool profile also shows sub-agents a short list of five tools: snapshot, search, structure, file and graph.</p>",
+      "<p>Under the hood, the orchestrator makes one call, then adds one header to each agent’s connection:</p>",
+      {
+        "code": "aikido_snapshot {\"operation\":\"begin\",\"session\":\"<taskId>\",\"workRoot\":\"<worktree>\"}\nx-kimono-work-session: <taskId>",
+        "lang": "text",
+        "caption": "The orchestrator’s call, then the header each agent’s connection carries (Kimono RAG MCP 0.10.0 documentation)."
+      },
+      {
+        "h2": "Many agents searching at once, nobody waiting"
+      },
+      "<p>Picture the orchestrator above launching four sub-agents, or a team sharing one Kimono RAG MCP server. They all search at the same moment, and one of them has just edited a file, so the index is being updated. Before, their searches waited in line, one behind the other, and behind the update.</p>",
+      "<p><strong>Two lanes.</strong> The semantic worker is the process that holds the embedding model: there is one per model, and each project keeps its own. In 0.10.0 it has a query lane that serves several searches at once, with two model sessions by default on a CPU, and beside it a maintenance lane that runs index updates one at a time. A search that arrives during an update answers from the last published index instead of waiting.</p>",
+      "<p><strong>Batches in parallel.</strong> When an agent sends several questions in one batch (<code>queries: [...]</code>), they run side by side, each with an equal share of the byte budget, and come back in the order asked. The vectors of the whole batch come from a single model call.</p>",
+      "<p><strong>Shared pools.</strong> The whole server shares one pool of text-search processes (<code>fgr</code>), and the graph neighbours added by <code>expand: \"graph\"</code> are fetched in parallel. A cancelled request stops on its own, without restarting the worker.</p>",
+      {
+        "diagram": "kimono-concurrency-versus",
+        "caption": "Eight simulated agents on one Kimono RAG MCP server, 222-file TypeScript project, Apple M-series Mac with 14 cores, CPU only; “during an update”: 25 files edited every 3 s while the semantic index is updated. 11 December 2026."
+      },
+      "<p>To measure it, the Kimono RAG MCP team ran one server over HTTP on an idle Apple M-series Mac with 14 CPU cores, CPU only, on a copy of a 222-file TypeScript project. 1, 2, 4, then 8 simulated agents searched at once, each with its own connection, for 20 seconds per level. Every question was different, so no cache could answer. Calls mixed text, semantic and hybrid searches, with a batch of 3 questions every fifth call. “Before” is 0.10.0 without the two lanes, “after” is with them: one machine, one project.</p>",
+      "<p>The 95th percentile is the time that 95 % of searches stay under. With 8 agents, the server went from 21.95 to 25.9 searches per second (+18 %), and the 95th percentile fell from 1,019 to 691 ms (−32 %). For a batch of 3 questions, it fell from 1,065 to 778 ms (−27 %).</p>",
+      "<p>The same run was replayed while 25 files were edited every 3 seconds and the semantic index updated. With 8 agents: 21.75 to 25.45 searches per second, 95th percentile 1,033 → 659 ms (−36 %), batch of 3 questions 1,149 → 771 ms (−33 %). With 4 agents, without updates, the 95th percentile went from 515 to 343 ms, and a single agent’s semantic search from 18 to 11 ms. No run returned an error.</p>",
+      "<p>Before, the server stayed around 22 searches per second whatever the number of agents: requests waited in line. Now the work runs side by side on the same cores. Under 8 agents, a single text or semantic search can take a little longer at the 95th percentile (text 81 → 208 ms, semantic 440 → 590 ms), while batches and the overall tail become much shorter. The extra query sessions also use memory: the server and its workers went from about 3.3 GB to about 3.6 GB.</p>",
+      "<p>Each pool has a bounded default, with the same settings in Docker Compose and in the VS Code extension, where <code>0</code> keeps the default:</p><ul><li><code>KIMONO_SEMANTIC_QUERY_CONCURRENCY</code> (<code>kimono.semanticQueryConcurrency</code>): searches served at once by a worker, 4 by default.</li><li><code>KIMONO_SEMANTIC_QUERY_SESSIONS</code> (<code>kimono.semanticQuerySessions</code>): model sessions for queries, 2 on a CPU, 1 on an accelerator. Lower it to save memory.</li><li><code>KIMONO_SEMANTIC_QUEUE_LIMIT</code> (<code>kimono.semanticQueueLimit</code>): requests accepted per lane, 64.</li><li><code>KIMONO_SEARCH_BATCH_CONCURRENCY</code> (<code>kimono.searchBatchConcurrency</code>): questions of a batch run at once, 4.</li><li><code>KIMONO_GREP_CONCURRENCY</code> (<code>kimono.grepConcurrency</code>): text-search processes for the whole server, the CPU count, at least 2.</li><li><code>KIMONO_EXPAND_CONCURRENCY</code> (<code>kimono.expandConcurrency</code>): graph neighbour lookups in flight, 8.</li></ul>",
+      {
+        "h2": "What we saw on one real task"
+      },
+      "<p>On 11 December 2026, we ran one task with the Tatami Core Agent on its Docker stack, in an AI-KIDO project, with Kimono RAG MCP 0.10.0. The agent never opened or closed a Kimono RAG MCP session: the session was bound for it. It called <code>aikido_graph</code> 16 times.</p>",
+      {
+        "pullstat": {
+          "value": "61,605 → 32,012",
+          "label": "input tokens per model request: median of earlier runs, then this run"
+        }
+      },
+      "<p>This is one observed run, not a benchmark: one task, one project, one day. It shows what the graph and the bound session aim at: less text sent to the model at every step.</p>",
+      {
+        "h2": "A graph that follows your edits"
+      },
+      "<p>In VS Code, the extension keeps the graph up to date while you work: the file watcher is on by default (<code>kimono.watch</code>), the tool profile defaults to <code>agent</code> (<code>kimono.tools</code>), and the panel gains a graph section. On a server, <code>KIMONO_WATCH</code> turns the watcher on; it starts and stops with the server.</p>",
+      {
+        "figure": "kimono-010-graph",
+        "width": 1120,
+        "height": 1168,
+        "caption": "The new graph section of the panel, centred on one file: what points to it on the left, what it cites on the right. Real capture of Kimono RAG MCP 0.10.0 on its own public source code."
+      },
+      {
+        "callout": "The index moves to version 3: passages now follow symbols and carry a short header with their path and their enclosing symbols or headings. After updating, reindex your project once.",
+        "title": "Reindex once"
+      },
+      {
+        "h2": "Try it"
+      },
+      "<p>The {ref:1|Kimono RAG MCP repository} describes installation and configuration.</p>",
+      {
+        "steps": [
+          "Update the Kimono RAG MCP extension to 0.10.0 from the VS Code Marketplace, or pull the server image <code>ghcr.io/lcalmejane/kimono-mcp-server</code>, then reindex your project.",
+          "Open a file of your project and ask your agent what calls one of its functions, and which tests a change would reach.",
+          "Ask where a term of your glossary is implemented, then which documents nothing links to."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "GitHub",
+            "title": "lcalmejane/kimono-mcp-server: MCP server for AI-KIDO knowledge bases with indexed search and protected project Git workflows",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server"
+          },
+          {
+            "publisher": "Tree-sitter",
+            "title": "Introduction",
+            "url": "https://tree-sitter.github.io/tree-sitter/"
+          },
+          {
+            "publisher": "Hugging Face",
+            "title": "BAAI/bge-reranker-v2-m3",
+            "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Kimono RAG MCP 0.10.0 : demandez à votre code qui appelle quoi",
+    "summary": "Kimono RAG MCP 0.10.0 cartographie le code avec Tree-sitter : en un appel, l’agent sait qui appelle quoi, trouve mieux du premier coup, parle votre glossaire et partage une vue sans gérer de session.",
+    "body": [
+      "<p>Vous êtes dans VS Code, sur un projet indexé par Kimono RAG MCP, et vous demandez à votre agent : « Qui appelle cette fonction, et quels tests verraient une erreur si je la modifie ? » Jusqu’ici, l’agent cherchait le nom de la fonction, ouvrait un à un les fichiers trouvés et les lisait pour reconstituer la réponse. Chaque fichier ouvert coûtait des tokens, et un appelant écrit un peu autrement passait à travers.</p>",
+      "<p>La version 0.10.0, datée du 11 décembre 2026, donne à Kimono RAG MCP une carte du code. {ref:2|Tree-sitter}, la bibliothèque d’analyse syntaxique open source, lit chaque fichier source et y trouve fonctions, classes, imports et appels. Kimono RAG MCP en fait un graphe que les agents interrogent directement.</p>",
+      {
+        "h2": "Une question de structure, une réponse en un appel"
+      },
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Qui appelle la fonction que j’ai ouverte, et quels tests une modification atteindrait-elle ?"
+          }
+        ]
+      },
+      "<p>L’agent n’ouvre plus de fichiers pour répondre. Il appelle une seule fois le nouvel outil <code>aikido_graph</code>, avec l’opération <code>impact</code> : la réponse liste les symboles qui dépendent de la fonction, leur distance, et les fichiers de test atteints, les plus sûrs d’abord. Le même outil répond à six familles de questions.</p>",
+      {
+        "figure": "kimono-010-impact",
+        "width": 1120,
+        "height": 999,
+        "caption": "Impact d’une modification de src/ontology.ts : les tests à lancer, par distance, listés et encadrés dans la carte. Capture réelle de Kimono RAG MCP 0.10.0 sur son propre code source public."
+      },
+      {
+        "diagram": "kimono-graph-questions",
+        "caption": "Un outil pour les questions de structure : chaque famille correspond à une ou deux opérations d’aikido_graph."
+      },
+      "<p>Les appels viennent de Tree-sitter, sans serveur de langage. Chacun porte une confiance : un import ou une définition locale est sûr, tandis qu’une correspondance sur le seul nom est marquée faible, pour que l’agent sache quand vérifier.</p>",
+      "<p>Avant une revue, vous pouvez aussi demander ce qui a changé depuis une branche, une étiquette ou un commit Git. Avec <code>since</code>, <code>impact</code> liste les fichiers et symboles ajoutés, supprimés ou modifiés, et ce qu’ils atteignent.</p>",
+      {
+        "h2": "Les liens cassés, et ceux qui sont seulement écartés"
+      },
+      "<p>Dans une base de connaissance, un lien vers un fichier listé dans <code>.gitignore</code> était signalé cassé, alors que le fichier se trouvait bien sur votre disque. Il n’y avait rien à réparer, et les liens vraiment cassés se perdaient dans le bruit.</p>",
+      "<p>La version 0.10.0 sépare les deux. Une cible qui existe mais reste hors du corpus (ignorée, cachée, ou hors du dossier auquel vous avez restreint la recherche) passe dans une liste <code>excluded</code>, avec sa raison. Seuls les liens dont la cible n’existe pas restent cassés.</p>",
+      "<p>Deux autres audits aident dans un grand projet : <code>orphans</code> liste les documents que rien ne référence, points d’entrée exceptés, et <code>cycles</code> montre les fichiers qui s’importent en boucle.</p>",
+      {
+        "h2": "Tout le contexte en une réponse"
+      },
+      "<p>Quand un agent prépare une modification, une liste de fichiers ne lui suffit pas : il lui faut la fonction elle-même, sa signature, qui l’appelle et ce qu’elle appelle. Avec l’option <code>pack</code>, une seule recherche renvoie tout cela dans un budget d’octets : les symboles utiles avec leur texte, leurs appelants et appelés, les voisins de chaque fichier, et les plages qui n’ont pas tenu, prêtes pour une lecture de plus.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Avant : fichier par fichier",
+            "items": [
+              "Chercher le nom",
+              "Ouvrir chaque fichier trouvé",
+              "Trouver la fonction englobante",
+              "Chercher encore ses appelants"
+            ]
+          },
+          "right": {
+            "title": "Avec pack : un appel",
+            "items": [
+              "Une recherche avec pack",
+              "Symboles, signatures et texte",
+              "Appelants et appelés",
+              "Plages restantes, prêtes à lire"
+            ]
+          }
+        }
+      },
+      {
+        "figure": "kimono-010-pack",
+        "width": 1120,
+        "height": 1113,
+        "caption": "Une recherche avec pack : pour chaque symbole trouvé, sa signature, ce qu’il appelle, qui l’appelle et son code, en une seule réponse. Capture réelle du panneau de Kimono RAG MCP 0.10.0."
+      },
+      "<p>Les recherches ordinaires gagnent deux options plus fines. <code>snap: \"symbol\"</code> élargit chaque résultat à sa fonction, sa classe ou sa section entière, et <code>expand: \"graph\"</code> ajoute les voisins directs de chaque fichier trouvé. <code>aikido_file</code> <code>outline</code> liste désormais les symboles d’un fichier de code, comme il listait déjà les titres d’un document.</p>",
+      {
+        "h2": "Vos mots, les mots du projet"
+      },
+      "<p>Les personnes et le code emploient rarement les mêmes mots. Kimono RAG MCP 0.10.0 lit le glossaire du projet comme une petite ontologie : chaque terme devient un concept, et ses alias y mènent. Deux colonnes facultatives du glossaire, <em>Parent</em> et <em>Voir aussi</em>, le relient à d’autres concepts par les relations <code>is_a</code> et <code>see_also</code>.</p>",
+      "<p>Demandez où un concept est implémenté : l’opération <code>concept</code> renvoie le concept, puis les symboles et fichiers qui l’implémentent. Quand seul un concept voisin est implémenté, la relation y conduit la recherche.</p>",
+      {
+        "diagram": "kimono-glossary-bars",
+        "caption": "10 questions en français et en anglais qui nomment un concept par un terme du glossaire absent du code, sur un petit corpus écrit pour ces cas (13 fichiers) : questions dont le code attendu arrive en premier, recherche hybride, Kimono RAG MCP 0.10.0, 11 décembre 2026."
+      },
+      {
+        "h2": "De meilleures premières réponses"
+      },
+      "<p>Un agent lit surtout les premiers résultats. La version 0.10.0 change leur ordre, une règle à la fois, et cet ordre reste déterministe : aucun modèle n’est appelé en dehors de celui qui transforme la requête en vecteur.</p>",
+      "<p><strong>Le rôle du fichier.</strong> Une question de code, comme « où l’instantané est-il résolu ? », faisait remonter le journal des modifications qui en parle. Désormais, une question qui nomme des identifiants ou des mots de code favorise les fichiers source ; tests, fichiers générés, configuration et notes de version pèsent moins.</p>",
+      "<p><strong>La place du mot.</strong> Un mot trouvé dans le nom d’un symbole compte plus que le même mot dans sa signature, sa documentation, son corps ou un commentaire. Les égalités ne se départagent plus par le nom de fichier.</p>",
+      "<p><strong>Glossaire, graphe et variété.</strong> Les concepts voisins d’un saut dans le glossaire comptent, et un fichier que beaucoup d’autres référencent reçoit un léger bonus. Enfin, un seul passage par symbole est gardé : les premiers résultats montrent des endroits différents plutôt que dix morceaux d’une même fonction.</p>",
+      {
+        "diagram": "kimono-ranking-layers",
+        "caption": "Les couches du classement de Kimono RAG MCP 0.10.0, du score de base à l’ordre final."
+      },
+      "<p>Pour mesurer l’effet, l’équipe de Kimono RAG MCP utilise 28 questions, 13 en français et 15 en anglais, posées sur le code source de Kimono lui-même (175 fichiers), chacune avec le fichier qui doit y répondre. Deux scores : le <strong>hit@1</strong> compte les questions dont le fichier attendu arrive en premier ; le <strong>MRR</strong>, rang réciproque moyen, fait la moyenne de 1 divisé par le rang de ce fichier : 1 veut dire toujours premier, 0,5 plutôt deuxième.</p>",
+      {
+        "stats": [
+          {
+            "value": "2 → 15",
+            "label": "recherche hybride : questions trouvées en premier, sur 28"
+          },
+          {
+            "value": "0 → 17",
+            "label": "recherche sémantique : questions trouvées en premier, sur 28"
+          },
+          {
+            "value": "6 → 10",
+            "label": "recherche texte : questions trouvées en premier, sur 28"
+          },
+          {
+            "value": "0,11 → 0,42",
+            "label": "questions en français : MRR de la recherche hybride"
+          }
+        ]
+      },
+      "<p>Chaque paire compare la première mesure du chantier, avant ces changements, à la version 0.10.0, sur un Mac Apple de série M, avec le seul processeur. Le MRR suit le même chemin : recherche texte 0,341 → 0,528, sémantique 0,181 → 0,638, hybride 0,251 → 0,646. Une recherche prend toujours 12 à 24 ms, durée médiane du premier appel de chaque question.</p>",
+      "<p>Les questions en français progressent le plus : le MRR hybride passe de 0,11 à 0,42. Les questions en anglais restent mieux classées, et un glossaire bilingue comble l’écart : dans les cas de glossaire ci-dessus, la recherche hybride place le code attendu en premier pour 4 questions sur 5 dans chaque langue.</p>",
+      {
+        "h2": "Un second avis, seulement si vous le demandez"
+      },
+      "<p>Pour les questions rédigées ou en français, Kimono RAG MCP 0.10.0 peut demander à un cross-encoder, un modèle qui relit ensemble chaque question et chaque passage, de réordonner les 20 premiers résultats. Le modèle, {ref:3|bge-reranker-v2-m3} (licence Apache-2.0, environ 571 Mo), n’est jamais fourni : vous le téléchargez vous-même, sous votre responsabilité, avec <code>aikido_models install</code> et une confirmation explicite.</p>",
+      "<p>Il reste désactivé par défaut, et les mêmes 28 questions expliquent pourquoi. Sur le processeur, il ajoute environ 0,55 à 0,75 s par recherche. Sur les questions en français, le MRR hybride passe de 0,417 à 0,594 ; sur le code dans son ensemble, la recherche texte passe de 0,528 à 0,473 et la sémantique de 0,638 à 0,616. Activez-le pour une recherche avec <code>rerank: true</code> quand la question est rédigée ou en français, pas pour du code.</p>",
+      {
+        "h2": "Plusieurs agents, une seule vue, sans cérémonie"
+      },
+      "<p>Depuis la <a href=\"news/kimono-work-sessions.html\">version 0.9.19</a>, les agents d’une tâche peuvent partager une session de travail. Il restait une corvée à chaque agent : ouvrir la session, passer son identifiant à chaque appel, puis la fermer. Dans un essaim, un agent qui sautait une étape cherchait dans une autre image du projet.</p>",
+      "<p>Avec la 0.10.0, l’orchestrateur, par exemple le Tatami Core Agent, ouvre lui-même la session de la tâche et y lie la connexion de chaque sous-agent. Les sous-agents se contentent de chercher, lire et écrire : chaque réponse nomme l’instantané de la session, et tous voient donc le même projet.</p>",
+      {
+        "diagram": "kimono-bound-session",
+        "caption": "Une session liée : l’orchestrateur l’ouvre une fois, et les agents y travaillent sans rien ouvrir ni fermer."
+      },
+      "<p>Une session appartient à l’identité qui l’a ouverte. Une autre identité est refusée, et <code>status</code> ou <code>close</code> ne touchent jamais que vos propres sessions. Le profil d’outils <code>agent</code> montre en outre aux sous-agents une courte liste de cinq outils : instantané, recherche, structure, fichier et graphe.</p>",
+      "<p>Dans les coulisses, l’orchestrateur fait un appel, puis ajoute un en-tête à la connexion de chaque agent :</p>",
+      {
+        "code": "aikido_snapshot {\"operation\":\"begin\",\"session\":\"<taskId>\",\"workRoot\":\"<worktree>\"}\nx-kimono-work-session: <taskId>",
+        "lang": "text",
+        "caption": "L’appel de l’orchestrateur, puis l’en-tête que porte la connexion de chaque agent (documentation de Kimono RAG MCP 0.10.0)."
+      },
+      {
+        "h2": "Plusieurs agents cherchent en même temps, personne n’attend"
+      },
+      "<p>Imaginez l’orchestrateur ci-dessus qui lance quatre sous-agents, ou une équipe qui partage un même serveur Kimono RAG MCP. Tous cherchent au même moment, et l’un d’eux vient de modifier un fichier : l’index est en cours de mise à jour. Avant, leurs recherches faisaient la queue, l’une derrière l’autre, et derrière la mise à jour.</p>",
+      "<p><strong>Deux voies.</strong> Le worker sémantique est le processus qui tient le modèle d’embedding : il y en a un par modèle, et chaque projet garde le sien. En 0.10.0, il a une voie des requêtes qui sert plusieurs recherches à la fois, avec deux sessions du modèle par défaut sur processeur, et à côté une voie de maintenance qui exécute les mises à jour de l’index une par une. Une recherche qui arrive pendant une mise à jour répond depuis le dernier index publié au lieu d’attendre.</p>",
+      "<p><strong>Des lots en parallèle.</strong> Quand un agent envoie plusieurs questions en un lot (<code>queries: [...]</code>), elles s’exécutent côte à côte, chacune avec une part égale du budget d’octets, et reviennent dans l’ordre demandé. Les vecteurs de tout le lot viennent d’un seul appel au modèle.</p>",
+      "<p><strong>Des réserves partagées.</strong> Tout le serveur partage une seule réserve de processus de recherche texte (<code>fgr</code>), et les voisins de graphe ajoutés par <code>expand: \"graph\"</code> sont lus en parallèle. Une requête annulée s’arrête seule, sans redémarrer le worker.</p>",
+      {
+        "diagram": "kimono-concurrency-versus",
+        "caption": "Huit agents simulés sur un serveur Kimono RAG MCP, projet TypeScript de 222 fichiers, Mac Apple de série M à 14 cœurs, processeur seul ; « pendant une mise à jour » : 25 fichiers modifiés toutes les 3 s pendant la mise à jour de l’index sémantique. 11 décembre 2026."
+      },
+      "<p>Pour le mesurer, l’équipe de Kimono RAG MCP a fait tourner un serveur en HTTP sur un Mac Apple de série M au repos, à 14 cœurs, avec le seul processeur, sur la copie d’un projet TypeScript de 222 fichiers. 1, 2, 4 puis 8 agents simulés ont cherché en même temps, chacun avec sa propre connexion, 20 secondes par palier. Chaque question était différente, pour qu’aucun cache ne réponde. Les appels mêlaient recherches texte, sémantiques et hybrides, avec un lot de 3 questions tous les cinq appels. « Avant », c’est la 0.10.0 sans les deux voies, « après », avec elles : une machine, un projet.</p>",
+      "<p>Le 95e centile est la durée sous laquelle restent 95 % des recherches. Avec 8 agents, le serveur passe de 21,95 à 25,9 recherches par seconde (+18 %), et le 95e centile descend de 1 019 à 691 ms (−32 %). Pour un lot de 3 questions, il descend de 1 065 à 778 ms (−27 %).</p>",
+      "<p>La même mesure a été rejouée pendant que 25 fichiers étaient modifiés toutes les 3 secondes et l’index sémantique mis à jour. Avec 8 agents : de 21,75 à 25,45 recherches par seconde, 95e centile 1 033 → 659 ms (−36 %), lot de 3 questions 1 149 → 771 ms (−33 %). Avec 4 agents, sans mise à jour, le 95e centile passe de 515 à 343 ms, et la recherche sémantique d’un agent seul de 18 à 11 ms. Aucune exécution n’a renvoyé d’erreur.</p>",
+      "<p>Avant, le serveur restait autour de 22 recherches par seconde quel que soit le nombre d’agents : les requêtes faisaient la queue. Désormais, le travail avance côte à côte sur les mêmes cœurs. Sous 8 agents, une recherche texte ou sémantique isolée peut donc prendre un peu plus longtemps au 95e centile (texte 81 → 208 ms, sémantique 440 → 590 ms), tandis que les lots et l’ensemble des recherches les plus lentes raccourcissent nettement. Les sessions de requête supplémentaires occupent aussi de la mémoire : le serveur et ses workers passent d’environ 3,3 Go à environ 3,6 Go.</p>",
+      "<p>Chaque réserve a une valeur par défaut bornée, avec les mêmes réglages dans Docker Compose et dans l’extension VS Code, où <code>0</code> garde la valeur par défaut :</p><ul><li><code>KIMONO_SEMANTIC_QUERY_CONCURRENCY</code> (<code>kimono.semanticQueryConcurrency</code>) : recherches servies à la fois par un worker, 4 par défaut.</li><li><code>KIMONO_SEMANTIC_QUERY_SESSIONS</code> (<code>kimono.semanticQuerySessions</code>) : sessions du modèle pour les requêtes, 2 sur processeur, 1 sur accélérateur. À baisser pour économiser la mémoire.</li><li><code>KIMONO_SEMANTIC_QUEUE_LIMIT</code> (<code>kimono.semanticQueueLimit</code>) : requêtes acceptées par voie, 64.</li><li><code>KIMONO_SEARCH_BATCH_CONCURRENCY</code> (<code>kimono.searchBatchConcurrency</code>) : questions d’un lot exécutées à la fois, 4.</li><li><code>KIMONO_GREP_CONCURRENCY</code> (<code>kimono.grepConcurrency</code>) : processus de recherche texte pour tout le serveur, le nombre de cœurs, au moins 2.</li><li><code>KIMONO_EXPAND_CONCURRENCY</code> (<code>kimono.expandConcurrency</code>) : lectures de voisins de graphe en cours, 8.</li></ul>",
+      {
+        "h2": "Ce que nous avons vu sur une vraie tâche"
+      },
+      "<p>Le 11 décembre 2026, nous avons lancé une tâche avec le Tatami Core Agent sur sa stack Docker, dans un projet AI-KIDO, avec Kimono RAG MCP 0.10.0. L’agent n’a jamais ouvert ni fermé de session Kimono RAG MCP : la session était liée pour lui. Il a appelé <code>aikido_graph</code> 16 fois.</p>",
+      {
+        "pullstat": {
+          "value": "61 605 → 32 012",
+          "label": "tokens d’entrée par requête au modèle : médiane des exécutions précédentes, puis cette exécution"
+        }
+      },
+      "<p>C’est une exécution observée, pas un banc d’essai : une tâche, un projet, un jour. Elle montre ce que visent le graphe et la session liée : moins de texte envoyé au modèle à chaque étape.</p>",
+      {
+        "h2": "Un graphe qui suit vos modifications"
+      },
+      "<p>Dans VS Code, l’extension tient le graphe à jour pendant que vous travaillez : la surveillance des fichiers est active par défaut (<code>kimono.watch</code>), le profil d’outils vaut <code>agent</code> par défaut (<code>kimono.tools</code>), et le panneau gagne une section graphe. Sur un serveur, <code>KIMONO_WATCH</code> active la surveillance, qui démarre et s’arrête avec le serveur.</p>",
+      {
+        "figure": "kimono-010-graph",
+        "width": 1120,
+        "height": 1168,
+        "caption": "La nouvelle section graphe du panneau, centrée sur un fichier : à gauche ce qui pointe vers lui, à droite ce qu’il cite. Capture réelle de Kimono RAG MCP 0.10.0 sur son propre code source public."
+      },
+      {
+        "callout": "L’index passe en version 3 : les passages suivent désormais les symboles et portent un court en-tête avec leur chemin et leurs symboles ou titres englobants. Après la mise à jour, réindexez une fois votre projet.",
+        "title": "Réindexer une fois"
+      },
+      {
+        "h2": "Essayer"
+      },
+      "<p>Le {ref:1|dépôt de Kimono RAG MCP} décrit l’installation et la configuration.</p>",
+      {
+        "steps": [
+          "Mettez à jour l’extension Kimono RAG MCP en 0.10.0 depuis le VS Code Marketplace, ou récupérez l’image serveur <code>ghcr.io/lcalmejane/kimono-mcp-server</code>, puis réindexez votre projet.",
+          "Ouvrez un fichier de votre projet et demandez à votre agent qui appelle l’une de ses fonctions, et quels tests une modification atteindrait.",
+          "Demandez où un terme de votre glossaire est implémenté, puis quels documents ne sont liés par rien."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "GitHub",
+            "title": "lcalmejane/kimono-mcp-server: MCP server for AI-KIDO knowledge bases with indexed search and protected project Git workflows",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server"
+          },
+          {
+            "publisher": "Tree-sitter",
+            "title": "Introduction",
+            "url": "https://tree-sitter.github.io/tree-sitter/"
+          },
+          {
+            "publisher": "Hugging Face",
+            "title": "BAAI/bge-reranker-v2-m3",
+            "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+          }
+        ]
+      }
+    ]
+  }
+}

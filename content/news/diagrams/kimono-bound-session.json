@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-bound-session",
+  "type": "flow",
+  "title": {
+    "en": "A session the agents never have to open",
+    "fr": "Une session que les agents n’ont jamais à ouvrir"
+  },
+  "desc": {
+    "en": "The orchestrator opens the task’s session once. Each agent’s connection carries it in a header. Agents search, read and write without opening or closing anything. Every answer names the same snapshot. Another identity cannot use or close the session.",
+    "fr": "L’orchestrateur ouvre une fois la session de la tâche. La connexion de chaque agent la porte dans un en-tête. Les agents cherchent, lisent et écrivent sans rien ouvrir ni fermer. Chaque réponse nomme le même instantané. Une autre identité ne peut ni utiliser ni fermer la session."
+  },
+  "nodes": [
+    { "label": { "en": "The orchestrator opens the task’s session", "fr": "L’orchestrateur ouvre la session de la tâche" }, "note": { "en": "once, on the server side", "fr": "une fois, côté serveur" } },
+    { "label": { "en": "Each agent’s connection carries it", "fr": "La connexion de chaque agent la porte" }, "note": { "en": "x-kimono-work-session header", "fr": "en-tête x-kimono-work-session" } },
+    { "label": { "en": "Agents search, read and write", "fr": "Les agents cherchent, lisent, écrivent" }, "note": { "en": "no begin, no end, no snapshotId", "fr": "ni begin, ni end, ni snapshotId" } },
+    { "label": { "en": "Every answer names the same snapshot", "fr": "Chaque réponse nomme le même instantané" }, "note": { "en": "one view for the whole task", "fr": "une vue pour toute la tâche" }, "accent": true },
+    { "label": { "en": "Another identity is refused", "fr": "Une autre identité est refusée" }, "note": { "en": "the session belongs to its opener", "fr": "la session appartient à qui l’a ouverte" } }
+  ]
+}
