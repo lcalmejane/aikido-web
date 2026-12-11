@@ -77,7 +77,7 @@
           <a href="#why-kimono">Pourquoi Kimono RAG MCP ?</a>
           <a href="#security">Confidentialité</a>
           <a href="#performance">Gains mesurés</a>
-          <a href="#capabilities">Capacités 0.9.9</a>
+          <a href="#capabilities">Capacités 0.10.0</a>
           <a href="#in-action">En images</a>
           <a href="#vscode">Démarrer</a>
         </nav>
@@ -102,13 +102,13 @@
         </div>
       </div>
     </section>
-    <section class="proof kimono-proof" aria-label="Capacités de Kimono RAG MCP 0.9.9">
+    <section class="proof kimono-proof" aria-label="Capacités de Kimono RAG MCP 0.10.0">
       <div class="wrap">
         <ul>
-          <li><b>174 langages de code optimisés</b><span>Découpage syntaxique avec Tree-sitter</span></li>
-          <li><b>9 modèles</b><span>D'embeddings pour le code, les documents ou les deux</span></li>
-          <li><b>Snapshots partagés</b><span>Une vue pour les agents délégués</span></li>
-          <li><b>Multi-dépôt</b><span>Dépôts comptés ensemble</span></li>
+          <li><b>Graphe du code</b><span>Qui appelle quoi, et quels tests une modification atteint</span></li>
+          <li><b>Meilleur tri</b><span>MRR hybride 0,251&nbsp;→&nbsp;0,646 sur 28 questions de code</span></li>
+          <li><b>8 agents à la fois</b><span>95e centile 1&nbsp;019&nbsp;→&nbsp;691&nbsp;ms sur un serveur</span></li>
+          <li><b>174 langages</b><span>Code optimisé par le découpage syntaxique Tree-sitter</span></li>
           <li><b>Indexation locale</b><span>Votre corpus n’est pas envoyé à un LLM distant pour l’indexer</span></li>
         </ul>
       </div>
@@ -185,24 +185,66 @@
     </section>
     <section id="capabilities" class="alt kimono-release">
       <div class="container">
-        <span class="tag">Kimono RAG MCP 0.9.9</span>
-        <h2>Un contexte mieux découpé, partagé et maîtrisé</h2>
-        <p class="sub">Nouveau en 0.9.9 : des blocs de code découpés selon la syntaxe, un catalogue de modèles configurable et des snapshots adaptés à chaque type de tâche.</p>
+        <span class="tag">Kimono RAG MCP 0.10.0</span>
+        <h2>Demandez à votre code qui appelle quoi, et partagez une vue entre agents</h2>
+        <p class="sub">Nouveau en 0.10.0 : un graphe du code construit avec Tree-sitter, tout le contexte d’une modification en un appel, un glossaire lu comme une ontologie, de meilleurs premiers résultats, et plusieurs agents qui cherchent en même temps sur un serveur.</p>
         <div class="grid cols-3">
-          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-code-v2.webp" alt="Kido accroupi assemble sur un plateau une structure ramifiée représentant la syntaxe du code." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Structure du code</span><h3>Du code découpé selon sa syntaxe</h3><p>Retrouvez votre langage et ses extensions dans le catalogue alphabétique ci-dessous.</p><a href="#kimono-release-languages">Voir les détails</a></article>
-          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-models-v2.webp" alt="Kido assis en tailleur trie des sources sur un plateau pour illustrer le choix des embeddings code et documents." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Catalogue d'embeddings</span><h3>Neuf modèles, selon le corpus</h3><p>Adaptez la recherche à votre corpus : profils code et documents, langues et ressources disponibles.</p><a href="#kimono-release-embeddings">Voir les détails</a></article>
-          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-swarm.webp" alt="Kido se fend pour distribuer trois connexions d’agents depuis un snapshot commun du projet." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Prompt et swarm</span><h3>Un freeze, plusieurs agents, un end</h3><p>Mutualisez la préparation du contexte au lieu de la répéter pour chaque agent.</p><a href="#kimono-release-swarm">Voir les détails</a></article>
+          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-code-v2.webp" alt="Kido accroupi assemble sur un plateau une structure ramifiée de nœuds reliés, comme les appels entre symboles du code." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Graphe du code</span><h3>Demandez qui appelle quoi</h3><p>Un appel à <code>aikido_graph</code> dit qui appelle une fonction, ce qu’une modification atteint et quels tests lancer, sans serveur de langage.</p><a href="#kimono-release-graph">Voir le détail</a></article>
+          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-models-v2.webp" alt="Kido assis en tailleur ordonne des cartes dorées sur un plateau, les plus utiles d’abord." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Classement</span><h3>De meilleures premières réponses</h3><p>Sur 28 questions de code, le MRR de la recherche hybride passe de 0,251 à 0,646 : le fichier attendu arrive bien plus souvent en premier.</p><a href="#kimono-release-ranking">Voir le détail</a></article>
+          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-swarm.webp" alt="Kido se fend pour distribuer trois connexions d’agents depuis un snapshot commun du projet." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Sessions liées</span><h3>Une session, des agents sans cérémonie</h3><p>L’orchestrateur ouvre la session de la tâche et y lie chaque agent : les agents cherchent sans appeler <code>begin</code> ni <code>end</code>.</p><a href="#kimono-release-swarm">Voir le détail</a></article>
         </div>
         <div class="grid cols-3">
-          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-scope.webp" alt="Kido tient en équilibre sur un pied en réglant les anneaux de durée autour d’un document capturé." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Choisir la portée</span><h3>Adapter la durée du snapshot au travail</h3><p>Choisissez une durée de capture adaptée à une tâche, une session ou un appel explicite.</p><a href="#kimono-release-swarm">Voir les détails</a></article>
-          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-repositories.webp" alt="Kido se déplace entre des paniers de dépôts pour trier des documents lumineux." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Comptage du corpus</span><h3>Voir ce que chaque dépôt apporte</h3><p>Identifiez la contribution de chaque dépôt, y compris les fichiers décrits par leurs seules métadonnées.</p><a href="#kimono-release-indexing">Voir les détails</a></article>
-          <article class="card"><img class="kido-img" src="../assets/images/kimono-099-index.webp" alt="Kido protège l’arbre de l’index existant avec un bouclier, en position basse, tandis que des documents circulent à côté." width="512" height="512" loading="lazy" decoding="async"><span class="tag">Indexation fiable</span><h3>Changer de politique sans perdre l'index précédent</h3><p>Faites évoluer la configuration tout en conservant une génération exploitable.</p><a href="#kimono-release-indexing">Voir les détails</a></article>
+          <article class="card"><span class="tag">Contexte en un appel</span><h3>Tout le contexte en une réponse</h3><p>Avec <code>pack</code>, une seule recherche renvoie symboles, signatures, appelants, appelés et voisins dans un budget d’octets.</p><a href="#kimono-release-graph">Voir le détail</a></article>
+          <article class="card"><span class="tag">Ontologie du glossaire</span><h3>Vos mots, les mots du projet</h3><p>Les termes du glossaire deviennent des concepts reliés par <code>is_a</code> et <code>see_also</code> ; <code>concept</code> trouve le code qui les implémente.</p><a href="#kimono-release-ranking">Voir le détail</a></article>
+          <article class="card"><span class="tag">Plusieurs agents</span><h3>Plusieurs agents cherchent, personne n’attend</h3><p>Les recherches ont leur propre voie, à côté des mises à jour de l’index. Avec 8 agents : 21,95 → 25,9 recherches par seconde, 0 erreur.</p><a href="#kimono-release-concurrency">Voir le détail</a></article>
         </div>
-        <p class="note">Retrouvez ci-dessous tous les détails de cette version, également présentés dans <a href="news/kimono-099.html">l’actualité Kimono RAG MCP 0.9.9</a>.</p>
+        <p class="note">Retrouvez ci-dessous tous les détails de cette version, également présentés dans <a href="news/kimono-010.html">l’actualité Kimono RAG MCP 0.10.0</a>.</p>
+        <details class="kimono-release-detail">
+          <summary>Graphe du code, pack et outline</summary>
+          <div class="article-body" id="kimono-release-graph">
+        <p>Kimono RAG MCP 0.10.0 fait une seule analyse Tree-sitter native par fichier. Elle produit les passages de recherche, les symboles et leurs références, puis un graphe des fichiers et des symboles par snapshot, mis à jour de façon incrémentale. Les appels entre symboles portent une confiance : un import ou une définition locale est sûr, une correspondance sur le seul nom est marquée faible, pour que l’agent sache quand vérifier. Aucun serveur de langage n’est nécessaire.</p>
+        <h3>Les questions auxquelles répond <code>aikido_graph</code></h3>
+        <ul>
+          <li><code>tree</code>, <code>focus</code> et <code>find</code> : parcourir le graphe, centrer la vue sur un fichier, la page d’accueil d’un dossier ou un symbole. Un chemin absent du corpus répond <code>missing: true</code> avec jusqu’à 10 noms proches.</li>
+          <li><code>links</code> et <code>backlinks</code> : ce qu’un fichier cite et ce qui pointe vers lui.</li>
+          <li><code>impact</code> : les symboles et fichiers qui dépendent d’une modification, par distance, avec les fichiers de test atteints. Avec <code>since</code>, un snapshot ou une révision Git, il liste ce qui a changé depuis et ce que cela atteint.</li>
+          <li><code>broken</code> : les liens dont la cible n’existe pas. Une cible qui existe mais reste hors du corpus (<code>.gitignore</code>, politique du corpus, chemin caché, snapshot restreint) passe dans une liste <code>excluded</code>, avec sa raison.</li>
+          <li><code>concept</code> : un concept du glossaire, puis les symboles et fichiers qui l’implémentent.</li>
+          <li><code>orphans</code> et <code>cycles</code> : les documents que rien ne référence, points d’entrée exceptés, et les fichiers qui s’importent en boucle.</li>
+        </ul>
+        <p>Chaque opération est bornée par des budgets de nœuds et d’octets.</p>
+        <h3>Tout le contexte en un appel</h3>
+        <p>Avec l’option <code>pack</code>, une seule recherche <code>aikido_search</code> renvoie, dans un budget d’octets, les symboles utiles avec leur signature et leur texte, leurs appelants et appelés, les voisins de chaque fichier, et les plages qui n’ont pas tenu, prêtes pour une lecture de plus. <code>snap: "symbol"</code> élargit chaque résultat à sa fonction, sa classe ou sa section entière ; <code>expand: "graph"</code> ajoute les voisins directs de chaque fichier trouvé. <code>aikido_file</code> <code>outline</code> liste les symboles d’un fichier de code, comme il listait déjà les titres d’un document.</p>
+        <p>Dans VS Code, la surveillance des fichiers tient le graphe à jour pendant que vous travaillez (<code>kimono.watch</code>, active par défaut) ; sur un serveur, <code>KIMONO_WATCH</code> l’active. Le panneau de gestion, dans VS Code et dans Tatami Core, gagne une section graphe qui exécute chaque opération, avec une petite carte SVG du voisinage centré.</p>
+          </div>
+        </details>
+        <details class="kimono-release-detail">
+          <summary>Ontologie du glossaire, classement et reranker facultatif</summary>
+          <div class="article-body" id="kimono-release-ranking">
+        <h3>Le glossaire comme ontologie</h3>
+        <p>Kimono RAG MCP 0.10.0 lit le glossaire du projet comme une petite ontologie : chaque terme devient un concept, et ses alias y mènent. Deux colonnes facultatives du glossaire, <em>Parent</em> et <em>Voir aussi</em>, le relient à d’autres concepts par les relations <code>is_a</code> et <code>see_also</code>, et des liens <code>mentions</code> mènent au code. Un seul registre de types sert la structure, <code>kind</code> et le filtre <code>type</code> de la recherche.</p>
+        <h3>Un classement déterministe</h3>
+        <p>Le classement D0 ordonne les résultats une règle à la fois, sans appeler d’autre modèle que celui qui transforme la requête en vecteur : le rôle du fichier (une question de code favorise les fichiers source plutôt que tests, fichiers générés, configuration et notes de version), la place du terme (nom du symbole, puis signature, docstring, corps et commentaire), les sauts dans le glossaire et la centralité dans le graphe, puis une fusion pondérée des rangs réciproques et un seul passage par symbole. Les égalités ne se départagent plus par le nom de fichier.</p>
+        <div class="table-wrap" role="region" aria-label="Banc d’essai du classement de Kimono RAG MCP 0.10.0" tabindex="0">
+          <table class="data">
+            <caption>Banc d’essai code, 28 questions · MRR avant ces changements → 0.10.0</caption>
+            <thead><tr><th scope="col">Mode de recherche</th><th scope="col">MRR</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Texte</th><td>0,341 → 0,528</td></tr>
+              <tr><th scope="row">Sémantique</th><td>0,181 → 0,638</td></tr>
+              <tr><th scope="row">Hybride</th><td>0,251 → 0,646</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Les 28 questions, 13 en français et 15 en anglais, portent sur le code source de Kimono lui-même (175 fichiers), chacune avec le fichier qui doit y répondre, sur un Mac Apple de série M avec le seul processeur. Le MRR, rang réciproque moyen, vaut 1 quand le fichier attendu arrive toujours en premier. Le détail du score apparaît avec <code>detail: "locations"</code> ou <code>"excerpts"</code>.</p>
+        <h3>Un reranker facultatif, désactivé par défaut</h3>
+        <p>Pour les questions rédigées ou en français, un cross-encoder, <code>bge-reranker-v2-m3</code> (Apache-2.0, ONNX int8, environ 571 Mo), peut réordonner les 20 premiers résultats. Il n’est jamais fourni : vous le téléchargez vous-même, sous votre responsabilité, avec <code>aikido_models install</code> et une confirmation explicite. Il reste désactivé par défaut et n’est pas recommandé pour le code, où il ajoute de la latence sur le processeur ; demandez-le pour une recherche avec <code>rerank: true</code>.</p>
+          </div>
+        </details>
         <details class="kimono-release-detail">
           <summary>Tous les langages et parseurs Tree-sitter</summary>
           <div class="article-body" id="kimono-release-languages">
-        <p>La version 0.9.9 met à niveau Tree-sitter de 0.25.10 à 0.27.2. Le registre rassemble 24 grammaires officielles et 169 crates Tree-sitter tierces compatibles, couvrant 174 langues supplémentaires. Quatre grammaires sous licences GPL/LGPL sont exclues du binaire MIT. Le registre Tree-sitter versionné <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/scripts/tree-sitter-grammars.json" title="Kimono RAG MCP — tree-sitter-grammars.json — v0.9.9" rel="noopener noreferrer" target="_blank">tree-sitter-grammars.json</a> donne la liste complète des crates compatibles.</p>
+        <p>Kimono RAG MCP 0.10.0 utilise Tree-sitter 0.27.2, et la même analyse alimente aussi le graphe du code. La version 0.10.0 met à jour 24 crates de grammaires, sans changement de licence. Le registre rassemble 24 grammaires officielles et 169 crates Tree-sitter tierces compatibles, couvrant 174 langues supplémentaires. Quatre grammaires sous licences GPL/LGPL sont exclues du binaire MIT. Le registre Tree-sitter versionné <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/scripts/tree-sitter-grammars.json" title="Kimono RAG MCP — tree-sitter-grammars.json — v0.10.0" rel="noopener noreferrer" target="_blank">tree-sitter-grammars.json</a> donne la liste complète des crates compatibles.</p>
         <p>Au lieu de découper chaque fichier source après un nombre arbitraire de lignes, Kimono RAG MCP peut le séparer selon les définitions de sa syntaxe. Il reconnaît aussi les clés JSON de premier niveau et les blocs JSDoc <code>@typedef</code>, <code>@callback</code> et <code>@interface</code>. La recherche reçoit ainsi des passages de code plus petits, qui conservent leur structure.</p>
         <h3>Les 24 grammaires officielles</h3>
         <ul class="grammar-grid"><li>Agda</li><li>Bash / Shell</li><li>C</li><li>C#</li><li>C++</li><li>CSS</li><li>ERB / EJS</li><li>Go</li><li>Haskell</li><li>HTML</li><li>Java</li><li>JavaScript / JSX</li><li>JSDoc</li><li>JSON / JSONC</li><li>Julia</li><li>OCaml</li><li>PHP</li><li>Python</li><li>Regex</li><li>Ruby</li><li>Rust</li><li>Scala</li><li>TypeScript / TSX</li><li>Verilog</li></ul>
@@ -245,7 +287,7 @@
           <details><summary>S–T · 19 entrées de parseur</summary><p><ul><li><strong>Scheme</strong> — <code>.scm</code>, <code>.ss</code></li><li><strong>SDML</strong> — <code>.sdml</code></li><li><strong>Slang</strong> — <code>.slang</code></li><li><strong>Slint</strong> — <code>.slint</code></li><li><strong>Solidity</strong> — <code>.sol</code></li><li><strong>Soufflé</strong> — <code>.dl</code></li><li><strong>SPARQL</strong> — <code>.sparql</code>, <code>.rq</code></li><li><strong>SQL</strong> — <code>.sql</code></li><li><strong>Starlark / Bazel</strong> — <code>.bzl</code>, <code>.star</code>, <code>.bazel</code></li><li><strong>Svelte</strong> — <code>.svelte</code></li><li><strong>Swift</strong> — <code>.swift</code></li><li><strong>SysML</strong> — <code>.sysml</code></li><li><strong>SystemVerilog</strong> †</li><li><strong>Templ</strong> — <code>.templ</code></li><li><strong>TLA+</strong> — <code>.tla</code></li><li><strong>Tmux</strong> †</li><li><strong>TOML</strong> — <code>.toml</code></li><li><strong>TRACE32</strong> — <code>.cmm</code></li><li><strong>Tree-sitter queries</strong> †</li></ul></p></details>
           <details><summary>U–Z · 13 entrées de parseur</summary><p><ul><li><strong>V</strong> †</li><li><strong>Varlink</strong> — <code>.varlink</code></li><li><strong>VHDL</strong> — <code>.vhd</code>, <code>.vhdl</code></li><li><strong>Visual Basic .NET</strong> — <code>.vb</code></li><li><strong>Vue</strong> — <code>.vue</code></li><li><strong>WGSL</strong> — <code>.wgsl</code></li><li><strong>XCompose</strong> †</li><li><strong>XML</strong> — <code>.xml</code>, <code>.xsd</code>, <code>.xsl</code>, <code>.xslt</code>, <code>.wsdl</code>, <code>.plist</code>, <code>.csproj</code>, <code>.fsproj</code>, <code>.vbproj</code>, <code>.props</code>, <code>.targets</code>, <code>.nuspec</code>, <code>.xaml</code>, <code>.axaml</code>, <code>.resx</code>, <code>.storyboard</code></li><li><strong>YAML</strong> — <code>.yml</code>, <code>.yaml</code></li><li><strong>Yarn lock</strong> †</li><li><strong>Zathura configuration</strong> †</li><li><strong>Zig</strong> — <code>.zig</code></li><li><strong>Zsh</strong> †</li></ul></p></details>
         </div>
-        <p>† Parseur présent au catalogue sans extension propre associée dans ce registre. Les grammaires officielles sont prioritaires ; une entrée compatible ne signifie donc pas qu’elle est choisie automatiquement pour tous les fichiers de ce langage. Le registre versionné <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/scripts/tree-sitter-grammars.json" title="Kimono RAG MCP — tree-sitter-grammars.json — v0.9.9" rel="noopener noreferrer" target="_blank">tree-sitter-grammars.json</a> conserve les identifiants techniques et les correspondances exactes.</p>
+        <p>† Parseur présent au catalogue sans extension propre associée dans ce registre. Les grammaires officielles sont prioritaires ; une entrée compatible ne signifie donc pas qu’elle est choisie automatiquement pour tous les fichiers de ce langage. Le registre versionné <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/scripts/tree-sitter-grammars.json" title="Kimono RAG MCP — tree-sitter-grammars.json — v0.10.0" rel="noopener noreferrer" target="_blank">tree-sitter-grammars.json</a> conserve les identifiants techniques et les correspondances exactes.</p>
         
           </div>
         </details>
@@ -253,7 +295,7 @@
           <summary>Les neuf embeddings et le mode personnalisé</summary>
           <div class="article-body" id="kimono-release-embeddings">
         <h3>Les neuf modèles d’embedding</h3>
-        <p>Voici les neuf choix du catalogue. Chaque carte indique l’identifiant sélectionnable, le moteur local et la dimension des vecteurs. Le profil de langue concerne l’embedding, pas les grammaires Tree-sitter ci-dessus. Les profils viennent du catalogue versionné <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/src/embedding-models.ts" title="Kimono RAG MCP — embedding-models.ts — v0.9.9" rel="noopener noreferrer" target="_blank">embedding-models.ts</a>.</p>
+        <p>Voici les neuf choix du catalogue. Chaque carte indique l’identifiant sélectionnable, le moteur local et la dimension des vecteurs. Le profil de langue concerne l’embedding, pas les grammaires Tree-sitter ci-dessus. Les profils viennent du catalogue versionné <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/src/embedding-models.ts" title="Kimono RAG MCP — embedding-models.ts — v0.10.0" rel="noopener noreferrer" target="_blank">embedding-models.ts</a>.</p>
         <ul class="mini-cards">
           <li><strong>Potion Code 16M v2</strong><span><code>code</code> · Model2Vec · 256 dimensions. Code ; anglais ; embeddings statiques pour une indexation locale rapide.</span></li>
           <li><strong>Potion Multilingual 128M</strong><span><code>multilingual-fast</code> · Model2Vec · 256 dimensions. Documents multilingues ; embeddings statiques.</span></li>
@@ -278,15 +320,15 @@
           <li>Confirmer l’application du choix. Kimono RAG MCP répartit les fichiers selon leur type, reconstruit l’index en arrière-plan et n’active la nouvelle génération qu’après réussite. Un modèle manquant est signalé, pas remplacé silencieusement.</li>
           <li>Suivre la politique demandée et la politique active. En cas d’échec, l’index précédent reste disponible ; les snapshots déjà capturés conservent leur sélection. Les vecteurs de modèles différents restent séparés et les résultats sont fusionnés par rang.</li>
         </ol>
-        <p><code>auto-speed</code> reste la politique par défaut de 0.9.9 ; <code>custom</code> sert à reprendre la main sur ce couple de modèles. Si le corpus ne contient que du code ou que des documents, seul le profil correspondant est utilisé. Les embeddings sont calculés localement ; les passages renvoyés au chat peuvent ensuite être transmis au fournisseur du modèle de votre assistant.</p>
+        <p><code>auto-speed</code> reste la politique par défaut ; <code>custom</code> sert à reprendre la main sur ce couple de modèles. Si le corpus ne contient que du code ou que des documents, seul le profil correspondant est utilisé. Les embeddings sont calculés localement ; les passages renvoyés au chat peuvent ensuite être transmis au fournisseur du modèle de votre assistant.</p>
         <p>Les modèles ONNX téléchargés reçoivent désormais uniquement les entrées déclarées par leur graphe. Cela évite d'envoyer des entrées incompatibles aux modèles XLM-R, tandis que le modèle E5 embarqué conserve son chemin existant.</p>
         
           </div>
         </details>
         <details class="kimono-release-detail">
-          <summary>Snapshots, recherches multiples et agents délégués</summary>
+          <summary>Sessions liées, snapshots et agents délégués</summary>
           <div class="article-body" id="kimono-release-swarm">
-        <p>Une question sur un projet peut traverser le code, la documentation et plusieurs dépôts imbriqués. Quand un assistant délègue ces vérifications, chaque agent doit chercher dans le même état du projet. Le serveur Kimono RAG MCP 0.9.9 améliore cette couche de recherche : il permet à un orchestrateur de partager un snapshot, mais ne crée ni ne coordonne les agents.</p>
+        <p>Une question sur un projet peut traverser le code, la documentation et plusieurs dépôts imbriqués. Quand un assistant délègue ces vérifications, chaque agent doit chercher dans le même état du projet. Kimono RAG MCP améliore cette couche de recherche : il permet à un orchestrateur de partager un snapshot, mais ne crée ni ne coordonne les agents.</p>
         <h3 id="poser-la-question-puis-repartir-le-travail">Poser la question, puis répartir le travail</h3>
         <p>Dans un chat compatible MCP, demandez une recherche concrète. Si l'assistant sait déléguer, précisez que les recherches doivent utiliser le même snapshot Kimono RAG MCP :</p>
         <figure class="code-block">
@@ -294,17 +336,46 @@
           <pre tabindex="0"><code class="language-text">Retrouve où les requêtes sont analysées dans ce projet et ses dépôts Git. Compare l'implémentation à la documentation. Fige un seul snapshot Kimono RAG MCP pour la tâche et partage son snapshotId avec les agents code et documentation. Réutilise-le pour toutes les recherches et lectures, sans nouveau freeze par agent ou par recherche. Commence par les chemins pertinents, puis ne lis que les passages nécessaires. Termine le snapshot partagé par un seul end, quand tous les agents ont fini.</code></pre>
           <figcaption>Un prompt à saisir dans l'assistant ; délégation et partage du snapshot dépendent de l'orchestrateur.</figcaption>
         </figure>
+        <h3 id="sessions-liees">Sessions liées : les agents n’appellent ni begin ni end</h3>
+        <p>Depuis la 0.10.0, un orchestrateur comme le Tatami Core Agent ouvre lui-même la session de travail de la tâche, puis y lie la connexion de chaque agent avec l’en-tête <code>x-kimono-work-session</code> (ou <code>params._meta</code> en stdio). Les agents se contentent de chercher, lire et écrire : <code>snapshotId</code> est facultatif, et chaque réponse nomme le snapshot utilisé.</p>
+        <figure class="code-block">
+          <div class="code-lang">text</div>
+          <pre tabindex="0"><code class="language-text">aikido_snapshot {"operation":"begin","session":"&lt;taskId&gt;","workRoot":"&lt;worktree&gt;"}
+x-kimono-work-session: &lt;taskId&gt;</code></pre>
+          <figcaption>L’appel de l’orchestrateur, puis l’en-tête que porte la connexion de chaque agent (documentation de Kimono RAG MCP 0.10.0).</figcaption>
+        </figure>
+        <p>Une session appartient à l’identité qui l’a ouverte : une autre identité est refusée, et <code>status</code> ou <code>close</code> ne touchent que les sessions de l’appelant. Les profils d’outils (<code>KIMONO_TOOLS=agent|full</code>, en-tête <code>x-kimono-tools</code>) montrent aux sous-agents une courte liste de cinq outils : snapshot, recherche, structure, fichier et graphe. <code>aikido_root</code> liste ses <code>capabilities</code> pour que les clients vérifient avant de compter sur une fonction, et un journal d’appels facultatif (<code>KIMONO_CALL_LOG</code>) note outil, opération, durée et taille, jamais les requêtes, les chemins ni le contenu.</p>
         <h3 id="un-freeze-pour-le-swarm-pas-un-par-recherche">Un freeze pour le swarm, pas un par recherche</h3>
         <p>L'orchestrateur appelle <code>begin</code> une seule fois pour figer le corpus utile, puis transmet le <code>snapshotId</code> obtenu aux agents délégués. L'agent code peut enchaîner plusieurs recherches et lire des fonctions ciblées pendant que l'agent documentation vérifie les règles écrites sur ce même snapshot. Chaque appel à <code>aikido_search</code> et <code>aikido_file</code> reprend l'identifiant partagé : ni une nouvelle question ni un nouvel agent ne nécessite son propre freeze.</p>
-        <p>L'optimisation consiste à mutualiser la préparation : un seul corpus capturé au lieu de captures distinctes par recherche ou par agent, moins d'appels de cycle de vie, et un état du projet commun pour confronter les résultats. Chaque agent ne récupère que ses passages utiles ; partager le snapshot ne signifie pas envoyer tout le corpus à chaque modèle. Les requêtes indépendantes peuvent aussi être regroupées dans un appel de recherche, et les plages de fichiers dans un appel de lecture. Le guide Kimono RAG MCP <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/docs/retrieval.md" title="Kimono RAG MCP — MCP retrieval reference" rel="noopener noreferrer" target="_blank">MCP retrieval reference</a> décrit ces opérations.</p>
+        <p>L'optimisation consiste à mutualiser la préparation : un seul corpus capturé au lieu de captures distinctes par recherche ou par agent, moins d'appels de cycle de vie, et un état du projet commun pour confronter les résultats. Chaque agent ne récupère que ses passages utiles ; partager le snapshot ne signifie pas envoyer tout le corpus à chaque modèle. Les requêtes indépendantes peuvent aussi être regroupées dans un appel de recherche, et les plages de fichiers dans un appel de lecture. Le guide Kimono RAG MCP <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/docs/retrieval.md" title="Kimono RAG MCP — MCP retrieval reference" rel="noopener noreferrer" target="_blank">MCP retrieval reference</a> décrit ces opérations.</p>
         <p>Quand toutes les recherches et lectures déléguées sont terminées, l'orchestrateur appelle <code>end</code> une seule fois pour le snapshot partagé. Chaque agent ne le libère pas après sa propre recherche. Le déroulement est donc <strong>un freeze → plusieurs agents, recherches et lectures → un end</strong>, et non un cycle freeze/recherche/lecture/end complet répété pour chaque recherche.</p>
-        <p>En 0.9.9, la portée <code>prompt</code> par défaut peut aussi réutiliser un snapshot actif lors d'un nouvel appel à <code>begin</code>, pour le même utilisateur, owner et chemins tant que le corpus ne change pas. Transmettre explicitement l'identifiant existant maintient le travail délégué sur l'état capturé, même si les sources évoluent entre-temps. <code>session</code> conserve une vue pendant la session du serveur ; <code>call</code> la ferme immédiatement à l'appel de <code>end</code>. Pour examiner les modifications, démarrez une nouvelle capture ; <code>fresh: true</code> en force une.</p>
+        <p>La portée <code>prompt</code> par défaut peut aussi réutiliser un snapshot actif lors d'un nouvel appel à <code>begin</code>, pour le même utilisateur, owner et chemins tant que le corpus ne change pas. Transmettre explicitement l'identifiant existant maintient le travail délégué sur l'état capturé, même si les sources évoluent entre-temps. <code>session</code> conserve une vue pendant la session du serveur ; <code>call</code> la ferme immédiatement à l'appel de <code>end</code>. Pour examiner les modifications, démarrez une nouvelle capture ; <code>fresh: true</code> en force une.</p>
         <p>L'appel à <code>end</code> libère un snapshot ; ceux qui sont libérés ferment après 120 secondes d'inactivité. La durée glissante d'un snapshot est limitée à une heure. À la limite par défaut de huit snapshots actifs ou à la limite en octets, Kimono RAG MCP retire d'abord les snapshots libérés.</p>
         <figure class="article-figure diagram">
           <svg class="dg-svg dg-type-fork dg-animated" viewBox="0 0 360 321" role="img" aria-label="L'orchestrateur fige le corpus une fois et partage un snapshotId avec les agents code, documentation et configuration. Chacun effectue plusieurs recherches et lectures. Les branches convergent vers un seul end quand tous ont terminé." focusable="false"><title>Un snapshot partagé entre plusieurs agents</title><g class="dg-node dg-accent" style="--i:0"><rect class="dg-box" x="20" y="12" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">Orchestrateur : un freeze · begin</tspan></text><text class="dg-s" x="180" y="50.5" text-anchor="middle"><tspan x="180" dy="0">Un snapshotId commun à tous les agents</tspan></text></g><path class="dg-flow" d="M180 66 V82"/><path class="dg-flow" d="M180 82 H64"/><g class="dg-link"><line class="dg-flow" x1="64" y1="82" x2="64" y2="101"/><path class="dg-head" d="M59 98 L64 106 L69 98 Z"/></g><g class="dg-node " style="--i:1"><rect class="dg-box" x="12" y="106" width="104" height="101" rx="10"/><text class="dg-t dg-b" x="64" y="124.5" text-anchor="middle"><tspan x="64" dy="0">Agent code</tspan></text><text class="dg-s" x="64" y="144.5" text-anchor="middle"><tspan x="64" dy="0">Recherche ×</tspan><tspan x="64" dy="15">N · Lecture</tspan><tspan x="64" dy="15">× N</tspan></text></g><path class="dg-flow" d="M180 82 H180"/><g class="dg-link"><line class="dg-flow" x1="180" y1="82" x2="180" y2="101"/><path class="dg-head" d="M175 98 L180 106 L185 98 Z"/></g><g class="dg-node " style="--i:2"><rect class="dg-box" x="128" y="106" width="104" height="101" rx="10"/><text class="dg-t dg-b" x="180" y="124.5" text-anchor="middle"><tspan x="180" dy="0">Agent docs</tspan></text><text class="dg-s" x="180" y="144.5" text-anchor="middle"><tspan x="180" dy="0">Recherche ×</tspan><tspan x="180" dy="15">N · Lecture</tspan><tspan x="180" dy="15">× N</tspan></text></g><path class="dg-flow" d="M180 82 H296"/><g class="dg-link"><line class="dg-flow" x1="296" y1="82" x2="296" y2="101"/><path class="dg-head" d="M291 98 L296 106 L301 98 Z"/></g><g class="dg-node " style="--i:3"><rect class="dg-box" x="244" y="106" width="104" height="101" rx="10"/><text class="dg-t dg-b" x="296" y="124.5" text-anchor="middle"><tspan x="296" dy="0">Agent</tspan><tspan x="296" dy="17">config</tspan></text><text class="dg-s" x="296" y="161.5" text-anchor="middle"><tspan x="296" dy="0">Recherche ×</tspan><tspan x="296" dy="15">N · Lecture</tspan><tspan x="296" dy="15">× N</tspan></text></g><path class="dg-flow" d="M64 207 V231 H180"/><path class="dg-flow" d="M180 207 V231 H180"/><path class="dg-flow" d="M296 207 V231 H180"/><g class="dg-link"><line class="dg-flow" x1="180" y1="231" x2="180" y2="250"/><path class="dg-head" d="M175 247 L180 255 L185 247 Z"/></g><g class="dg-node dg-accent" style="--i:4"><rect class="dg-box" x="20" y="255" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="273.5" text-anchor="middle"><tspan x="180" dy="0">Orchestrateur : un seul end</tspan></text><text class="dg-s" x="180" y="293.5" text-anchor="middle"><tspan x="180" dy="0">Quand tous les agents ont terminé</tspan></text></g></svg>
           <figcaption>Un seul freeze et un seul end final encadrent les recherches et lectures de tous les agents sur le même snapshot.</figcaption>
         </figure>
         
+          </div>
+        </details>
+        <details class="kimono-release-detail">
+          <summary>Plusieurs agents en même temps</summary>
+          <div class="article-body" id="kimono-release-concurrency">
+        <p>Quand un orchestrateur lance plusieurs sous-agents, ou qu’une équipe partage un serveur, tous cherchent au même moment, parfois pendant une mise à jour de l’index. En 0.10.0, le worker sémantique natif sert les recherches sur une voie des requêtes (<code>KIMONO_SEMANTIC_QUERY_CONCURRENCY</code>, 4 par défaut), à côté d’une voie de maintenance qui exécute les mises à jour de l’index une par une : une recherche n’attend jamais derrière une mise à jour.</p>
+        <p>Les lots de requêtes s’exécutent en parallèle (<code>KIMONO_SEARCH_BATCH_CONCURRENCY</code>) et leurs vecteurs viennent d’un seul appel au modèle. Les processus de recherche texte et les voisins de graphe ont leurs propres réserves (<code>KIMONO_GREP_CONCURRENCY</code>, <code>KIMONO_EXPAND_CONCURRENCY</code>). Chaque réserve se règle, dans Docker comme dans VS Code.</p>
+        <div class="table-wrap" role="region" aria-label="Test de charge de Kimono RAG MCP 0.10.0" tabindex="0">
+          <table class="data">
+            <caption>8 agents simultanés sur un serveur · avant → après</caption>
+            <thead><tr><th scope="col">Mesure</th><th scope="col">Résultat</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Recherches par seconde</th><td>21,95 → 25,9</td></tr>
+              <tr><th scope="row">95e centile</th><td>1 019 → 691 ms</td></tr>
+              <tr><th scope="row">Lots de 3 questions, 95e centile</th><td>1 065 → 778 ms</td></tr>
+              <tr><th scope="row">Erreurs</th><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Test de charge sur un Mac Apple de série M au repos, à 14 cœurs, avec le seul processeur. Contrepartie : sous cette charge, une recherche texte isolée a un 95e centile plus élevé (81 → 208 ms), et la mémoire passe d’environ 3,3 à 3,6 Go.</p>
           </div>
         </details>
         <details class="kimono-release-detail">
@@ -315,12 +386,24 @@
           </div>
         </details>
         <details class="kimono-release-detail">
+          <summary>Passer à la 0.10.0</summary>
+          <div class="article-body" id="kimono-release-upgrade">
+        <ul>
+          <li><strong>Réindexez une fois.</strong> L’index sémantique passe en version 3 : les passages suivent les symboles et portent un court en-tête avec leur chemin et leurs symboles ou titres englobants.</li>
+          <li><strong>Fiez-vous à l’ordre des résultats.</strong> Les scores des recherches texte et hybrides sont désormais fusionnés par rang et pondérés par le classement D0 ; ils ne se comparent plus aux scores cosinus bruts d’une recherche par vecteur fourni.</li>
+          <li><strong>Profils d’outils.</strong> L’extension VS Code utilise par défaut le profil <code>agent</code> ; réglez <code>kimono.tools</code> sur <code>full</code> pour tous les outils.</li>
+          <li><strong>Node.js 26.</strong> Le serveur demande Node.js 26 (<code>engines &gt;=26</code>, images sur <code>node:26-trixie-slim</code>).</li>
+        </ul>
+          </div>
+        </details>
+        <details class="kimono-release-detail">
           <summary>Sources de la version</summary>
           <ol class="references" aria-label="Sources">
-          <li id="ref-1"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.9.9</a></li>
-          <li id="ref-2"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/docs/retrieval.md" rel="noopener noreferrer" target="_blank">MCP retrieval reference</a></li>
-          <li id="ref-3"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/scripts/tree-sitter-grammars.json" rel="noopener noreferrer" target="_blank">tree-sitter-grammars.json — v0.9.9</a></li>
-          <li id="ref-4"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.9.9/src/embedding-models.ts" rel="noopener noreferrer" target="_blank">embedding-models.ts — v0.9.9</a></li>
+          <li id="ref-1"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.10.0</a></li>
+          <li id="ref-5"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.10.0" rel="noopener noreferrer" target="_blank">Release notes — v0.10.0</a></li>
+          <li id="ref-2"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/docs/retrieval.md" rel="noopener noreferrer" target="_blank">MCP retrieval reference</a></li>
+          <li id="ref-3"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/scripts/tree-sitter-grammars.json" rel="noopener noreferrer" target="_blank">tree-sitter-grammars.json — v0.10.0</a></li>
+          <li id="ref-4"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/src/embedding-models.ts" rel="noopener noreferrer" target="_blank">embedding-models.ts — v0.10.0</a></li>
         </ol>
         </details>
       </div>
@@ -352,20 +435,24 @@
         <p>L’indexation documentaire constitue le socle de la base de connaissances : elle couvre les connaissances et données du corpus configuré, pas seulement la documentation du code. Textes, Markdown, documents bureautiques et données structurées sont réunis dans un même ensemble de sources consultables. Plusieurs personnes et agents peuvent interroger une même instance et retrouver les mêmes références, sans recopier la base dans chaque conversation.</p>
         <p>Les parseurs spécialisés enrichissent ce socle : JSON et JSONC peuvent être découpés autour des clés de premier niveau, et les parseurs compatibles couvrent notamment YAML et TOML. Sans parseur syntaxique, le texte lisible bénéficie du découpage textuel standard. Le découpage du code est une capacité supplémentaire de cette base documentaire, pas une condition pour y intégrer des connaissances.</p>
         <p>Le texte extrait participe aux recherches littérales et sémantiques aux côtés des autres sources du projet. Les embeddings documentaires sont sélectionnés séparément de ceux du code : comptes rendus et spécifications peuvent ainsi utiliser un profil adapté à leur langue. Si l’extraction est indisponible ou échoue, le fichier reste représenté par ses métadonnées.</p>
-        <p class="note">L’extraction documentaire est disponible depuis la version 0.6.6 et incluse dans la 0.9.9. L’extraction PDF nécessite Poppler sur l’hôte du serveur. Les extensions configurées, les exclusions du corpus et les limites de taille s’appliquent. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/docs/local-rag.fr.md">Formats pris en charge et guide d'utilisation</a>.</p>
+        <p class="note">L’extraction documentaire est disponible depuis la version 0.6.6 et incluse dans la 0.10.0. L’extraction PDF nécessite Poppler sur l’hôte du serveur. Les extensions configurées, les exclusions du corpus et les limites de taille s’appliquent. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/docs/local-rag.fr.md">Formats pris en charge et guide d'utilisation</a>.</p>
       </div>
     </section>
     <section id="in-action">
       <div class="container">
         <h2>Voyez ce que fait Kimono RAG MCP, sans quitter votre flux de travail.</h2>
-        <p class="sub">Le panneau de gestion vous permet de vérifier que votre projet est prêt, de choisir votre corpus et de tester une recherche avant de confier une tâche à l'assistant.</p>
+        <p class="sub">Le panneau de gestion, dans VS Code et dans Tatami Core, montre ce que recevra votre assistant : les fichiers autour d’un fichier, ce qu’une modification atteint et tout le contexte d’un symbole.</p>
         <figure class="product-shot">
-          <a href="../assets/images/kimono-panel-fr.png"><img src="../assets/images/kimono-panel-fr.png" alt="Panneau Kimono RAG MCP en français : état réel de l'indexation de la documentation publique Kimono RAG MCP et réglages du corpus." width="1120" height="820" loading="lazy" decoding="async"></a>
-          <figcaption>Suivez l'indexation et choisissez le projet à rendre accessible à votre assistant. Cliquez pour agrandir.</figcaption>
+          <a href="../assets/images/kimono-010-graph-fr.png"><img src="../assets/images/kimono-010-graph-fr.png" alt="Panneau de Kimono RAG MCP 0.10.0, section Graphe des fichiers centrée sur src/graph-tools.ts : une carte avec à gauche les fichiers qui pointent vers lui et à droite ceux qu’il cite, puis les listes complètes de 6 précédences et 10 suivants" width="1120" height="1168" loading="lazy" decoding="async"></a>
+          <figcaption>La section graphe, centrée sur un fichier : à gauche ce qui pointe vers lui, à droite ce qu’il cite, puis les listes complètes. Capture réelle de Kimono RAG MCP 0.10.0 sur son propre code source public. Cliquez pour agrandir.</figcaption>
         </figure>
         <figure class="product-shot">
-          <a href="../assets/images/kimono-search-fr.png"><img src="../assets/images/kimono-search-fr.png" alt="Test réel de recherche Kimono RAG MCP dans sa documentation publique, avec comparaison des recherches textuelle et sémantique et emplacements des résultats." width="1120" height="980" loading="lazy" decoding="async"></a>
-          <figcaption>Testez une question et vérifiez les sources retrouvées. Capture du panneau de l'extension 0.6.5 installé localement, rendu pour cette démonstration sur la documentation publique Kimono RAG MCP ; résultats d'une recherche réelle, sans données privées.</figcaption>
+          <a href="../assets/images/kimono-010-impact-fr.png"><img src="../assets/images/kimono-010-impact-fr.png" alt="Impact de src/ontology.ts en profondeur 2 dans le panneau de Kimono RAG MCP 0.10.0 : 25 dépendants, dont 22 sûrs, et les 4 tests à lancer après la modification, encadrés dans la carte par niveau" width="1120" height="999" loading="lazy" decoding="async"></a>
+          <figcaption>Impact d’une modification de src/ontology.ts : les tests à lancer, par distance, listés et encadrés dans la carte. Capture réelle de Kimono RAG MCP 0.10.0 sur son propre code source public.</figcaption>
+        </figure>
+        <figure class="product-shot">
+          <a href="../assets/images/kimono-010-pack-fr.png"><img src="../assets/images/kimono-010-pack-fr.png" alt="Test de recherche « who calls rerankStage » en mode hybride avec l’option pack : une seule réponse donne la fonction rerankStage avec sa signature, ce qu’elle appelle, qui l’appelle et son code" width="1120" height="1113" loading="lazy" decoding="async"></a>
+          <figcaption>Une recherche avec pack : pour chaque symbole trouvé, sa signature, ce qu’il appelle, qui l’appelle et son code, en une seule réponse. Capture réelle du panneau de Kimono RAG MCP 0.10.0.</figcaption>
         </figure>
       </div>
     </section>
@@ -378,7 +465,7 @@
           <li><h3>Ouvrez votre projet</h3><p>Accordez-lui votre confiance dans VS Code, puis lancez <strong>MCP: List Servers</strong>, démarrez <strong>Kimono</strong> et activez ses outils dans votre assistant.</p></li>
           <li><h3>Posez une vraie question</h3><p>Demandez où se trouve une fonctionnalité ou comment fonctionne une règle. Ouvrez <strong>Kimono: Open Management Panel</strong> pour suivre l'indexation et tester la recherche.</p></li>
         </ol>
-        <p class="note" id="kimono-release-install">0.9.9 est la version du serveur ; l’extension VS Code suit son propre cycle de publication. <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.9">Notes de version du serveur</a>.</p>
+        <p class="note" id="kimono-release-install">Le serveur et l’extension VS Code sont en version 0.10.0. Après la mise à jour, réindexez une fois votre projet. <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.10.0">Notes de version</a>.</p>
         <p class="note">VS Code 1.106 ou ultérieur et assistant compatible MCP. Hôtes disponibles : macOS Apple Silicon, Linux ARM64/x64 et Windows x64. En environnement distant, installez l'extension sur l'hôte du projet. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/vscode/README.fr.md">Guide d'installation détaillé</a>.</p>
       </div>
     </section>
