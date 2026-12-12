@@ -29,6 +29,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/harness.html"/>
   </url>
   <url>
+    <loc>https://www.ai-kido.fr/wysiwyp.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/wysiwyp.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/wysiwyp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/wysiwyp.html"/>
+  </url>
+  <url>
+    <loc>https://www.ai-kido.fr/fr/wysiwyp.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/wysiwyp.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/wysiwyp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/wysiwyp.html"/>
+  </url>
+  <url>
     <loc>https://www.ai-kido.fr/install.html</loc>
     <lastmod>2026-11-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/install.html"/>

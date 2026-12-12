@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "wysiwyp-triptych",
+  "type": "flow",
+  "title": { "en": "Three parts, one request", "fr": "Trois parties, une demande" },
+  "desc": {
+    "en": "The view tells the agent what you are looking at; the integrated LLM client and its MCP tools understand and decide; the action lands on the source that produces the view, and the view shows the result.",
+    "fr": "La vue dit à l'agent ce que vous regardez ; le client LLM intégré et ses outils MCP comprennent et décident ; l'action porte sur la source qui produit la vue, et la vue montre le résultat."
+  },
+  "actors": {
+    "ui": { "label": { "en": "UI view", "fr": "Vue IHM" }, "color": 1 },
+    "llm": { "label": { "en": "LLM client + MCP", "fr": "Client LLM + MCP" }, "color": 3 },
+    "src": { "label": { "en": "Source", "fr": "Source" }, "color": 2 }
+  },
+  "nodes": [
+    { "actor": "ui", "label": { "en": "You browse a view", "fr": "Vous parcourez une vue" }, "note": { "en": "rendered document, raw text, folder or graph pivot", "fr": "document rendu, texte brut, dossier ou pivot du graphe" } },
+    { "actor": "ui", "label": { "en": "The view sends its Focus", "fr": "La vue transmet son Focus" }, "note": { "en": "path, kind and view mode, checked again by the server", "fr": "chemin, type et mode de vue, revérifiés par le serveur" } },
+    { "actor": "llm", "label": { "en": "You talk about \"this page\"", "fr": "Vous parlez de « cette page »" }, "note": { "en": "the model knows what \"this\" designates", "fr": "le modèle sait ce que « ceci » désigne" } },
+    { "actor": "llm", "label": { "en": "The agent chooses its tool", "fr": "L'agent choisit son outil" }, "note": { "en": "an MCP tool, or a direct edit of the file", "fr": "un outil MCP, ou la modification directe du fichier" } },
+    { "actor": "src", "label": { "en": "The source changes", "fr": "La source change" }, "note": { "en": "the file that produces the view", "fr": "le fichier qui produit la vue" } },
+    { "actor": "ui", "accent": true, "label": { "en": "The view shows the change", "fr": "La vue montre le changement" }, "note": { "en": "drawn again from the same source", "fr": "redessinée à partir de la même source" } }
+  ]
+}

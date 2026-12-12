@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "wysiwyp-focus",
+  "type": "hub",
+  "title": { "en": "What the Focus carries", "fr": "Ce que porte le Focus" },
+  "desc": {
+    "en": "The Focus is the displayed page. It brings its path, its kind, its view mode, its text content when it is a text file, and the meaning of \"this\" in your request.",
+    "fr": "Le Focus est la page affichée. Il apporte son chemin, son type, son mode de vue, son contenu texte quand c'est un fichier texte, et le sens de « ceci » dans votre demande."
+  },
+  "center": { "label": { "en": "Focus", "fr": "Focus" }, "note": { "en": "the page you are looking at", "fr": "la page que vous regardez" } },
+  "nodes": [
+    { "label": { "en": "Path", "fr": "Chemin" }, "note": { "en": "relative to the project", "fr": "relatif au projet" } },
+    { "label": { "en": "Kind", "fr": "Type" }, "note": { "en": "folder, Markdown, text, other", "fr": "dossier, Markdown, texte, autre" } },
+    { "label": { "en": "View mode", "fr": "Mode de vue" }, "note": { "en": "rendered, source or raw", "fr": "rendu, source ou brut" } },
+    { "label": { "en": "Content", "fr": "Contenu" }, "note": { "en": "attached for a text file", "fr": "joint pour un fichier texte" } },
+    { "label": { "en": "\"This\"", "fr": "« Ceci »" }, "note": { "en": "means this page", "fr": "désigne cette page" } },
+    { "label": { "en": "No guessing", "fr": "Pas de devinette" }, "note": { "en": "a binary is never invented", "fr": "un binaire n'est jamais inventé" } }
+  ]
+}

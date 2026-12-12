@@ -1,0 +1,16 @@
+/* Page WYSIWYP : schémas côte à côte, Focus en deux colonnes, étapes numérotées, grille à deux cartes. */
+.wysiwyp-page .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.wysiwyp-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; margin-top: 1.6em; }
+.wysiwyp-figures .article-figure { margin: 0; }
+.wysiwyp-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 1.6em; }
+.wysiwyp-split h3 { margin-top: 0; }
+.wysiwyp-split .article-figure { margin: 0; }
+.wysiwyp-routes, .wysiwyp-conditions { margin-top: 1.6em; }
+.wysiwyp-routes + .table-wrap { margin-top: 2rem; }
+.wysiwyp-steps { margin: 1.6em 0 0; padding-left: 1.4rem; color: var(--muted); }
+.wysiwyp-steps li { margin: 12px 0; padding-left: .3rem; }
+.wysiwyp-steps strong { color: var(--fg); }
+@media (max-width: 900px) {
+  .wysiwyp-figures, .wysiwyp-split, .wysiwyp-page .grid.cols-2 { grid-template-columns: 1fr; }
+}
+.wysiwyp-practice { margin-top: 2rem; }

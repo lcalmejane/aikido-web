@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "wysiwyp-cycle",
+  "type": "cycle",
+  "animate": true,
+  "title": { "en": "The What You See Is What You Prompt loop", "fr": "La boucle What You See Is What You Prompt" },
+  "desc": {
+    "en": "A loop in four steps: you look at a view, the view is carried into the context as the Focus, you prompt in plain words, the agent acts on the source and the view is drawn again from it; then you look again.",
+    "fr": "Une boucle en quatre étapes : vous regardez une vue, la vue entre dans le contexte comme Focus, vous promptez en mots simples, l'agent agit sur la source et la vue est redessinée à partir d'elle ; puis vous regardez de nouveau."
+  },
+  "nodes": [
+    { "label": { "en": "See: a page, a document, a graph", "fr": "Voir : une page, un document, un graphe" } },
+    { "label": { "en": "Focus: the view enters the context", "fr": "Focus : la vue entre dans le contexte" } },
+    { "label": { "en": "Prompt: \"rewrite this\"", "fr": "Prompter : « réécris ceci »" } },
+    { "label": { "en": "Act on the source, redraw the view", "fr": "Agir sur la source, redessiner la vue" } }
+  ]
+}
