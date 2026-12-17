@@ -112,7 +112,7 @@
 
         <div class="stats">
           <div class="stat"><span class="num">23</span><span class="lbl">months of work, Jan 2025 → Dec 2026</span></div>
-          <div class="stat"><span class="num">13</span><span class="lbl">numbered versions, 1.2 to 1.6.1</span></div>
+          <div class="stat"><span class="num">15</span><span class="lbl">numbered versions, 1.2 to 1.6.3</span></div>
           <div class="stat"><span class="num">15</span><span class="lbl">technology stacks covered from the first repository</span></div>
           <div class="stat"><span class="num">MIT</span><span class="lbl">open license since the public release</span></div>
         </div>
@@ -120,7 +120,7 @@
         <div class="span-bar" role="img" aria-label="Three phases: design and experiments, first repository, numbered versions">
           <div class="s1"><strong>Design &amp; experiments</strong><span>Jan → May 2025</span></div>
           <div class="s2"><strong>First repository</strong><span>May → Nov 2025</span></div>
-          <div class="s3"><strong>Numbered versions 1.2 → 1.6.1</strong><span>Nov 2025 → Dec 2026</span></div>
+          <div class="s3"><strong>Numbered versions 1.2 → 1.6.3</strong><span>Nov 2025 → Dec 2026</span></div>
         </div>
       </div>
     </section>
@@ -303,11 +303,35 @@
 
         <ol class="timeline">
 
+          <li id="version-1-6-3" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-17">17 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 1.6.3</span>Launch a task from your workstation, get the result back</h3>
+              <p>With <a href="https://github.com/lcalmejane/aikido/releases/tag/1.6.3">version 1.6.3</a>, a task launched on a remote Core Agent starts from the workstation’s branch and uncommitted files, in its own space and never in the server’s shared copy. Its result comes back to be previewed, then pulled, without a commit. A parent card can integrate its sub-tasks’ results at the end or one by one, and <code>aikido task bulk</code> applies one action to several cards after a preview. <a href="news/aikido-1-6-3.html">Read the article</a>.</p>
+            </div>
+          </li>
+
+          <li id="kimono-0-11-0" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-17">17 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Kimono RAG MCP 0.11.0</span>A team shares every file the index reads</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0">Kimono RAG MCP 0.11.0</a>, collaboration, per-user overlays and remote sync carry every text file the index reads, in RAG projects too, instead of a fixed list of AI-KIDO extensions. The former global caps give way to the corpus limits, and a publication writes only the files that changed. <a href="news/kimono-011.html">Read the article</a>.</p>
+            </div>
+          </li>
+
           <li id="kimono-0-10-0" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-11">11 December 2026</time></p>
             <div class="tl-card">
               <h3><span class="badge tag">Kimono RAG MCP 0.10.0</span>Ask your code who calls what</h3>
               <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.10.0">Kimono RAG MCP 0.10.0</a>, a Tree-sitter code graph tells agents in one call who calls a function and which tests a change reaches. The project glossary becomes a small ontology, a new ranking puts the right code first more often, and many agents can search the same server at once without waiting on each other. <a href="news/kimono-010.html">Read the article</a>.</p>
+            </div>
+          </li>
+
+          <li id="version-1-6-2" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-11">11 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 1.6.2</span>Task branches integrated in the right order</h3>
+              <p>With <a href="https://github.com/lcalmejane/aikido/blob/1.6.3/CHANGELOG.md">version 1.6.2</a>, <code>/aikido-integrate</code> predicts conflicts between task branches without writing anything, then integrates each task by rebasing it onto its target, for a linear history. Conflicts are resolved block by block through choices the person confirms, and nothing is ever pushed. <code>aikido deps check</code> now also flags an image built on an older Debian or Ubuntu release. <a href="news/aikido-1-6-3.html">Read the article</a>.</p>
             </div>
           </li>
 

@@ -1,0 +1,199 @@
+{
+  "slug": "kimono-011",
+  "nature": "release",
+  "domains": [
+    "search",
+    "development"
+  ],
+  "date": "2026-12-17",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-kimono-011",
+  "layout": "classic",
+  "en": {
+    "title": "Kimono RAG MCP 0.11.0: a team shares every file the index reads",
+    "summary": "With Kimono RAG MCP 0.11.0, collaboration carries every text file the index reads, in RAG projects too, and your corpus limits replace the former fixed caps.",
+    "body": [
+      "<p>Inès and Marc look after a documentation site with their assistants: HTML pages, stylesheets and a few scripts. Their project uses Kimono RAG MCP in RAG mode, the default, on a server they share. Each of them would like an agent to edit pages in a private draft, then share the result with the other. Until version 0.10.0, Kimono could not help: collaboration was reserved for AI-KIDO knowledge bases, and even there an HTML page was refused.</p>",
+      {
+        "h2": "Every file the index reads can now be shared"
+      },
+      "<p>With {ref:1|Kimono RAG MCP 0.11.0}, collaboration, per-user drafts (overlays) and remote sync carry the same files as the index: every UTF-8 text file that the corpus configuration accepts, the RAG list included. HTML pages, stylesheets, Go or Rust sources now join Markdown, JSON and scripts.</p>",
+      "<p>To see the difference, we counted the files a collaboration can carry on this site’s own repository, with Kimono’s default RAG settings. The former AI-KIDO list matches 98 of them. The 0.11.0 rule matches 162, because the 57 HTML pages and the 7 stylesheets now count.</p>",
+      {
+        "diagram": "kimono-011-collab-bars",
+        "caption": "Files a collaboration can carry among the 384 Git-tracked files of this site’s repository, default RAG settings, Kimono RAG MCP 0.11.0, 17 December 2026."
+      },
+      "<p>Some files stay out on purpose: sensitive paths such as environment files and keys, Office and PDF originals, whose extracted text the index reads but whose binary is not shared, and any file that is not UTF-8 text.</p>",
+      {
+        "h2": "A private draft, then one publication"
+      },
+      "<p>Inès asks her agent to fix the navigation of twenty pages. Its edits go into her overlay, which only she sees; Marc keeps working on the shared copy he knows. When Inès is satisfied, she publishes, and Marc receives one revision. If he changed the same page in the meantime, the comparison shows a conflict, and the version to keep is chosen before anything is published.</p>",
+      "<p>A publication writes to the shared root only the files that changed. Remote Git sync of that root stays reserved for AI-KIDO projects, as the {ref:3|local RAG guide} explains.</p>",
+      {
+        "callout": "Collaboration now follows the index. If Kimono can search a text file of your project, your team can share its edits through Kimono too.",
+        "title": "Key point"
+      },
+      {
+        "h2": "No more fixed ceiling"
+      },
+      "<p>Until 0.10.0, a collaboration stopped at a fixed size, whatever the project. Those caps are gone: the corpus limits now bound collaboration as they bound the index, as listed in the {ref:2|changelog}.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Collaboration until 0.10.0",
+            "items": [
+              "2,000 files at most",
+              "256 KiB per file",
+              "8 MiB in total",
+              "512 KiB per publication request"
+            ]
+          },
+          "right": {
+            "title": "0.11.0, default RAG limits",
+            "items": [
+              "100,000 files",
+              "4 MiB per file",
+              "1 GiB for the corpus",
+              "A large change set sent in several steps, then published once"
+            ]
+          }
+        }
+      },
+      "<p>To keep large projects light, manifests reuse the cached hash of each unchanged file, and contents are read one file at a time. The {ref:4|usage guide} details how a large change set is sent in several steps, then published as one revision.</p>",
+      {
+        "h2": "Try it"
+      },
+      {
+        "code": "{\n  \"mode\": \"rag\",\n  \"maxFileBytes\": 4194304,\n  \"maxFiles\": 100000,\n  \"maxCorpusBytes\": 1073741824\n}",
+        "lang": "json",
+        "caption": "Corpus limits that also bound collaboration from 0.11.0 (default RAG values). The file is given to the server with <code>KIMONO_CONFIG_FILE</code>, <code>--config</code> or the VS Code setting <code>kimono.configFile</code>; restart the server after changing it."
+      },
+      {
+        "steps": [
+          "Update the Kimono RAG MCP server or VS Code extension to 0.11.0.",
+          "Keep the default RAG mode, or set the limits above to the size of your project.",
+          "Have an agent edit a few pages in a draft, then publish them for your team."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Release v0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Changelog — version 0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/CHANGELOG.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Local RAG guide — v0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/local-rag.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Usage guide — v0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/usage.en.md"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Kimono RAG MCP 0.11.0 : une équipe partage tous les fichiers que lit l’index",
+    "summary": "Avec Kimono RAG MCP 0.11.0, la collaboration transporte tous les fichiers texte que lit l’index, y compris dans les projets RAG, et les limites du corpus remplacent les anciens plafonds fixes.",
+    "body": [
+      "<p>Inès et Marc s’occupent d’un site de documentation avec leurs assistants : des pages HTML, des feuilles de style et quelques scripts. Leur projet utilise Kimono RAG MCP en mode RAG, le mode par défaut, sur un serveur qu’ils partagent. Chacun aimerait qu’un agent modifie des pages dans un brouillon privé, puis partage le résultat avec l’autre. Jusqu’à la version 0.10.0, Kimono ne pouvait pas les aider : la collaboration était réservée aux bases de connaissance AI-KIDO, et même là une page HTML était refusée.</p>",
+      {
+        "h2": "Tout fichier que lit l’index peut désormais être partagé"
+      },
+      "<p>Avec {ref:1|Kimono RAG MCP 0.11.0}, la collaboration, les brouillons personnels (surcouches) et la synchronisation distante transportent les mêmes fichiers que l’index : tout fichier texte UTF-8 qu’accepte la configuration du corpus, liste RAG comprise. Pages HTML, feuilles de style, sources Go ou Rust rejoignent désormais Markdown, JSON et scripts.</p>",
+      "<p>Pour mesurer la différence, nous avons compté les fichiers qu’une collaboration peut transporter sur le dépôt de ce site, avec les réglages RAG par défaut de Kimono. L’ancienne liste AI-KIDO en retient 98. La règle de la 0.11.0 en retient 162, car les 57 pages HTML et les 7 feuilles de style comptent désormais.</p>",
+      {
+        "diagram": "kimono-011-collab-bars",
+        "caption": "Fichiers qu’une collaboration peut transporter parmi les 384 fichiers suivis par Git du dépôt de ce site, réglages RAG par défaut, Kimono RAG MCP 0.11.0, 17 décembre 2026."
+      },
+      "<p>Certains fichiers restent à l’écart à dessein : les chemins sensibles comme les fichiers d’environnement et les clés, les originaux Office et PDF, dont l’index lit le texte extrait mais dont le binaire n’est pas partagé, et tout fichier qui n’est pas du texte UTF-8.</p>",
+      {
+        "h2": "Un brouillon privé, puis une seule publication"
+      },
+      "<p>Inès demande à son agent de corriger la navigation de vingt pages. Ses modifications vont dans sa surcouche, qu’elle seule voit ; Marc continue sur la copie partagée qu’il connaît. Quand Inès est satisfaite, elle publie, et Marc reçoit une seule révision. S’il a modifié la même page entre-temps, la comparaison montre un conflit, et la version à garder est choisie avant toute publication.</p>",
+      "<p>Une publication n’écrit dans la racine partagée que les fichiers modifiés. La synchronisation Git distante de cette racine reste réservée aux projets AI-KIDO, comme l’explique le {ref:3|guide du RAG local}.</p>",
+      {
+        "callout": "La collaboration suit désormais l’index. Si Kimono peut chercher dans un fichier texte de votre projet, votre équipe peut aussi en partager les modifications par Kimono.",
+        "title": "À retenir"
+      },
+      {
+        "h2": "Plus de plafond fixe"
+      },
+      "<p>Jusqu’à la 0.10.0, une collaboration s’arrêtait à une taille fixe, quel que soit le projet. Ces plafonds disparaissent : les limites du corpus bornent désormais la collaboration comme elles bornent l’index, comme l’indique le {ref:2|journal des modifications}.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Collaboration jusqu’à la 0.10.0",
+            "items": [
+              "2 000 fichiers au plus",
+              "256 Kio par fichier",
+              "8 Mio au total",
+              "512 Kio par requête de publication"
+            ]
+          },
+          "right": {
+            "title": "0.11.0, limites RAG par défaut",
+            "items": [
+              "100 000 fichiers",
+              "4 Mio par fichier",
+              "1 Gio pour le corpus",
+              "Un grand lot de changements envoyé en plusieurs fois, puis publié une seule fois"
+            ]
+          }
+        }
+      },
+      "<p>Pour que les grands projets restent légers, les manifestes réutilisent l’empreinte en cache de chaque fichier inchangé, et les contenus sont lus un fichier à la fois. Le {ref:4|guide d’utilisation} détaille comment un grand lot de changements s’envoie en plusieurs fois, puis se publie en une seule révision.</p>",
+      {
+        "h2": "Essayer"
+      },
+      {
+        "code": "{\n  \"mode\": \"rag\",\n  \"maxFileBytes\": 4194304,\n  \"maxFiles\": 100000,\n  \"maxCorpusBytes\": 1073741824\n}",
+        "lang": "json",
+        "caption": "Limites du corpus qui bornent aussi la collaboration depuis la 0.11.0 (valeurs RAG par défaut). Le fichier se donne au serveur par <code>KIMONO_CONFIG_FILE</code>, <code>--config</code> ou le réglage VS Code <code>kimono.configFile</code> ; redémarrez le serveur après l’avoir modifié."
+      },
+      {
+        "steps": [
+          "Mettez à jour le serveur ou l’extension VS Code Kimono RAG MCP en 0.11.0.",
+          "Gardez le mode RAG par défaut, ou ajustez les limites ci-dessus à la taille de votre projet.",
+          "Faites modifier quelques pages par un agent dans un brouillon, puis publiez-les pour votre équipe."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Version v0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Journal des modifications — version 0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/CHANGELOG.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Guide du RAG local — v0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/local-rag.fr.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Guide d’utilisation — v0.11.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/usage.fr.md"
+          }
+        ]
+      }
+    ]
+  }
+}

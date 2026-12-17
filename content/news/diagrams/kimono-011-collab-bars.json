@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-011-collab-bars",
+  "type": "bars",
+  "title": {
+    "en": "Files a collaboration can carry on this site’s repository",
+    "fr": "Fichiers qu’une collaboration peut transporter sur le dépôt de ce site"
+  },
+  "desc": {
+    "en": "Horizontal bars compare, on the 384 Git-tracked files of this site’s repository and with Kimono’s default RAG settings: 98 files match the AI-KIDO list that collaboration used until 0.10.0, 162 match the 0.11.0 rule, because the 57 HTML pages and 7 stylesheets now count.",
+    "fr": "Des barres horizontales comparent, sur les 384 fichiers suivis par Git du dépôt de ce site et avec les réglages RAG par défaut de Kimono : 98 fichiers correspondent à la liste AI-KIDO qu’utilisait la collaboration jusqu’à la 0.10.0, 162 à la règle de la 0.11.0, car les 57 pages HTML et les 7 feuilles de style comptent désormais."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Former AI-KIDO list (until 0.10.0)",
+        "fr": "Ancienne liste AI-KIDO (jusqu’à la 0.10.0)"
+      },
+      "value": 98,
+      "note": {
+        "en": "AI-KIDO extensions only: Markdown, JSON, scripts",
+        "fr": "extensions AI-KIDO seulement : Markdown, JSON, scripts"
+      }
+    },
+    {
+      "label": {
+        "en": "0.11.0 rule, RAG mode",
+        "fr": "Règle de la 0.11.0, mode RAG"
+      },
+      "value": 162,
+      "note": {
+        "en": "every text file the index reads, HTML and CSS included",
+        "fr": "tous les fichiers texte que lit l’index, HTML et CSS compris"
+      }
+    }
+  ]
+}

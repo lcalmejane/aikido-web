@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "v163-workstation-flow",
+  "type": "flow",
+  "animate": true,
+  "title": {
+    "en": "From your workstation to the task, and back",
+    "fr": "De votre poste à la tâche, et retour"
+  },
+  "desc": {
+    "en": "Five steps, each with who acts: you launch the task and only the files that differ from the server leave your workstation; the Core Agent places them in the task’s own space, never in its shared copy; the agent works there, on the server or on your workstation; the Core Agent prepares a bundle of the files the task changed; you preview it, then pull it, without a commit.",
+    "fr": "Cinq étapes, chacune avec qui agit : vous lancez la tâche et seuls les fichiers qui diffèrent du serveur quittent votre poste ; le Core Agent les place dans l’espace propre à la tâche, jamais dans sa copie partagée ; l’agent y travaille, sur le serveur ou sur votre poste ; le Core Agent prépare un lot des fichiers modifiés par la tâche ; vous le prévisualisez, puis le récupérez, sans commit."
+  },
+  "nodes": [
+    {
+      "actor": "you",
+      "label": { "en": "Launch from your branch and uncommitted files", "fr": "Lancer depuis votre branche et vos fichiers non commités" },
+      "note": { "en": "only the differing files leave, in parts", "fr": "seuls les fichiers différents partent, par morceaux" }
+    },
+    {
+      "actor": "core",
+      "label": { "en": "Place them in the task’s own space", "fr": "Les placer dans l’espace propre à la tâche" },
+      "note": { "en": "never in the server’s shared copy", "fr": "jamais dans la copie partagée du serveur" }
+    },
+    {
+      "actor": "agent",
+      "label": { "en": "Do the work in that space", "fr": "Faire le travail dans cet espace" },
+      "note": { "en": "on the server or on your workstation", "fr": "sur le serveur ou sur votre poste" }
+    },
+    {
+      "actor": "core",
+      "label": { "en": "Bundle the files the task changed", "fr": "Réunir les fichiers modifiés par la tâche" },
+      "note": { "en": "added, modified or deleted", "fr": "ajoutés, modifiés ou supprimés" }
+    },
+    {
+      "actor": "you",
+      "label": { "en": "Preview, then pull the result", "fr": "Prévisualiser, puis récupérer le résultat" },
+      "note": { "en": "all or nothing, no commit, no push", "fr": "tout ou rien, sans commit ni push" }
+    }
+  ],
+  "actors": {
+    "you": { "label": { "en": "You", "fr": "Vous" }, "color": 1 },
+    "core": { "label": { "en": "Core Agent", "fr": "Core Agent" }, "color": 2 },
+    "agent": { "label": { "en": "Agent", "fr": "Agent" }, "color": 3 }
+  }
+}

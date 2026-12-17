@@ -112,7 +112,7 @@
 
         <div class="stats">
           <div class="stat"><span class="num">23</span><span class="lbl">mois de travail, janv. 2025 → déc. 2026</span></div>
-          <div class="stat"><span class="num">13</span><span class="lbl">versions numérotées, de la 1.2 à la 1.6.1</span></div>
+          <div class="stat"><span class="num">15</span><span class="lbl">versions numérotées, de la 1.2 à la 1.6.3</span></div>
           <div class="stat"><span class="num">15</span><span class="lbl">stacks technologiques couvertes dès le premier dépôt</span></div>
           <div class="stat"><span class="num">MIT</span><span class="lbl">licence ouverte depuis la version publique</span></div>
         </div>
@@ -120,7 +120,7 @@
         <div class="span-bar" role="img" aria-label="Trois phases : conception et expérimentations, premier dépôt, versions numérotées">
           <div class="s1"><strong>Conception &amp; expérimentations</strong><span>Janv. → mai 2025</span></div>
           <div class="s2"><strong>Premier dépôt</strong><span>Mai → nov. 2025</span></div>
-          <div class="s3"><strong>Versions numérotées 1.2 → 1.6.1</strong><span>Nov. 2025 → déc. 2026</span></div>
+          <div class="s3"><strong>Versions numérotées 1.2 → 1.6.3</strong><span>Nov. 2025 → déc. 2026</span></div>
         </div>
       </div>
     </section>
@@ -303,11 +303,35 @@
 
         <ol class="timeline">
 
+          <li id="version-1-6-3" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 1.6.3</span>Lancer une tâche depuis son poste, récupérer le résultat</h3>
+              <p>Avec la <a href="https://github.com/lcalmejane/aikido/releases/tag/1.6.3">version 1.6.3</a>, une tâche lancée sur un Core Agent distant part de la branche et des fichiers non commités du poste, dans son propre espace et jamais dans la copie partagée du serveur. Son résultat revient pour être prévisualisé, puis récupéré, sans commit. Une carte parente peut intégrer les résultats de ses sous-tâches à la fin ou un par un, et <code>aikido task bulk</code> applique une action à plusieurs cartes après un aperçu. <a href="news/aikido-1-6-3.html">Lire l’article</a>.</p>
+            </div>
+          </li>
+
+          <li id="kimono-0-11-0" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Kimono RAG MCP 0.11.0</span>Une équipe partage tous les fichiers que lit l’index</h3>
+              <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0">Kimono RAG MCP 0.11.0</a>, la collaboration, les surcouches personnelles et la synchronisation distante transportent tous les fichiers texte que lit l’index, y compris dans les projets RAG, au lieu d’une liste fixe d’extensions AI-KIDO. Les anciens plafonds globaux laissent place aux limites du corpus, et une publication n’écrit que les fichiers modifiés. <a href="news/kimono-011.html">Lire l’article</a>.</p>
+            </div>
+          </li>
+
           <li id="kimono-0-10-0" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-11">11 décembre 2026</time></p>
             <div class="tl-card">
               <h3><span class="badge tag">Kimono RAG MCP 0.10.0</span>Demandez à votre code qui appelle quoi</h3>
               <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.10.0">Kimono RAG MCP 0.10.0</a>, un graphe du code construit avec Tree-sitter dit aux agents, en un appel, qui appelle une fonction et quels tests une modification atteint. Le glossaire du projet devient une petite ontologie, un nouveau classement place plus souvent le bon code en premier, et plusieurs agents peuvent chercher en même temps sur le même serveur sans s’attendre. <a href="news/kimono-010.html">Lire l’article</a>.</p>
+            </div>
+          </li>
+
+          <li id="version-1-6-2" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-11">11 décembre 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 1.6.2</span>Des branches de tâches intégrées dans le bon ordre</h3>
+              <p>Avec la <a href="https://github.com/lcalmejane/aikido/blob/1.6.3/CHANGELOG.md">version 1.6.2</a>, <code>/aikido-integrate</code> prévoit les conflits entre branches de tâches sans rien écrire, puis intègre chaque tâche en la rebasant sur sa cible, pour un historique linéaire. Les conflits se règlent bloc par bloc, par des choix que la personne confirme, et rien n’est jamais poussé. <code>aikido deps check</code> signale aussi une image bâtie sur une version plus ancienne de Debian ou d’Ubuntu. <a href="news/aikido-1-6-3.html">Lire l’article</a>.</p>
             </div>
           </li>
 

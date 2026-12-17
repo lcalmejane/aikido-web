@@ -330,6 +330,36 @@
         "en": "Search test “who calls rerankStage” in hybrid mode with the pack option: one answer gives the rerankStage function with its signature, what it calls, who calls it and its code",
         "fr": "Test de recherche « who calls rerankStage » en mode hybride avec l’option pack : une seule réponse donne la fonction rerankStage avec sa signature, ce qu’elle appelle, qui l’appelle et son code"
       }
+    },
+    "hero-aikido-1-6-3": {
+      "src": "assets/images/news/aikido-1-6-3.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a white karate gi, sets a golden box full of paper scrolls on a low wooden table, beside a wooden shelf whose separate alcoves each hold a small helper robot at work on its own papers, while another helper hands a glowing golden box back toward Kido",
+        "fr": "Kido, le petit robot en kimono blanc, pose une boîte dorée pleine de rouleaux de papier sur une table basse en bois, à côté d’une étagère dont chaque niche séparée abrite un petit robot assistant occupé à ses propres papiers, tandis qu’un autre assistant tend une boîte dorée lumineuse vers Kido"
+      }
+    },
+    "hero-kimono-011": {
+      "src": "assets/images/news/kimono-shared-files.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a white karate gi, stands in a bright dojo in front of a tall open bookcase full of scrolls, notebooks and loose sheets of every kind, while glowing golden threads carry documents from the shelves to two small helper robots kneeling at two separate low desks",
+        "fr": "Kido, le petit robot en kimono blanc, se tient dans un dojo lumineux devant une grande bibliothèque ouverte remplie de rouleaux, de cahiers et de feuilles de toutes sortes, tandis que des fils dorés lumineux portent les documents des étagères vers deux petits robots assistants agenouillés à deux bureaux bas séparés"
+      }
+    },
+    "tatami-163-workstation": {
+      "src": {
+        "en": "assets/images/tatami-163-workstation-en.png",
+        "fr": "assets/images/tatami-163-workstation-fr.png"
+      },
+      "width": 1120,
+      "height": 549,
+      "alt": {
+        "en": "Tatami Core Agent panel, development preview with demonstration data, connected to a remote Core Agent: a task waiting for review is open, and its On this workstation section explains how to retrieve the result: download the bundle, then run aikido task result pull --file in the workstation project, previewed first and written without a commit",
+        "fr": "Panneau Tatami Core Agent, aperçu de développement avec des données de démonstration, relié à un Core Agent distant : une tâche à relire est ouverte, et sa section Sur ce poste explique comment récupérer le résultat : télécharger le lot, puis lancer aikido task result pull --file dans le projet du poste, avec un aperçu d’abord et une écriture sans commit"
+      }
     }
   }
 }

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kimono RAG MCP 0.11.0 : une équipe partage tous les fichiers que lit l’index – AI-KIDO</title>
+  <meta name="description" content="Avec Kimono RAG MCP 0.11.0, la collaboration transporte tous les fichiers texte que lit l’index, y compris dans les projets RAG, et les limites du corpus remplacent les anciens plafonds fixes.">
+  <meta property="og:title" content="Kimono RAG MCP 0.11.0 : une équipe partage tous les fichiers que lit l’index – AI-KIDO">
+  <meta property="og:description" content="Avec Kimono RAG MCP 0.11.0, la collaboration transporte tous les fichiers texte que lit l’index, y compris dans les projets RAG, et les limites du corpus remplacent les anciens plafonds fixes.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:alt" content="Kido, le petit robot en kimono blanc, se tient dans un dojo lumineux devant une grande bibliothèque ouverte remplie de rouleaux, de cahiers et de feuilles de toutes sortes, tandis que des fils dorés lumineux portent les documents des étagères vers deux petits robots assistants agenouillés à deux bureaux bas séparés">
+  <meta property="og:url" content="https://www.ai-kido.fr/fr/news/kimono-011.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/fr/news/kimono-011.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/kimono-011.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/kimono-011.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/kimono-011.html">
+  <link rel="icon" href="../../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css?v=10">
+  <link rel="stylesheet" href="../../assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="../../assets/css/news-layouts.css?v=5">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kimono RAG MCP 0.11.0 : une équipe partage tous les fichiers que lit l’index","description":"Avec Kimono RAG MCP 0.11.0, la collaboration transporte tous les fichiers texte que lit l’index, y compris dans les projets RAG, et les limites du corpus remplacent les anciens plafonds fixes.","datePublished":"2026-12-17","inLanguage":"fr","mainEntityOfPage":"https://www.ai-kido.fr/fr/news/kimono-011.html","image":"https://www.ai-kido.fr/assets/images/news/kimono-shared-files.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <details class="nav-group">
+          <summary>Méthode <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Accueil</a>
+            <a href="../harness.html">Création de harnais</a>
+            <a href="../wysiwyp.html">WYSIWYP</a>
+            <a href="../history.html">Historique</a>
+          </div>
+        </details>
+        <a href="../install.html">Installer</a>
+        <a href="../news.html" aria-current="page">Actualités</a>
+        <details class="nav-group">
+          <summary>Outils <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Langue">
+          <a href="../../news/kimono-011.html" hreflang="en" lang="en">EN</a>
+          <a class="active" href="kimono-011.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre" title="Passer au thème sombre"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-classic hero-wide w-narrow acc-terra lead-serif h2-plain title-normal meta-inline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← Toutes les actualités</a></p>
+        <header class="article-head">
+          <p class="news-meta"><span class="tag">Version</span><time datetime="2026-12-17">17 décembre 2026</time></p>
+          <h1>Kimono RAG MCP 0.11.0 : une équipe partage tous les fichiers que lit l’index</h1>
+          <p class="lead">Avec Kimono RAG MCP 0.11.0, la collaboration transporte tous les fichiers texte que lit l’index, y compris dans les projets RAG, et les limites du corpus remplacent les anciens plafonds fixes.</p>
+        </header>
+        <img class="article-hero" src="../../assets/images/news/kimono-shared-files.webp" alt="Kido, le petit robot en kimono blanc, se tient dans un dojo lumineux devant une grande bibliothèque ouverte remplie de rouleaux, de cahiers et de feuilles de toutes sortes, tandis que des fils dorés lumineux portent les documents des étagères vers deux petits robots assistants agenouillés à deux bureaux bas séparés" width="960" height="576" decoding="async">
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>Dans cet article</summary><nav class="article-toc" aria-label="Dans cet article"><strong>Dans cet article</strong><ol><li><a href="#tout-fichier-que-lit-l-index-peut-desormais-etre-partage">Tout fichier que lit l’index peut désormais être partagé</a></li><li><a href="#un-brouillon-prive-puis-une-seule-publication">Un brouillon privé, puis une seule publication</a></li><li><a href="#plus-de-plafond-fixe">Plus de plafond fixe</a></li><li><a href="#essayer">Essayer</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Essayer AI-KIDO</summary><aside class="article-cta" aria-label="Essayer AI-KIDO"><strong>Essayer AI-KIDO</strong><p>Installez la Memory Bank en une commande et laissez votre assistant la lire.</p><a class="cta-btn" href="../install.html">Installer</a></aside></details>
+        </div>
+          <nav class="article-toc" aria-label="Dans cet article"><strong>Dans cet article</strong><ol><li><a href="#tout-fichier-que-lit-l-index-peut-desormais-etre-partage">Tout fichier que lit l’index peut désormais être partagé</a></li><li><a href="#un-brouillon-prive-puis-une-seule-publication">Un brouillon privé, puis une seule publication</a></li><li><a href="#plus-de-plafond-fixe">Plus de plafond fixe</a></li><li><a href="#essayer">Essayer</a></li></ol></nav><aside class="article-cta" aria-label="Essayer AI-KIDO"><strong>Essayer AI-KIDO</strong><p>Installez la Memory Bank en une commande et laissez votre assistant la lire.</p><a class="cta-btn" href="../install.html">Installer</a></aside>
+          <div class="article-body">
+          <p>Inès et Marc s’occupent d’un site de documentation avec leurs assistants : des pages HTML, des feuilles de style et quelques scripts. Leur projet utilise Kimono RAG MCP en mode RAG, le mode par défaut, sur un serveur qu’ils partagent. Chacun aimerait qu’un agent modifie des pages dans un brouillon privé, puis partage le résultat avec l’autre. Jusqu’à la version 0.10.0, Kimono ne pouvait pas les aider : la collaboration était réservée aux bases de connaissance AI-KIDO, et même là une page HTML était refusée.</p>
+        <h2 id="tout-fichier-que-lit-l-index-peut-desormais-etre-partage">Tout fichier que lit l’index peut désormais être partagé</h2>
+        <p>Avec <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0" title="Kimono RAG MCP — Version v0.11.0" rel="noopener noreferrer" target="_blank">Kimono RAG MCP 0.11.0</a>, la collaboration, les brouillons personnels (surcouches) et la synchronisation distante transportent les mêmes fichiers que l’index : tout fichier texte UTF-8 qu’accepte la configuration du corpus, liste RAG comprise. Pages HTML, feuilles de style, sources Go ou Rust rejoignent désormais Markdown, JSON et scripts.</p>
+        <p>Pour mesurer la différence, nous avons compté les fichiers qu’une collaboration peut transporter sur le dépôt de ce site, avec les réglages RAG par défaut de Kimono. L’ancienne liste AI-KIDO en retient 98. La règle de la 0.11.0 en retient 162, car les 57 pages HTML et les 7 feuilles de style comptent désormais.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 190" role="img" aria-label="Des barres horizontales comparent, sur les 384 fichiers suivis par Git du dépôt de ce site et avec les réglages RAG par défaut de Kimono : 98 fichiers correspondent à la liste AI-KIDO qu’utilisait la collaboration jusqu’à la 0.10.0, 162 à la règle de la 0.11.0, car les 57 pages HTML et les 7 feuilles de style comptent désormais." focusable="false"><title>Fichiers qu’une collaboration peut transporter sur le dépôt de ce site</title><text class="dg-t" x="16" y="26">Ancienne liste AI-KIDO (jusqu’à la 0.10.0)</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="139" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">98</text></g><text class="dg-s" x="16" y="70">extensions AI-KIDO seulement : Markdown, JSON,</text><text class="dg-s" x="16" y="85">scripts</text><text class="dg-t" x="16" y="113">Règle de la 0.11.0, mode RAG</text><g class="dg-node" style="--i:1"><rect class="dg-track" x="16" y="122" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="122" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="137">162</text></g><text class="dg-s" x="16" y="157">tous les fichiers texte que lit l’index, HTML et CSS</text><text class="dg-s" x="16" y="172">compris</text></svg>
+          <figcaption>Fichiers qu’une collaboration peut transporter parmi les 384 fichiers suivis par Git du dépôt de ce site, réglages RAG par défaut, Kimono RAG MCP 0.11.0, 17 décembre 2026.</figcaption>
+        </figure>
+        <p>Certains fichiers restent à l’écart à dessein : les chemins sensibles comme les fichiers d’environnement et les clés, les originaux Office et PDF, dont l’index lit le texte extrait mais dont le binaire n’est pas partagé, et tout fichier qui n’est pas du texte UTF-8.</p>
+        <h2 id="un-brouillon-prive-puis-une-seule-publication">Un brouillon privé, puis une seule publication</h2>
+        <p>Inès demande à son agent de corriger la navigation de vingt pages. Ses modifications vont dans sa surcouche, qu’elle seule voit ; Marc continue sur la copie partagée qu’il connaît. Quand Inès est satisfaite, elle publie, et Marc reçoit une seule révision. S’il a modifié la même page entre-temps, la comparaison montre un conflit, et la version à garder est choisie avant toute publication.</p>
+        <p>Une publication n’écrit dans la racine partagée que les fichiers modifiés. La synchronisation Git distante de cette racine reste réservée aux projets AI-KIDO, comme l’explique le <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/local-rag.fr.md" title="Kimono RAG MCP — Guide du RAG local — v0.11.0" rel="noopener noreferrer" target="_blank">guide du RAG local</a>.</p>
+        <aside class="callout"><strong class="callout-title">À retenir</strong><p>La collaboration suit désormais l’index. Si Kimono peut chercher dans un fichier texte de votre projet, votre équipe peut aussi en partager les modifications par Kimono.</p></aside>
+        <h2 id="plus-de-plafond-fixe">Plus de plafond fixe</h2>
+        <p>Jusqu’à la 0.10.0, une collaboration s’arrêtait à une taille fixe, quel que soit le projet. Ces plafonds disparaissent : les limites du corpus bornent désormais la collaboration comme elles bornent l’index, comme l’indique le <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/CHANGELOG.md" title="Kimono RAG MCP — Journal des modifications — version 0.11.0" rel="noopener noreferrer" target="_blank">journal des modifications</a>.</p>
+        <div class="compare"><div class="compare-col compare-before"><h3>Collaboration jusqu’à la 0.10.0</h3><ul><li>2 000 fichiers au plus</li><li>256 Kio par fichier</li><li>8 Mio au total</li><li>512 Kio par requête de publication</li></ul></div><div class="compare-col compare-after"><h3>0.11.0, limites RAG par défaut</h3><ul><li>100 000 fichiers</li><li>4 Mio par fichier</li><li>1 Gio pour le corpus</li><li>Un grand lot de changements envoyé en plusieurs fois, puis publié une seule fois</li></ul></div></div>
+        <p>Pour que les grands projets restent légers, les manifestes réutilisent l’empreinte en cache de chaque fichier inchangé, et les contenus sont lus un fichier à la fois. Le <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/usage.fr.md" title="Kimono RAG MCP — Guide d’utilisation — v0.11.0" rel="noopener noreferrer" target="_blank">guide d’utilisation</a> détaille comment un grand lot de changements s’envoie en plusieurs fois, puis se publie en une seule révision.</p>
+        <h2 id="essayer">Essayer</h2>
+        <figure class="code-block">
+          <div class="code-lang">json</div>
+          <pre tabindex="0"><code class="language-json">{
+  &quot;mode&quot;: &quot;rag&quot;,
+  &quot;maxFileBytes&quot;: 4194304,
+  &quot;maxFiles&quot;: 100000,
+  &quot;maxCorpusBytes&quot;: 1073741824
+}</code></pre>
+          <figcaption>Limites du corpus qui bornent aussi la collaboration depuis la 0.11.0 (valeurs RAG par défaut). Le fichier se donne au serveur par <code>KIMONO_CONFIG_FILE</code>, <code>--config</code> ou le réglage VS Code <code>kimono.configFile</code> ; redémarrez le serveur après l’avoir modifié.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>Mettez à jour le serveur ou l’extension VS Code Kimono RAG MCP en 0.11.0.</li>
+          <li>Gardez le mode RAG par défaut, ou ajustez les limites ci-dessus à la taille de votre projet.</li>
+          <li>Faites modifier quelques pages par un agent dans un brouillon, puis publiez-les pour votre équipe.</li>
+        </ol>
+        <ol class="references" aria-label="Références">
+          <li id="ref-1"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0" rel="noopener noreferrer" target="_blank">Version v0.11.0</a></li>
+          <li id="ref-2"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Journal des modifications — version 0.11.0</a></li>
+          <li id="ref-3"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/local-rag.fr.md" rel="noopener noreferrer" target="_blank">Guide du RAG local — v0.11.0</a></li>
+          <li id="ref-4"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/usage.fr.md" rel="noopener noreferrer" target="_blank">Guide d’utilisation — v0.11.0</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="Actualités">
+          <a class="newer" href="aikido-1-6-3.html" rel="next">← Plus récent : AI-KIDO 1.6.3 : lancer une tâche depuis son poste, récupérer le résultat</a>
+          <a class="older" href="kimono-010.html" rel="prev">Plus ancien : Kimono RAG MCP 0.10.0 : demandez à votre code qui appelle quoi →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Une mémoire pour l’IA. Une méthode pour votre équipe.</p>
+          <p>Structurez les connaissances, partagez les règles et construisez les harnais adaptés à vos projets.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigation de pied de page">
+          <div class="footer-group">
+            <h2>La méthode</h2>
+            <ul>
+              <li><a href=".././">Découvrir AI-KIDO</a></li>
+              <li><a href="../harness.html">Créer un harnais</a></li>
+              <li><a href="../wysiwyp.html">WYSIWYP</a></li>
+              <li><a href="../history.html">L’histoire</a></li>
+              <li><a href="../news.html">Actualités</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Les outils</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Ressources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Mesures Kimono RAG MCP</a></li>
+              <li><a href="../technical-friends.html">Sites amis techniques</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Méthode sous licence MIT</a>
+        <nav class="footer-languages" aria-label="Langue">
+          <a href="../../news/kimono-011.html" hreflang="en" lang="en">English</a>
+          <a href="kimono-011.html" hreflang="fr" lang="fr" aria-current="page">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Propulsé par la méthode AI-KIDO · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

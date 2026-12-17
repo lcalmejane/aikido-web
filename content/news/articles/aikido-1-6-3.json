@@ -1,0 +1,283 @@
+{
+  "slug": "aikido-1-6-3",
+  "nature": "release",
+  "domains": [
+    "orchestration",
+    "development"
+  ],
+  "date": "2026-12-17",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-aikido-1-6-3",
+  "layout": "magazine",
+  "en": {
+    "title": "AI-KIDO 1.6.3: launch a task from your workstation, get the result back",
+    "summary": "With AI-KIDO 1.6.3, a remote task starts from your branch and uncommitted files in its own space, and its result comes back to preview and pull. Version 1.6.2 integrates task branches in the right order.",
+    "body": [
+      "<p>Hugo is improving the document views of his team’s project. His branch holds two commits, plus three uncommitted files, one of them brand new. He wants an agent to finish the job on the team’s Tatami Core Agent while he moves on. Until now, a task launched there started from the server’s copy of the project: neither his branch nor his uncommitted files were in it.</p>",
+      {
+        "h2": "The task starts where you are"
+      },
+      "<p>With {ref:1|version 1.6.3}, Hugo launches the task from his workstation project, in VS Code or on the command line. AI-KIDO compares his workstation with the server and sends only the files that differ: his branch, his uncommitted changes and his untracked files. They travel in parts, each under the Core Agent’s request limit, whatever the size of the project.</p>",
+      {
+        "code": "aikido task launch --title \"Group the document views\" --prompt-file request.md",
+        "lang": "bash",
+        "caption": "Run in the workstation project, with a Core Agent configured. Add <code>--no-seed</code> to start from the server’s copy instead."
+      },
+      {
+        "h2": "Its own space, and nobody else’s"
+      },
+      "<p>These files go into the task’s own space, never into the server’s shared copy. Sarah’s task, launched an hour earlier from another branch, keeps working on its own assumptions. And nothing Hugo has not committed reaches the server outside a task.</p>",
+      {
+        "callout": "A task carries its starting point with it. Two tasks launched from two workstations can rely on two different branches at the same time, without disturbing each other.",
+        "title": "Key point"
+      },
+      "<p>The agent then works in that space. It can run on the server or on Hugo’s workstation, with the server’s Kimono RAG MCP, the workstation’s, or none: these combinations were tested in real conditions on 15 and 16 December 2026, before the release.</p>",
+      {
+        "diagram": "v163-workstation-flow",
+        "caption": "The journey of a task launched from a workstation on a remote Core Agent, and of its result."
+      },
+      {
+        "h2": "The result comes back to the workstation"
+      },
+      "<p>When the task is ready for review, its card shows an <em>On this workstation</em> section. Hugo downloads the bundle from the panel, or asks for it on the command line: first a preview that lists each file added, modified or deleted, then the pull itself.</p>",
+      {
+        "figure": "tatami-163-workstation",
+        "width": 1120,
+        "height": 787,
+        "caption": "A task to review in the Tatami Core Agent panel, connected to a remote Core Agent: the On this workstation section explains how to retrieve the result. Development preview with demonstration data."
+      },
+      {
+        "code": "aikido task result show <task id>\naikido task result pull <task id>\naikido task result pull <task id> --digest <digest>",
+        "lang": "bash",
+        "caption": "<code>show</code> lists the files; <code>pull</code> without <code>--digest</code> previews and gives the digest; only the last command writes. Commands from the {ref:3|Task Store documentation}."
+      },
+      "<p>The pull is all or nothing. If Hugo has changed one of those files since the task started, it is a conflict and nothing is written. AI-KIDO never commits, pushes or fetches for him: he reads the changes in his editor, then commits them himself.</p>",
+      {
+        "h2": "Several tasks, integrated in the right order"
+      },
+      "<p>At the end of the day, three task branches wait for the same target branch. Since {ref:2|version 1.6.2}, Hugo types <code>/aikido-integrate</code> in his assistant. Before writing anything, it predicts which tasks merge cleanly, which conflict, and which touch his own uncommitted changes. Then it proposes an order: the tasks that overlap nothing come first.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Before you confirm",
+            "items": [
+              "Predict each task’s conflicts",
+              "Propose an integration order",
+              "Flag what touches your own changes"
+            ]
+          },
+          "right": {
+            "title": "After you confirm",
+            "items": [
+              "Rebase the task in its own worktree",
+              "Move the target branch forward",
+              "Rebase the other waiting tasks"
+            ]
+          }
+        }
+      },
+      "<p>For each task, the {ref:4|integration skill} rebases the task in its own worktree, then moves the target branch forward. The history stays linear, with one commit per task if Hugo asks for <code>--squash</code>. The other waiting tasks are then rebased onto the new target so they stay ready; one that would conflict is left as it was and reported.</p>",
+      "<p>When a conflict appears, Hugo sees each conflicting block in three versions: the target’s, the common base and the task’s. The {ref:5|command} proposes one choice per block, and nothing is written before he confirms. Nothing is ever pushed.</p>",
+      {
+        "h2": "Also in 1.6.2 and 1.6.3"
+      },
+      {
+        "cards": [
+          {
+            "title": "Sub-tasks integrated at the right moment",
+            "text": "A parent card sets <code>subtaskIntegration</code>: its sub-tasks’ results are integrated at the end, once the parent is accepted (the default), or each one as soon as it is accepted."
+          },
+          {
+            "title": "One action, several cards",
+            "text": "<code>aikido task bulk</code> applies launch, accept, pause, interrupt, cancel, archive, restore, delete or priority to several Core Agent cards. The first call is a preview; only its digest confirms it."
+          },
+          {
+            "title": "Base images kept current",
+            "text": "<code>aikido deps check</code> now reports an image tag on an older Debian or Ubuntu release, such as <code>26-bookworm-slim</code> when <code>26-trixie-slim</code> exists, as a minor gap."
+          }
+        ]
+      },
+      {
+        "h2": "Try it"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.3 update\nnpx @aikido-method/cli@1.6.3 update --yes",
+        "lang": "bash",
+        "caption": "The first command only shows what will change; the second applies the changes."
+      },
+      {
+        "steps": [
+          "Commit your project, run the first command and read what it plans to do.",
+          "Run the second one. It stops if a file you changed needs your decision.",
+          "With a Core Agent configured, launch a task from a branch with uncommitted changes, then preview its result with <code>aikido task result show</code>."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Release 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/releases/tag/1.6.3"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Changelog — 1.6.3 and 1.6.2",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/CHANGELOG.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Task Store CLI — 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/distribution/npm/docs/task-store.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Integration system skill — 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/.aikido/hard_points/system/integration/SKILL.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "/aikido-integrate command — 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/.aikido/hard_points/commands/aikido-integrate.md"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "AI-KIDO 1.6.3 : lancer une tâche depuis son poste, récupérer le résultat",
+    "summary": "Avec AI-KIDO 1.6.3, une tâche distante part de votre branche et de vos fichiers non commités, dans son propre espace, et son résultat revient pour être prévisualisé puis récupéré. La 1.6.2 ordonne les intégrations.",
+    "body": [
+      "<p>Hugo améliore les vues documentaires du projet de son équipe. Sa branche compte deux commits, plus trois fichiers non commités, dont un tout nouveau. Il veut qu’un agent termine le travail sur le Tatami Core Agent de l’équipe pendant qu’il passe à autre chose. Jusqu’ici, une tâche lancée là-bas partait de la copie du projet sur le serveur : ni sa branche ni ses fichiers non commités n’y figuraient.</p>",
+      {
+        "h2": "La tâche part de là où vous êtes"
+      },
+      "<p>Avec la {ref:1|version 1.6.3}, Hugo lance la tâche depuis le projet de son poste, dans VS Code ou en ligne de commande. AI-KIDO compare son poste au serveur et n’envoie que les fichiers qui diffèrent : sa branche, ses modifications non commitées et ses fichiers non suivis. Ils voyagent par morceaux, chacun sous la limite de requête du Core Agent, quelle que soit la taille du projet.</p>",
+      {
+        "code": "aikido task launch --title \"Group the document views\" --prompt-file request.md",
+        "lang": "bash",
+        "caption": "À lancer dans le projet du poste, avec un Core Agent configuré. Ajoutez <code>--no-seed</code> pour partir plutôt de la copie du serveur."
+      },
+      {
+        "h2": "Un espace à elle, et à personne d’autre"
+      },
+      "<p>Ces fichiers vont dans l’espace propre à la tâche, jamais dans la copie partagée du serveur. La tâche de Sarah, lancée une heure plus tôt depuis une autre branche, continue sur ses propres hypothèses. Et rien de ce que Hugo n’a pas commité n’arrive sur le serveur en dehors d’une tâche.</p>",
+      {
+        "callout": "Une tâche emporte son point de départ avec elle. Deux tâches lancées depuis deux postes peuvent s’appuyer en même temps sur deux branches différentes, sans se gêner.",
+        "title": "À retenir"
+      },
+      "<p>L’agent travaille ensuite dans cet espace. Il peut tourner sur le serveur ou sur le poste de Hugo, avec le Kimono RAG MCP du serveur, celui du poste, ou aucun : ces combinaisons ont été testées en conditions réelles les 15 et 16 décembre 2026, avant la sortie.</p>",
+      {
+        "diagram": "v163-workstation-flow",
+        "caption": "Le trajet d’une tâche lancée depuis un poste sur un Core Agent distant, et de son résultat."
+      },
+      {
+        "h2": "Le résultat revient sur le poste"
+      },
+      "<p>Quand la tâche est prête à relire, sa carte affiche une section <em>Sur ce poste</em>. Hugo télécharge le lot depuis le panneau, ou le demande en ligne de commande : d’abord un aperçu qui liste chaque fichier ajouté, modifié ou supprimé, puis la récupération elle-même.</p>",
+      {
+        "figure": "tatami-163-workstation",
+        "width": 1120,
+        "height": 787,
+        "caption": "Une tâche à relire dans le panneau Tatami Core Agent, relié à un Core Agent distant : la section Sur ce poste explique comment récupérer le résultat. Aperçu de développement avec des données de démonstration."
+      },
+      {
+        "code": "aikido task result show <task id>\naikido task result pull <task id>\naikido task result pull <task id> --digest <digest>",
+        "lang": "bash",
+        "caption": "<code>show</code> liste les fichiers ; <code>pull</code> sans <code>--digest</code> montre l’aperçu et donne l’empreinte ; seule la dernière commande écrit. Commandes tirées de la {ref:3|documentation du Task Store}."
+      },
+      "<p>La récupération se fait en tout ou rien. Si Hugo a modifié l’un de ces fichiers depuis le départ de la tâche, c’est un conflit et rien n’est écrit. AI-KIDO ne commite, ne pousse et ne récupère rien à sa place : il lit les changements dans son éditeur, puis les commite lui-même.</p>",
+      {
+        "h2": "Plusieurs tâches, intégrées dans le bon ordre"
+      },
+      "<p>En fin de journée, trois branches de tâches attendent la même branche cible. Depuis la {ref:2|version 1.6.2}, Hugo tape <code>/aikido-integrate</code> dans son assistant. Avant toute écriture, il prévoit quelles tâches s’intègrent proprement, lesquelles entrent en conflit et lesquelles touchent ses propres modifications non commitées. Puis il propose un ordre : les tâches qui ne chevauchent rien passent d’abord.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Avant votre confirmation",
+            "items": [
+              "Prévoir les conflits de chaque tâche",
+              "Proposer un ordre d’intégration",
+              "Signaler ce qui touche vos propres changements"
+            ]
+          },
+          "right": {
+            "title": "Après votre confirmation",
+            "items": [
+              "Rebaser la tâche dans son propre worktree",
+              "Avancer la branche cible",
+              "Rebaser les autres tâches en attente"
+            ]
+          }
+        }
+      },
+      "<p>Pour chaque tâche, le {ref:4|skill d’intégration} rebase la tâche dans son propre worktree, puis avance la branche cible. L’historique reste linéaire, avec un commit par tâche si Hugo demande <code>--squash</code>. Les autres tâches en attente sont ensuite rebasées sur la nouvelle cible pour rester prêtes ; celle qui entrerait en conflit est laissée telle quelle et signalée.</p>",
+      "<p>Quand un conflit apparaît, Hugo voit chaque bloc en conflit sous trois versions : celle de la cible, la base commune et celle de la tâche. La {ref:5|commande} propose un choix par bloc, et rien n’est écrit avant sa confirmation. Rien n’est jamais poussé.</p>",
+      {
+        "h2": "Aussi dans les versions 1.6.2 et 1.6.3"
+      },
+      {
+        "cards": [
+          {
+            "title": "Des sous-tâches intégrées au bon moment",
+            "text": "Une carte parente fixe <code>subtaskIntegration</code> : les résultats de ses sous-tâches sont intégrés à la fin, une fois la parente acceptée (par défaut), ou chacun dès qu’il est accepté."
+          },
+          {
+            "title": "Une action, plusieurs cartes",
+            "text": "<code>aikido task bulk</code> applique lancer, accepter, mettre en pause, interrompre, annuler, archiver, restaurer, supprimer ou changer la priorité à plusieurs cartes du Core Agent. Le premier appel est un aperçu ; seule son empreinte le confirme."
+          },
+          {
+            "title": "Des images de base à jour",
+            "text": "<code>aikido deps check</code> signale désormais comme un écart mineur une image bâtie sur une version plus ancienne de Debian ou d’Ubuntu, par exemple <code>26-bookworm-slim</code> quand <code>26-trixie-slim</code> existe."
+          }
+        ]
+      },
+      {
+        "h2": "Essayer"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.3 update\nnpx @aikido-method/cli@1.6.3 update --yes",
+        "lang": "bash",
+        "caption": "La première commande montre seulement ce qui va changer ; la seconde applique les changements."
+      },
+      {
+        "steps": [
+          "Commitez votre projet, lancez la première commande et lisez ce qu’elle prévoit.",
+          "Lancez la seconde. Elle s’arrête si un fichier que vous avez modifié demande votre décision.",
+          "Avec un Core Agent configuré, lancez une tâche depuis une branche qui a des modifications non commitées, puis prévisualisez son résultat avec <code>aikido task result show</code>."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "Version 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/releases/tag/1.6.3"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Journal des modifications — 1.6.3 et 1.6.2",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/CHANGELOG.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "CLI du Task Store — 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/distribution/npm/docs/task-store.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Skill système d’intégration — 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/.aikido/hard_points/system/integration/SKILL.md"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "Commande /aikido-integrate — 1.6.3",
+            "url": "https://github.com/lcalmejane/aikido/blob/1.6.3/.aikido/hard_points/commands/aikido-integrate.md"
+          }
+        ]
+      }
+    ]
+  }
+}
