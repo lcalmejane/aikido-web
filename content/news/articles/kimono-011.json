@@ -30,7 +30,9 @@
       {
         "h2": "A private draft, then one publication"
       },
-      "<p>Inès asks her agent to fix the navigation of twenty pages. Its edits go into her overlay, which only she sees; Marc keeps working on the shared copy he knows. When Inès is satisfied, she publishes, and Marc receives one revision. If he changed the same page in the meantime, the comparison shows a conflict, and the version to keep is chosen before anything is published.</p>",
+      "<p>Inès asks her agent to fix the navigation of twenty pages. Its edits go into her overlay, which only she sees; Marc keeps working on the shared copy he knows. When Inès is satisfied, she publishes, and Marc receives one revision.</p>",
+      "<p>To publish, Kimono compares three versions of each file: the shared copy when Inès started, her draft, and the shared copy now. A file only she changed is published; a file only Marc changed stays as he left it. There is a conflict only when both changed the same file. Kimono then reports it and writes nothing for that file until someone chooses, file by file, to keep Inès’s version or the shared one. The last writer never wins by default, and a publication made by someone else in the meantime is detected: Inès compares again, then publishes.</p>",
+      "<p>When the Tatami Core Agent uses this overlay to isolate a task, a conflict at publication takes the same path as a Git conflict: as a last resort, the result goes to a resolution task that settles it.</p>",
       "<p>A publication writes to the shared root only the files that changed. Remote Git sync of that root stays reserved for AI-KIDO projects, as the {ref:3|local RAG guide} explains.</p>",
       {
         "callout": "Collaboration now follows the index. If Kimono can search a text file of your project, your team can share its edits through Kimono too.",
@@ -122,7 +124,9 @@
       {
         "h2": "Un brouillon privé, puis une seule publication"
       },
-      "<p>Inès demande à son agent de corriger la navigation de vingt pages. Ses modifications vont dans sa surcouche, qu’elle seule voit ; Marc continue sur la copie partagée qu’il connaît. Quand Inès est satisfaite, elle publie, et Marc reçoit une seule révision. S’il a modifié la même page entre-temps, la comparaison montre un conflit, et la version à garder est choisie avant toute publication.</p>",
+      "<p>Inès demande à son agent de corriger la navigation de vingt pages. Ses modifications vont dans sa surcouche, qu’elle seule voit ; Marc continue sur la copie partagée qu’il connaît. Quand Inès est satisfaite, elle publie, et Marc reçoit une seule révision.</p>",
+      "<p>Pour publier, Kimono compare trois versions de chaque fichier : la copie partagée au moment où Inès a commencé, son brouillon et la copie partagée actuelle. Un fichier qu’elle seule a modifié est publié ; un fichier que seul Marc a modifié reste tel qu’il l’a laissé. Il n’y a conflit que si tous deux ont modifié le même fichier. Kimono le signale alors et n’écrit rien pour ce fichier tant que quelqu’un n’a pas choisi, fichier par fichier, de garder la version d’Inès ou la version partagée. Le dernier qui écrit ne gagne jamais par défaut, et une publication faite entre-temps par quelqu’un d’autre est détectée : Inès compare à nouveau, puis publie.</p>",
+      "<p>Quand le Core Agent de Tatami utilise cette surcouche pour isoler une tâche, un conflit à la publication suit le même chemin qu’un conflit Git : en dernier recours, le résultat part vers une tâche de résolution qui le règle.</p>",
       "<p>Une publication n’écrit dans la racine partagée que les fichiers modifiés. La synchronisation Git distante de cette racine reste réservée aux projets AI-KIDO, comme l’explique le {ref:3|guide du RAG local}.</p>",
       {
         "callout": "La collaboration suit désormais l’index. Si Kimono peut chercher dans un fichier texte de votre projet, votre équipe peut aussi en partager les modifications par Kimono.",

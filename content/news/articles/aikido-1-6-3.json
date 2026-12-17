@@ -54,7 +54,7 @@
         "lang": "bash",
         "caption": "<code>show</code> lists the files; <code>pull</code> without <code>--digest</code> previews and gives the digest; only the last command writes. Commands from the {ref:3|Task Store documentation}."
       },
-      "<p>The pull is all or nothing. If Hugo has changed one of those files since the task started, it is a conflict and nothing is written. AI-KIDO never commits, pushes or fetches for him: he reads the changes in his editor, then commits them himself.</p>",
+      "<p>On the command line, the pull is all or nothing: if Hugo has changed one of those files since the task started, nothing is written and the files are listed. In VS Code, the Core Agent panel can also bring the result back by itself once the task is accepted. It merges each file three ways, with the workstation as it was at launch as the common base: Hugo’s later edits and the task’s are combined, and only a block changed on both sides stops the retrieval. Then nothing is written, and the card keeps the decision for Hugo. AI-KIDO never commits, pushes or fetches for him: he reads the changes in his editor, then commits them himself.</p>",
       {
         "h2": "Several tasks, integrated in the right order"
       },
@@ -79,8 +79,17 @@
           }
         }
       },
-      "<p>For each task, the {ref:4|integration skill} rebases the task in its own worktree, then moves the target branch forward. The history stays linear, with one commit per task if Hugo asks for <code>--squash</code>. The other waiting tasks are then rebased onto the new target so they stay ready; one that would conflict is left as it was and reported.</p>",
-      "<p>When a conflict appears, Hugo sees each conflicting block in three versions: the target’s, the common base and the task’s. The {ref:5|command} proposes one choice per block, and nothing is written before he confirms. Nothing is ever pushed.</p>",
+      "<p>For each task, the {ref:4|integration skill} rebases the task in its own worktree, then moves the target branch forward. The history stays linear, with one commit per task if Hugo asks for <code>--squash</code>. The other waiting tasks are then rebased onto the new target so they stay ready; one whose rebase would stop on a conflict keeps its branch intact and is listed, so its conflict is settled when its turn comes.</p>",
+      "<p>When a conflict appears during this manual route, Hugo sees each conflicting block in three versions: the target’s, the common base and the task’s. The {ref:5|command} has the model propose one choice per block; the script, not the model, writes the files, and only after Hugo confirms. Nothing is ever pushed.</p>",
+      {
+        "h2": "Whatever order the tasks finish in"
+      },
+      "<p>Tasks rarely finish in the order they were launched, and the Core Agent does not depend on it. It integrates accepted results one at a time per repository. After each integration, the other waiting results are replayed on the new target: each one is checked against the latest state, whatever its place in the queue. Sub-tasks follow the rule of their parent card, in creation order before the parent or one by one as each is accepted.</p>",
+      "<p>Git settles most overlaps by itself: a three-way merge only stops on a block changed on both sides since the common base. When the rebase still cannot conclude, the Core Agent does not leave the result stranded. As a last resort, it hands it to a linked resolution task. That task receives the original request, both branches, the common base, the conflicts and the full diff, works in its own space on the current state of the target, then goes through the same integration. Once the resolution task is integrated, the original result is marked as integrated by it.</p>",
+      {
+        "callout": "An accepted result reaches its target branch even when tasks finish out of order: what Git cannot merge goes to a resolution task, once per result, and a resolution task is never handed to another one. If it fails too, the decision stays on the card, with everything needed to make it.",
+        "title": "Key point"
+      },
       {
         "h2": "Also in 1.6.2 and 1.6.3"
       },
@@ -188,7 +197,7 @@
         "lang": "bash",
         "caption": "<code>show</code> liste les fichiers ; <code>pull</code> sans <code>--digest</code> montre l’aperçu et donne l’empreinte ; seule la dernière commande écrit. Commandes tirées de la {ref:3|documentation du Task Store}."
       },
-      "<p>La récupération se fait en tout ou rien. Si Hugo a modifié l’un de ces fichiers depuis le départ de la tâche, c’est un conflit et rien n’est écrit. AI-KIDO ne commite, ne pousse et ne récupère rien à sa place : il lit les changements dans son éditeur, puis les commite lui-même.</p>",
+      "<p>En ligne de commande, la récupération se fait en tout ou rien : si Hugo a modifié l’un de ces fichiers depuis le départ de la tâche, rien n’est écrit et les fichiers sont listés. Dans VS Code, le panneau du Core Agent peut aussi ramener le résultat de lui-même une fois la tâche acceptée. Il fusionne chaque fichier à trois voies, avec pour base commune le poste tel qu’il était au lancement : les modifications faites ensuite par Hugo et celles de la tâche sont combinées, et seul un bloc modifié des deux côtés arrête la récupération. Rien n’est alors écrit, et la carte garde la décision pour Hugo. AI-KIDO ne commite, ne pousse et ne récupère rien à sa place : il lit les changements dans son éditeur, puis les commite lui-même.</p>",
       {
         "h2": "Plusieurs tâches, intégrées dans le bon ordre"
       },
@@ -213,8 +222,17 @@
           }
         }
       },
-      "<p>Pour chaque tâche, le {ref:4|skill d’intégration} rebase la tâche dans son propre worktree, puis avance la branche cible. L’historique reste linéaire, avec un commit par tâche si Hugo demande <code>--squash</code>. Les autres tâches en attente sont ensuite rebasées sur la nouvelle cible pour rester prêtes ; celle qui entrerait en conflit est laissée telle quelle et signalée.</p>",
-      "<p>Quand un conflit apparaît, Hugo voit chaque bloc en conflit sous trois versions : celle de la cible, la base commune et celle de la tâche. La {ref:5|commande} propose un choix par bloc, et rien n’est écrit avant sa confirmation. Rien n’est jamais poussé.</p>",
+      "<p>Pour chaque tâche, le {ref:4|skill d’intégration} rebase la tâche dans son propre worktree, puis avance la branche cible. L’historique reste linéaire, avec un commit par tâche si Hugo demande <code>--squash</code>. Les autres tâches en attente sont ensuite rebasées sur la nouvelle cible pour rester prêtes ; celle dont le rebase s’arrêterait sur un conflit garde sa branche intacte et est listée, pour que son conflit soit réglé à son tour.</p>",
+      "<p>Quand un conflit apparaît sur cette voie manuelle, Hugo voit chaque bloc en conflit sous trois versions : celle de la cible, la base commune et celle de la tâche. La {ref:5|commande} fait proposer par le modèle un choix par bloc ; c’est le script, pas le modèle, qui écrit les fichiers, et seulement après la confirmation de Hugo. Rien n’est jamais poussé.</p>",
+      {
+        "h2": "Quel que soit l’ordre d’arrivée des tâches"
+      },
+      "<p>Les tâches finissent rarement dans l’ordre où elles ont été lancées, et le Core Agent n’en dépend pas. Il intègre les résultats acceptés un par un, dépôt par dépôt. Après chaque intégration, les autres résultats en attente sont rejoués sur la nouvelle cible : chacun est vérifié contre l’état le plus récent, quelle que soit sa place dans la file. Les sous-tâches suivent la règle de leur carte parente, dans leur ordre de création avant la parente, ou une à une dès que chacune est acceptée.</p>",
+      "<p>Git règle seul la plupart des chevauchements : une fusion à trois voies ne s’arrête que sur un bloc modifié des deux côtés depuis la base commune. Quand le rebase ne peut toujours pas conclure, le Core Agent ne laisse pas le résultat en plan. En dernier recours, il le confie à une tâche de résolution liée. Celle-ci reçoit la demande d’origine, les deux branches, la base commune, les conflits et le diff complet, travaille dans son propre espace sur l’état actuel de la cible, puis passe par la même intégration. Une fois celle-ci intégrée, le résultat d’origine est marqué comme intégré par elle.</p>",
+      {
+        "callout": "Un résultat accepté rejoint sa branche cible même quand les tâches finissent dans le désordre : ce que Git ne sait pas fusionner part vers une tâche de résolution, une seule fois par résultat, et une tâche de résolution n’est jamais confiée à une autre. Si elle échoue aussi, la décision reste sur la carte, avec tout ce qu’il faut pour la prendre.",
+        "title": "Point clé"
+      },
       {
         "h2": "Aussi dans les versions 1.6.2 et 1.6.3"
       },
