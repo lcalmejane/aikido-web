@@ -25,5 +25,5 @@
   .anniv-seal { width: 50px; height: 50px; margin: -25px 0 0 -25px; } .anniv-seal b { font-size: 1.3rem; } .anniv-seal span { font-size: .74rem; }
   .anniv-count { right: 12px; bottom: 10px; min-width: 0; max-width: 235px; padding: 6px 12px; font-size: .78rem; }
 }
-@media (min-width: 1360px) { .anniv-count { right: max(36px, calc(50vw - 964px)); } }
+@media (min-width: 1360px) and (max-width: 1799px) { .anniv-count { right: 36px; } }
 @media (prefers-reduced-motion: reduce) { .anniv-tip, .anniv-count, .anniv-seal, .hero .float { transition: none; } }

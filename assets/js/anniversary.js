@@ -100,7 +100,7 @@
     var iw = img.offsetWidth, ih = img.offsetHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
     vw = hero.clientWidth; vh = hero.clientHeight;
     s = Math.max(iw / W, ih / H);
-    ox = img.offsetLeft + (iw - W * s) * pos[0] / 100;
+    ox = img.getBoundingClientRect().left - hero.getBoundingClientRect().left + (iw - W * s) * pos[0] / 100;
     oy = img.offsetTop + (ih - H * s) * pos[1] / 100;
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

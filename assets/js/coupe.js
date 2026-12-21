@@ -62,7 +62,7 @@
   /* La feuille se pose sur le mur libre, à droite du personnage : 71 % de la largeur de l'image, quel que soit le recadrage */
   function place() {
     var w = head.clientWidth, s = Math.max(img.offsetWidth / 1344, img.offsetHeight / 512);
-    var wall = (img.offsetWidth - 1344 * s) * 0.75 + 1344 * s * 0.71;
+    var wall = img.getBoundingClientRect().left - head.getBoundingClientRect().left + (img.offsetWidth - 1344 * s) * 0.75 + 1344 * s * 0.71;
     box.style.setProperty('--coupe-bottom', img.offsetTop + img.offsetHeight + 'px');
     box.style.setProperty('--coupe-left', Math.min(wall, w - box.offsetWidth - 24) + 'px');
   }
