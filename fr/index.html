@@ -57,6 +57,7 @@
   <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
   <script src="../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../assets/css/home.css?v=12">
+  <link rel="stylesheet" href="../assets/css/anniversary.css?v=1">
   <link rel="preload" as="image" href="../assets/images/home/hero-wide.webp" type="image/webp">
 </head>
 <body>
@@ -148,6 +149,7 @@
           <div class="nav-panel">
             <a href="kimono.html">Kimono RAG MCP</a>
             <a href="local-designer.html">Local Designer</a>
+            <a href="tameshigiri.html">TAMeshigiri</a>
           </div>
         </details>
         <a href="https://github.com/lcalmejane/aikido">GitHub</a>
@@ -180,9 +182,9 @@
       <div class="container nb-in">
         <a class="nb-label" href="news.html">Actualités</a>
         <ul class="nb-list">
+            <li><a href="news/tameshigiri-033.html"><img src="../assets/images/news/tameshigiri-033-kido.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-21">21 décembre 2026</time><strong>TAMeshigiri 0.3.3 : un contrat sur le code que vous avez déjà, et un agent qui travaille jusqu’à ce qu’une exécution le prouve</strong></span></a></li>
             <li><a href="news/aikido-1-6-3.html"><img src="../assets/images/news/aikido-1-6-3.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-17">17 décembre 2026</time><strong>AI-KIDO 1.6.3 : lancer une tâche depuis son poste, récupérer le résultat</strong></span></a></li>
             <li><a href="news/kimono-011.html"><img src="../assets/images/news/kimono-shared-files.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-17">17 décembre 2026</time><strong>Kimono RAG MCP 0.11.0 : une équipe partage tous les fichiers que lit l’index</strong></span></a></li>
-            <li><a href="news/kimono-010.html"><img src="../assets/images/news/kimono-call-graph.webp" alt="" width="72" height="54" loading="lazy" decoding="async"><span class="nb-txt"><time datetime="2026-12-11">11 décembre 2026</time><strong>Kimono RAG MCP 0.10.0 : demandez à votre code qui appelle quoi</strong></span></a></li>
         </ul>
         <a class="news-all" href="news.html">Toutes les actualités</a>
       </div>
@@ -210,7 +212,7 @@
         <ul>
           <li><b>−67,5 % · −71,4 %</b><span>de tokens d'entrée sur deux essais Kimono RAG MCP</span></li>
           <li><b>AGENTS.md + Skills</b><span>standards ouverts, sans enfermement</span></li>
-          <li><b>9 distributions</b><span>Claude Code, Copilot, Codex, Zoo Code…</span></li>
+          <li><b>16 distributions</b><span>Claude Code, Copilot, Codex, Zoo Code…</span></li>
           <li><b>Open source · MIT</b><span>vos connaissances restent dans votre dépôt</span></li>
         </ul>
       </div>
@@ -302,10 +304,11 @@
           <div><span class="big">14</span><h3>Skills système</h3></div>
           <div><span class="big">16</span><h3>Distributions</h3></div>
         </div>
-        <p class="sub">Inclus dans <a href="https://github.com/lcalmejane/aikido/blob/1.6.3/distribution/catalog.json">le catalogue publié en 1.6.3</a>. Les personas du projet et les skills additionnels installés prolongent ce socle.</p>
+        <p class="sub">Inclus dans <a href="https://github.com/lcalmejane/aikido/blob/1.6.4/distribution/catalog.json">le catalogue publié en 1.6.4</a>. Les personas du projet et les skills additionnels installés prolongent ce socle.</p>
         <div class="caps">
           <div><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><h3>Un contexte persistant</h3><p>Une Memory Bank hiérarchique qui garde les connaissances de votre projet disponibles d'une session à l'autre.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#search"/></svg><h3>Tout retrouver</h3><p>Explorez la documentation, le code source, ou les deux en parallèle, avec des plans de recherche adaptés à votre stack.</p></div>
+          <div><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><h3>Des agents qui connaissent vos outils</h3><p>AI-KIDO repère les outils de votre projet et écrit dans <code>tools.md</code> comment s’en servir. Les agents le lisent, puis choisissent le chemin le plus court.</p><a href="history.html#version-1-6-4">Voir la version 1.6.4 →</a></div>
           <div><svg class="icon" aria-hidden="true"><use href="#lock"/></svg><h3>Savoir quelle source l'emporte</h3><p>Repérez les écarts entre les spécifications et la réalité, et arbitrez grâce à une hiérarchie claire de la vérité.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#check-circle"/></svg><h3>Valider au fil de l'eau</h3><p>Des contrôles automatiques sur la structure, les en-têtes et les liens, et un audit complet quand vous le souhaitez.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#eye"/></svg><h3>Comprendre un projet rapidement</h3><p>Des plans d'analyse, du simple survol à la revue experte, et un index de projet mis en cache.</p></div>
@@ -318,7 +321,7 @@
           <div><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><h3>Intégrer les tâches dans le bon ordre</h3><p><code>/aikido-integrate</code> prévoit les conflits avant toute écriture, rebase chaque tâche sur sa cible pour un historique linéaire et résout les conflits par des choix que vous confirmez.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#check"/></svg><h3>Relire sur preuves</h3><p><code>/aikido-review</code> ne garde que les remarques appuyées par un scénario concret et la plus petite correction, sans rien modifier.</p></div>
           <div><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg><h3>Garder les dépendances à jour</h3><p><code>aikido deps</code> signale les versions dépassées ou inexistantes dans npm, Cargo, Docker et GitHub, y compris une image bâtie sur une version plus ancienne de Debian ou d’Ubuntu.</p></div>
-          <div><svg class="icon" aria-hidden="true"><use href="#link"/></svg><h3>Se branche sur vos outils IA</h3><p>Construit sur les standards AGENTS.md et Skills : Claude Code, Claude Cowork, GitHub Copilot, VS Code, Codex, Kiro, Zoo Code, Antigravity, Devin, Cursor, OpenCode et plus.</p><a href="install.html">Choisir son installation →</a></div>
+          <div><svg class="icon" aria-hidden="true"><use href="#link"/></svg><h3>Se branche sur vos outils IA</h3><p>Seize distributions, sur les standards AGENTS.md et Skills : Claude Code, Claude Cowork, GitHub Copilot (VS Code, GitHub, Cowork), Codex, Kiro, Zoo Code, Antigravity, Devin, Cursor, OpenCode, Hermes, Pi, AWS Transform et Amazon Q.</p><a href="install.html">Choisir son installation →</a></div>
         </div>
       </div>
     </section>
@@ -459,6 +462,7 @@
               <li><a href="install.html">Installation</a></li>
               <li><a href="kimono.html">Kimono RAG MCP</a></li>
               <li><a href="local-designer.html">Local Designer</a></li>
+              <li><a href="tameshigiri.html">TAMeshigiri</a></li>
             </ul>
           </div>
           <div class="footer-group">
@@ -483,5 +487,6 @@
   </footer>
 
   <script src="../assets/js/home-nav.js?v=1" defer></script>
+  <script src="../assets/js/anniversary.js?v=1" defer></script>
 </body>
 </html>

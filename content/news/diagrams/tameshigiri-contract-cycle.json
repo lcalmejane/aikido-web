@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "tameshigiri-contract-cycle",
+  "type": "cycle",
+  "title": {
+    "en": "Development steered by contract",
+    "fr": "Le développement piloté par contrat"
+  },
+  "desc": {
+    "en": "A loop in three steps around a contract a person has approved: the agent changes the code, a run checks the code against the contract, and until the contract is met the verdict sends the agent back to work.",
+    "fr": "Une boucle en trois étapes autour d’un contrat approuvé par une personne : l’agent change le code, une exécution confronte le code au contrat, et tant que le contrat n’est pas tenu le verdict renvoie l’agent au travail."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "The agent changes the code",
+        "fr": "L’agent change le code"
+      }
+    },
+    {
+      "label": {
+        "en": "A run checks it against the approved contract",
+        "fr": "Une exécution le confronte au contrat approuvé"
+      }
+    },
+    {
+      "label": {
+        "en": "Not met yet: back to the agent",
+        "fr": "Pas encore tenu : retour à l’agent"
+      }
+    }
+  ]
+}

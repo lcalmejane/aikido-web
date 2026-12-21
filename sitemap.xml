@@ -99,6 +99,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/local-designer.html"/>
   </url>
   <url>
+    <loc>https://www.ai-kido.fr/tameshigiri.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/tameshigiri.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/tameshigiri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/tameshigiri.html"/>
+  </url>
+  <url>
+    <loc>https://www.ai-kido.fr/fr/tameshigiri.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/tameshigiri.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/tameshigiri.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/tameshigiri.html"/>
+  </url>
+  <url>
     <loc>https://www.ai-kido.fr/technical-friends.html</loc>
     <lastmod>2026-11-07</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/technical-friends.html"/>
@@ -115,17 +129,31 @@
   <!-- news:begin -->
   <url>
     <loc>https://www.ai-kido.fr/news.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news.html"/>
   </url>
   <url>
     <loc>https://www.ai-kido.fr/fr/news.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news.html"/>
+  </url>
+  <url>
+    <loc>https://www.ai-kido.fr/news/tameshigiri-033.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/tameshigiri-033.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/tameshigiri-033.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/tameshigiri-033.html"/>
+  </url>
+  <url>
+    <loc>https://www.ai-kido.fr/fr/news/tameshigiri-033.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/tameshigiri-033.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/tameshigiri-033.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/tameshigiri-033.html"/>
   </url>
   <url>
     <loc>https://www.ai-kido.fr/news/aikido-1-6-3.html</loc>

@@ -360,6 +360,63 @@
         "en": "Tatami Core Agent panel, development preview with demonstration data, connected to a remote Core Agent: a task waiting for review is open, and its On this workstation section explains how to retrieve the result: download the bundle, then run aikido task result pull --file in the workstation project, previewed first and written without a commit",
         "fr": "Panneau Tatami Core Agent, aperçu de développement avec des données de démonstration, relié à un Core Agent distant : une tâche à relire est ouverte, et sa section Sur ce poste explique comment récupérer le résultat : télécharger le lot, puis lancer aikido task result pull --file dans le projet du poste, avec un aperçu d’abord et une écriture sans commit"
       }
+    },
+    "hero-tameshigiri-033": {
+      "src": "assets/images/news/tameshigiri-033-kido.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the AI-KIDO robot in a white keikogi, stands in a dojo beside an engineer who holds a tablet showing golden check marks, next to rolled tatami targets",
+        "fr": "Kido, le robot d’AI-KIDO en keikogi blanc, se tient dans un dojo près d’une ingénieure qui tient une tablette affichant des coches dorées, à côté de cibles de tatami roulées"
+      }
+    },
+    "tameshigiri-033-run": {
+      "src": {
+        "en": "assets/images/tameshigiri/tam-run-en.webp",
+        "fr": "assets/images/tameshigiri/tam-run-fr.webp"
+      },
+      "width": 1120,
+      "height": 700,
+      "alt": {
+        "en": "A failing run of sprint 2: the unit test on VAT fails, and the contract check shows the measured quote against the approved one, with the message differs at /ttc",
+        "fr": "Une exécution en échec du sprint 2 : le test unitaire sur la TVA échoue, et le contrôle du contrat montre le devis mesuré face au devis approuvé, avec le message diffère en /ttc"
+      }
+    },
+    "tameshigiri-033-compare": {
+      "src": {
+        "en": "assets/images/tameshigiri/tam-compare-en.webp",
+        "fr": "assets/images/tameshigiri/tam-compare-fr.webp"
+      },
+      "width": 1120,
+      "height": 700,
+      "alt": {
+        "en": "Comparison of a sprint 2 run with a sprint 4 run: one new regression on the small cart contract, three tests fixed, the unit tests still failing",
+        "fr": "Comparaison d’une exécution du sprint 2 avec une exécution du sprint 4 : une nouvelle régression sur le contrat du petit panier, trois tests corrigés, les tests unitaires toujours en échec"
+      }
+    },
+    "tameshigiri-033-bench-table": {
+      "src": {
+        "en": "assets/images/tameshigiri/tam-bench-table-en.webp",
+        "fr": "assets/images/tameshigiri/tam-bench-table-fr.webp"
+      },
+      "width": 1400,
+      "height": 1217,
+      "alt": {
+        "en": "TAMeshigiri comparison table for the large project: Claude alone, AI-KIDO with Kimono, and AI-KIDO with Kimono and preparation in passes, indicator by indicator, each with its margin of error and a verdict of better, worse or to be confirmed",
+        "fr": "Tableau de comparaison TAMeshigiri du grand projet : Claude seul, AI-KIDO avec Kimono, et AI-KIDO avec Kimono et préparation par passes, indicateur par indicateur, chacun avec sa marge d’erreur et un verdict mieux, moins bien ou à confirmer"
+      }
+    },
+    "tameshigiri-033-bench-trend": {
+      "src": {
+        "en": "assets/images/tameshigiri/tam-bench-trend-en.webp",
+        "fr": "assets/images/tameshigiri/tam-bench-trend-fr.webp"
+      },
+      "width": 1400,
+      "height": 1296,
+      "alt": {
+        "en": "TAMeshigiri evolution charts for the large project: one point per run for each indicator, one colour per variant, from tasks fully passed to agents launched together",
+        "fr": "Graphiques d’évolution TAMeshigiri du grand projet : un point par exécution pour chaque indicateur, une couleur par variante, des tâches entièrement réussies aux agents lancés ensemble"
+      }
     }
   }
 }

@@ -33,7 +33,7 @@
   <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
   <script src="../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../assets/css/home.css?v=10">
-  <link rel="stylesheet" href="../assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="../assets/css/inner.css?v=14">
   <link rel="preload" as="image" href="../assets/images/pages/ph-history.webp" type="image/webp">
 </head>
 <body class="inner">
@@ -64,6 +64,7 @@
           <div class="nav-panel">
             <a href="kimono.html">Kimono RAG MCP</a>
             <a href="local-designer.html">Local Designer</a>
+            <a href="tameshigiri.html">TAMeshigiri</a>
           </div>
         </details>
         <a href="https://github.com/lcalmejane/aikido">GitHub</a>
@@ -111,8 +112,8 @@
         </p>
 
         <div class="stats">
-          <div class="stat"><span class="num">23</span><span class="lbl">mois de travail, janv. 2025 → déc. 2026</span></div>
-          <div class="stat"><span class="num">15</span><span class="lbl">versions numérotées, de la 1.2 à la 1.6.3</span></div>
+          <div class="stat"><span class="num">24</span><span class="lbl">mois de travail, janv. 2025 → déc. 2026</span></div>
+          <div class="stat"><span class="num">16</span><span class="lbl">versions numérotées, de la 1.2 à la 1.6.4</span></div>
           <div class="stat"><span class="num">15</span><span class="lbl">stacks technologiques couvertes dès le premier dépôt</span></div>
           <div class="stat"><span class="num">MIT</span><span class="lbl">licence ouverte depuis la version publique</span></div>
         </div>
@@ -120,7 +121,7 @@
         <div class="span-bar" role="img" aria-label="Trois phases : conception et expérimentations, premier dépôt, versions numérotées">
           <div class="s1"><strong>Conception &amp; expérimentations</strong><span>Janv. → mai 2025</span></div>
           <div class="s2"><strong>Premier dépôt</strong><span>Mai → nov. 2025</span></div>
-          <div class="s3"><strong>Versions numérotées 1.2 → 1.6.3</strong><span>Nov. 2025 → déc. 2026</span></div>
+          <div class="s3"><strong>Versions numérotées 1.2 → 1.6.4</strong><span>Nov. 2025 → déc. 2026</span></div>
         </div>
       </div>
     </section>
@@ -303,6 +304,30 @@
 
         <ol class="timeline">
 
+          <li id="tameshigiri-public" class="tl-item tag milestone">
+            <p class="tl-date"><time datetime="2026-12-21">21 décembre 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">TAMeshigiri 0.3</span>Le banc de test partagé avec tous</h3>
+              <p>L’équipe décide de partager sa façon de développer au plus grand nombre, et cela comprend ce qu’elle ne voulait pas garder pour elle : le développement piloté par des contrats de test. <a href="tameshigiri.html">TAMeshigiri</a>, que l’équipe appelle TAM, devient public. Une personne approuve le contrat, l’agent change le code jusqu’à ce qu’une exécution le prouve : moins de tokens dépensés à tourner en rond, et une qualité vérifiée, pas espérée. Avec Kimono RAG MCP pour le contexte, le travail converge vers les objectifs que fixe la personne. <a href="news/tameshigiri-033.html">Lire l’article</a>.</p>
+            </div>
+          </li>
+
+          <li id="version-1-6-4" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-21">21 décembre 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 1.6.4</span>Des agents qui connaissent les outils du projet</h3>
+              <p>Avec la <a href="https://github.com/lcalmejane/aikido/tree/1.6.4">version 1.6.4</a>, AI-KIDO repère les outils installés dans un projet, comme Kimono RAG MCP ou des skills, et écrit dans <code>tools.md</code> comment s’en servir. Les agents le lisent et choisissent leur chemin avant leur premier appel d’outil : des recherches groupées, une seule commande pour une modification en masse, et un sous-agent par partie indépendante. <code>aikido task plan batches</code> regroupe les cartes qui peuvent tourner en même temps, et chaque distribution est livrée complète.</p>
+            </div>
+          </li>
+
+          <li id="kimono-0-11-2" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-21">21 décembre 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Kimono RAG MCP 0.11.2</span>Des agents qui cherchent par le sens dès le départ</h3>
+              <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.2">Kimono RAG MCP 0.11.2</a>, l’extension VS Code transmet ses réglages aux agents : le serveur qu’ils démarrent retrouve les modèles déjà téléchargés et cherche par le sens. Depuis la 0.11.1, une équipe compare, récupère et publie aussi depuis VS Code les mêmes fichiers que le serveur, même pour une grande publication.</p>
+            </div>
+          </li>
+
           <li id="version-1-6-3" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
             <div class="tl-card">
@@ -416,7 +441,7 @@
             </div>
           </li>
 
-          <li class="tl-item tag milestone">
+          <li id="version-1-4" class="tl-item tag milestone">
             <p class="tl-date">3 octobre 2026</p>
             <div class="tl-card">
               <h3><span class="badge tag">Version 1.4</span>La première version publique</h3>
@@ -424,7 +449,7 @@
             </div>
           </li>
 
-          <li class="tl-item tag">
+          <li id="version-1-3-3" class="tl-item tag">
             <p class="tl-date">27 février 2026</p>
             <div class="tl-card">
               <h3><span class="badge tag">Version 1.3.3</span>Des skills avec un cycle de vie complet</h3>
@@ -432,7 +457,7 @@
             </div>
           </li>
 
-          <li class="tl-item tag">
+          <li id="version-1-3-1" class="tl-item tag">
             <p class="tl-date">16 janvier 2026</p>
             <div class="tl-card">
               <h3><span class="badge tag">Version 1.3.1</span>Connecté aux outils des équipes</h3>
@@ -448,7 +473,7 @@
             </div>
           </li>
 
-          <li class="tl-item tag">
+          <li id="version-1-2-1" class="tl-item tag">
             <p class="tl-date">1er décembre 2025</p>
             <div class="tl-card">
               <h3><span class="badge tag">Version 1.2.1</span>Prêt pour Claude Code</h3>
@@ -456,7 +481,7 @@
             </div>
           </li>
 
-          <li class="tl-item tag">
+          <li id="version-1-2" class="tl-item tag">
             <p class="tl-date">21 novembre 2025</p>
             <div class="tl-card">
               <h3><span class="badge tag">Version 1.2</span>La première version numérotée</h3>
@@ -472,7 +497,7 @@
             </div>
           </li>
 
-          <li class="tl-item milestone">
+          <li id="refocus" class="tl-item milestone">
             <p class="tl-date">Octobre 2025</p>
             <div class="tl-card">
               <h3>Recentrage : une méthode, pas une collection de copies</h3>
@@ -480,7 +505,7 @@
             </div>
           </li>
 
-          <li class="tl-item">
+          <li id="training" class="tl-item">
             <p class="tl-date">Août → septembre 2025</p>
             <div class="tl-card">
               <h3>Formation, publication, observabilité</h3>
@@ -488,7 +513,7 @@
             </div>
           </li>
 
-          <li class="tl-item">
+          <li id="shared-foundation" class="tl-item">
             <p class="tl-date">Juin 2025</p>
             <div class="tl-card">
               <h3>Un socle commun, de nouveaux terrains</h3>
@@ -512,7 +537,7 @@
             </div>
           </li>
 
-          <li class="tl-item milestone">
+          <li id="first-repository" class="tl-item milestone">
             <p class="tl-date">16 mai 2025</p>
             <div class="tl-card">
               <h3><span class="badge first">Premier dépôt</span>AI-KIDO trouve sa maison</h3>
@@ -520,7 +545,7 @@
             </div>
           </li>
 
-          <li class="tl-item nogit">
+          <li id="origins" class="tl-item nogit">
             <p class="tl-date">Janvier → mai 2025</p>
             <div class="tl-card">
               <h3><span class="badge nogit">Origines</span>L'idée prend forme</h3>
@@ -600,6 +625,7 @@
               <li><a href="install.html">Installation</a></li>
               <li><a href="kimono.html">Kimono RAG MCP</a></li>
               <li><a href="local-designer.html">Local Designer</a></li>
+              <li><a href="tameshigiri.html">TAMeshigiri</a></li>
             </ul>
           </div>
           <div class="footer-group">

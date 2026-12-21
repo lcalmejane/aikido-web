@@ -31,7 +31,7 @@
   <script src="assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="assets/css/home.css?v=10">
   <link rel="stylesheet" href="assets/css/news-layouts.css?v=6">
-  <link rel="stylesheet" href="assets/css/inner.css?v=13">
+  <link rel="stylesheet" href="assets/css/inner.css?v=14">
   <link rel="preload" as="image" href="assets/images/pages/ph-kimono.webp" type="image/webp">
 </head>
 <body class="kimono-page inner">
@@ -61,6 +61,7 @@
           <div class="nav-panel">
             <a href="kimono.html" aria-current="page">Kimono RAG MCP</a>
             <a href="local-designer.html">Local Designer</a>
+            <a href="tameshigiri.html">TAMeshigiri</a>
           </div>
         </details>
         <a href="https://github.com/lcalmejane/aikido">GitHub</a>
@@ -78,7 +79,7 @@
           <a href="#why-kimono">Why Kimono RAG MCP?</a>
           <a href="#security">Privacy</a>
           <a href="#performance">Measured gains</a>
-          <a href="#capabilities">0.11.0 capabilities</a>
+          <a href="#capabilities">0.11.2 capabilities</a>
           <a href="#in-action">See it in action</a>
           <a href="#vscode">Get started</a>
         </nav>
@@ -103,7 +104,7 @@
         </div>
       </div>
     </section>
-    <section class="proof kimono-proof" aria-label="Kimono RAG MCP 0.11.0 capabilities">
+    <section class="proof kimono-proof" aria-label="Kimono RAG MCP 0.11.2 capabilities">
       <div class="wrap">
         <ul>
           <li><b>Team collaboration</b><span>Every indexed text file, without global caps</span></li>
@@ -187,9 +188,14 @@
     </section>
     <section id="capabilities" class="alt kimono-release">
       <div class="container">
-        <span class="tag">Kimono RAG MCP 0.11.0</span>
+        <span class="tag">Kimono RAG MCP 0.11.2</span>
         <h2>Ask your code who calls what, and share one view across agents</h2>
-        <p class="sub">New in 0.11.0: team collaboration carries every text file the index reads, in RAG projects too, without global caps. Since 0.10.0: a Tree-sitter code graph, the whole context of a change in one call, a glossary read as an ontology, better first results, and many agents searching one server at once.</p>
+        <p class="sub">New in 0.11.2: agents find the models of the VS Code extension and search by meaning from the start. Since 0.11.0: team collaboration carries every text file the index reads, in RAG projects too, without global caps. Since 0.10.0: a Tree-sitter code graph, the whole context of a change in one call, a glossary read as an ontology, better first results, and many agents searching one server at once.</p>
+        <div class="grid cols-3">
+          <article class="card"><span class="tag">Agents</span><h3>Search by meaning from the start</h3><p>The VS Code extension passes its settings on: a server started by an agent finds the models already downloaded.</p><a href="#kimono-release-install">Explore the details</a></article>
+          <article class="card"><span class="tag">VS Code</span><h3>Publish with your team from the editor</h3><p>Compare, pull and publish the same files as the server. A large publication goes out in batches, and nobody’s work is overwritten.</p><a href="#kimono-release-collaboration">Explore the details</a></article>
+          <article class="card"><span class="tag">Steady ranking</span><h3>Fast on any content</h3><p>Results are ranked at a steady pace, even on the most unusual passages of code.</p><a href="#kimono-release-ranking">Explore the details</a></article>
+        </div>
         <div class="grid cols-3">
           <article class="card"><span class="tag">Team collaboration</span><h3>Share every file the index reads</h3><p>Shared revisions and per-user overlays now carry every UTF-8 text file the corpus accepts, such as HTML pages, stylesheets or Rust sources, not only the AI-KIDO extensions.</p><a href="#kimono-release-collaboration">Explore the details</a></article>
           <article class="card"><span class="tag">RAG mode</span><h3>Collaboration on any project</h3><p>A team can collaborate on an ordinary RAG project as well as on an AI-KIDO Memory Bank. Remote Git sync of the shared root stays reserved for AI-KIDO projects.</p><a href="#kimono-release-collaboration">Explore the details</a></article>
@@ -207,11 +213,12 @@
         </div>
         <p class="note">Explore all the release details below, also covered in the release articles for <a href="news/kimono-011.html">Kimono RAG MCP 0.11.0</a> and <a href="news/kimono-010.html">Kimono RAG MCP 0.10.0</a>.</p>
         <details class="kimono-release-detail">
-          <summary>Team collaboration in 0.11.0</summary>
+          <summary>Team collaboration since 0.11.0</summary>
           <div class="article-body" id="kimono-release-collaboration">
         <p>Collaboration lets several people work on one shared copy of the project: each person keeps a private overlay of their edits, then publishes a revision that the others receive. Since 0.11.0, collaboration, overlays and remote sync carry the same files as the index: every UTF-8 text file the corpus configuration accepts, the RAG list included. Sensitive paths and Office or PDF originals stay out, and binary files or other encodings are refused.</p>
         <p>On this site’s own repository, with Kimono’s default RAG settings, the files a collaboration can carry go from 98 with the former AI-KIDO list to 162, because the 57 HTML pages and 7 stylesheets now count (measured on 17 December 2026).</p>
         <p>The fixed collaboration caps are gone. The corpus <code>maxFiles</code>, <code>maxCorpusBytes</code> and <code>maxFileBytes</code> apply, as for the index. Manifests reuse cached hashes, contents are read one file at a time, and a publication writes only the changed files to the shared root.</p>
+        <p>Since 0.11.1, the VS Code extension carries the same files as the server when it compares, pulls or publishes. A large publication goes out in several requests: conflicts and their choices first, then batches that build on one another, stopped without overwriting anything if someone else publishes meanwhile.</p>
           </div>
         </details>
         <details class="kimono-release-detail">
@@ -414,8 +421,8 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
         <details class="kimono-release-detail">
           <summary>Release sources</summary>
           <ol class="references" aria-label="Sources">
-          <li id="ref-6"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.11.0</a></li>
-          <li id="ref-7"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.0/docs/local-rag.md" rel="noopener noreferrer" target="_blank">Local RAG guide — v0.11.0</a></li>
+          <li id="ref-6"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.2/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.11.2</a></li>
+          <li id="ref-7"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.2/docs/local-rag.md" rel="noopener noreferrer" target="_blank">Local RAG guide — v0.11.2</a></li>
           <li id="ref-1"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.10.0</a></li>
           <li id="ref-5"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.10.0" rel="noopener noreferrer" target="_blank">Release notes — v0.10.0</a></li>
           <li id="ref-2"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.10.0/docs/retrieval.md" rel="noopener noreferrer" target="_blank">MCP retrieval reference</a></li>
@@ -452,7 +459,7 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
         <p>Document indexing is the foundation of the knowledge base: it covers the knowledge and data in the configured corpus, not just code documentation. Text, Markdown, office documents and structured data form one searchable collection of sources. Several people and agents can query the same instance and retrieve the same references without copying the knowledge base into every conversation.</p>
         <p>Specialized parsers enrich that foundation: JSON and JSONC can be split around top-level keys, while compatible parsers cover formats such as YAML and TOML. Without a syntax parser, readable text uses standard text chunking. Code parsing is an additional capability of this document knowledge base, not a requirement for adding knowledge to it.</p>
         <p>Extracted text participates in literal and semantic retrieval alongside the other project sources. Document embeddings are selected separately from code embeddings, so reports and specifications can use a profile suited to their language. When extraction is unavailable or fails, the file remains represented by metadata.</p>
-        <p class="note">Document extraction has been available since 0.6.6 and is included in 0.11.0. PDF extraction requires Poppler on the server host. Configured extensions, corpus exclusions and size limits apply. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/docs/local-rag.md">Supported formats and usage guide</a>.</p>
+        <p class="note">Document extraction has been available since 0.6.6 and is included in 0.11.2. PDF extraction requires Poppler on the server host. Configured extensions, corpus exclusions and size limits apply. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/docs/local-rag.md">Supported formats and usage guide</a>.</p>
       </div>
     </section>
     <section id="in-action">
@@ -482,7 +489,7 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
           <li><h3>Open your project</h3><p>Trust the folder in VS Code, then run <strong>MCP: List Servers</strong>, start <strong>Kimono</strong> and enable its tools in your assistant.</p></li>
           <li><h3>Ask a real question</h3><p>Ask where a feature lives or how a rule works. Open <strong>Kimono: Open Management Panel</strong> to monitor indexing and test search.</p></li>
         </ol>
-        <p class="note" id="kimono-release-install">The server and the VS Code extension are at version 0.11.0. Coming from a version before 0.10.0, reindex your project once after updating. <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0">Release notes</a>.</p>
+        <p class="note" id="kimono-release-install">The server and the VS Code extension are at version 0.11.2. Coming from a version before 0.10.0, reindex your project once after updating. <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.2">Release notes</a>.</p>
         <p class="note">VS Code 1.106 or later and an MCP-capable assistant. Available hosts: macOS Apple Silicon, Linux ARM64/x64 and Windows x64. For remote environments, install the extension on the project host. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/vscode/README.md">Detailed installation guide</a>.</p>
       </div>
     </section>
@@ -579,6 +586,7 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
               <li><a href="install.html">Installation</a></li>
               <li><a href="kimono.html">Kimono RAG MCP</a></li>
               <li><a href="local-designer.html">Local Designer</a></li>
+              <li><a href="tameshigiri.html">TAMeshigiri</a></li>
             </ul>
           </div>
           <div class="footer-group">

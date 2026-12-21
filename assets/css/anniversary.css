@@ -1,0 +1,28 @@
+/* AI-KIDO — les 2 ans : l'arbre du héros fleurit (assets/js/anniversary.js).
+   Le script crée .anniv par-dessus l'image du héros ; sans script, rien ne s'affiche. */
+.anniv { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.anniv-sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.anniv-month { position: absolute; display: block; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; pointer-events: auto; }
+.anniv-month:focus-visible { outline: 3px solid var(--navy); outline-offset: 1px; box-shadow: 0 0 0 6px var(--cream); }
+.anniv.is-playing .anniv-month { pointer-events: none; }
+.anniv-tip { position: absolute; max-width: 250px; padding: 9px 14px; border-radius: 12px; background: rgba(var(--bg-rgb), .96); color: var(--fg); border: 1px solid var(--line); box-shadow: 0 14px 30px -16px rgba(17, 21, 36, .6); font-size: .9rem; line-height: 1.35; opacity: 0; transition: opacity .15s; }
+.anniv-tip.is-on { opacity: 1; }
+.anniv-tip b, .anniv-count b { display: block; font-family: var(--serif); font-size: 1.02rem; }
+.anniv-count { position: absolute; right: max(24px, calc((100vw - var(--max)) / 2)); bottom: 36px; min-width: 215px; padding: 8px 18px; border-radius: 16px; text-align: center; background: rgba(var(--bg-rgb), .94); color: var(--fg); font-size: .85rem; opacity: 0; transition: opacity .3s; }
+.anniv.is-playing .anniv-count { opacity: 1; }
+.hero .float { transition: opacity .3s; }
+.hero:has(.anniv.is-playing) .float { opacity: 0; }
+/* Sceau vermillon « 2 ans » : rejoue l'animation */
+.anniv-seal { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; padding: 0; display: grid; place-content: center; border: 0; border-radius: 13px 10px 14px 9px; background: #a8321f; color: #fff6e6; font-family: var(--serif); line-height: 1; text-align: center; text-decoration: none; cursor: pointer; pointer-events: auto; transform: rotate(-5deg); box-shadow: inset 0 0 0 3px #a8321f, inset 0 0 0 4.5px rgba(255, 246, 230, .8), 0 10px 22px -10px rgba(17, 21, 36, .7); transition: transform .2s, opacity .2s; }
+.anniv-seal b { font-size: 1.65rem; } .anniv-seal span { font-size: .85rem; letter-spacing: .04em; }
+.anniv-seal:hover { transform: rotate(0) scale(1.06); color: #fff6e6; }
+.anniv-seal:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.anniv.is-waiting .anniv-seal { opacity: 0; visibility: hidden; transform: rotate(-14deg) scale(1.9); }
+@media (max-width: 640px) {
+  .hero { position: relative; }
+  .anniv { bottom: auto; height: 300px; }
+  .anniv-month { display: none; }
+  .anniv-seal { width: 50px; height: 50px; margin: -25px 0 0 -25px; } .anniv-seal b { font-size: 1.3rem; } .anniv-seal span { font-size: .74rem; }
+  .anniv-count { right: 12px; bottom: 10px; min-width: 0; max-width: 235px; padding: 6px 12px; font-size: .78rem; }
+}
+@media (prefers-reduced-motion: reduce) { .anniv-tip, .anniv-count, .anniv-seal, .hero .float { transition: none; } }

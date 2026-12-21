@@ -7,10 +7,10 @@ import { PAGES, render, run } from './build-install.mjs';
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const page = (lang) => readFileSync(join(site, PAGES[lang]), 'utf8');
-const published = { version: '1.6.0', commands: 44, agents: 16, skills: 13, node: '24',
+const published = { version: '1.6.4', commands: 45, agents: 16, skills: 14, node: '24',
   hosts: ['claude-code', 'claude-cowork', 'copilot-vscode', 'copilot-github', 'codex', 'kiro-cli', 'zoo-code', 'devin', 'cursor', 'opencode', 'hermes', 'pi', 'atx', 'amazon-q', 'antigravity', 'copilot-cowork'] };
 
-test('rendering the published 1.6.0 values leaves the pages unchanged (only marked values are generated)', () => {
+test('rendering the published values leaves the pages unchanged (only marked values are generated)', () => {
   for (const lang of ['en', 'fr']) {
     const html = page(lang);
     const rendered = render(html, lang, published);
@@ -23,7 +23,7 @@ test('rendering the published 1.6.0 values leaves the pages unchanged (only mark
 test('a new release rewrites version, counts, words, table and descriptions, and refuses a host without text', () => {
   const next = { ...published, version: '9.9.9', skills: 12, hosts: ['claude-code', 'antigravity', 'copilot-cowork'] };
   const en = render(page('en'), 'en', next);
-  assert.ok(!en.includes('1.6.0'));
+  assert.ok(!en.includes('1.6.4'));
   assert.match(en, /npx @aikido-method\/cli@9\.9\.9 detect/);
   assert.match(en, /<span data-aikido="hosts-word">Three<\/span> distributions/);
   assert.match(en, /<span data-aikido="skills">12<\/span>/);
