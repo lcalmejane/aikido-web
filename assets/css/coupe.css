@@ -1,6 +1,6 @@
 /* TAMeshigiri — la coupe : les affirmations sans preuve sont tranchées, seule la preuve reste (assets/js/coupe.js).
    Le script crée .coupe dans l'en-tête ; sans script, rien ne s'affiche. */
-.coupe { position: absolute; z-index: 2; top: 44px; right: max(24px, calc((100vw - 1180px) / 2)); width: clamp(210px, 25vw, 330px); height: 138px; }
+.coupe { position: absolute; z-index: 2; top: 44px; left: var(--coupe-left, auto); width: clamp(210px, 25vw, 330px); height: 138px; }
 .coupe-sheet, .coupe-half { position: absolute; inset: 0; }
 .coupe-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 100%; padding: 14px 22px; border: 1.5px solid rgba(255, 214, 110, .95); border-radius: 6px; text-align: left; background: linear-gradient(115deg, rgba(255, 240, 190, .82), rgba(255, 250, 230, .92) 55%, rgba(255, 232, 165, .8)); box-shadow: inset 0 0 26px rgba(255, 205, 90, .5), 0 0 34px rgba(255, 205, 90, .45); color: #3a2208; font-family: var(--serif); font-size: clamp(1.1rem, 1.75vw, 1.45rem); line-height: 1.2; overflow-wrap: anywhere; }
 .coupe-face small { font-family: var(--sans); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8a3d1d; }

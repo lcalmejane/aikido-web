@@ -287,3 +287,14 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
 }
 @media (max-width: 560px) { .news-band .nb-label { display: none; } }
 .home-subnav .subnav-label { position: sticky; left: 0; z-index: 1; background: var(--bg); padding-right: 12px; box-shadow: 8px 0 8px -4px var(--bg); }
+
+/* Grand écran : l'image du héros reste entière (visages et pied de l'arbre), à côté du texte, et se fond dans la page */
+@media (min-width: 1360px) {
+  .hero { min-height: clamp(560px, 78vh, 960px); }
+  .hero .bg { left: auto; right: max(0px, calc(50vw - 1000px)); width: auto; height: 100%; aspect-ratio: 1344 / 768; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+  .hero::after { background: linear-gradient(90deg, rgba(var(--bg-rgb), 1) calc(50% - 560px), rgba(var(--bg-rgb), .9) calc(50% - 280px), rgba(var(--bg-rgb), .4) calc(50% - 20px), rgba(var(--bg-rgb), 0) calc(50% + 160px)); }
+  .hero .float { right: max(36px, calc(50vw - 964px)); }
+}
+@media (min-width: 2000px) {
+  .hero .bg { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 84%, transparent); }
+}

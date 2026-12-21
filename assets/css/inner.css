@@ -293,3 +293,9 @@ table.data tbody tr:last-child > * { border-bottom: 0; }
 .inner ol.howto li::marker { font-weight: 700; color: var(--accent); }
 .inner section h3[id] { margin-top: 40px; scroll-margin-top: 90px; }
 .inner .tl-title { margin-top: 48px; }
+
+/* Grand écran : l'en-tête grandit avec l'image, et le recadrage garde les visages */
+@media (min-width: 1360px) {
+  .page-head { min-height: max(440px, min(28vw, 700px)); }
+  .page-head .bg { object-position: 75% 18%; }
+}

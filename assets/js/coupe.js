@@ -59,7 +59,13 @@
 
   function el(tag, cls, parent) { var e = document.createElement(tag); e.className = cls; parent.appendChild(e); return e; }
   var box = el('div', 'coupe', head), img = head.querySelector('.bg');
-  function place() { box.style.setProperty('--coupe-bottom', img.offsetTop + img.offsetHeight + 'px'); }
+  /* La feuille se pose sur le mur libre, à droite du personnage : 71 % de la largeur de l'image, quel que soit le recadrage */
+  function place() {
+    var w = head.clientWidth, s = Math.max(img.offsetWidth / 1344, img.offsetHeight / 512);
+    var wall = (img.offsetWidth - 1344 * s) * 0.75 + 1344 * s * 0.71;
+    box.style.setProperty('--coupe-bottom', img.offsetTop + img.offsetHeight + 'px');
+    box.style.setProperty('--coupe-left', Math.min(wall, w - box.offsetWidth - 24) + 'px');
+  }
   place();
   window.addEventListener('resize', place);
   var proof = el(still ? 'div' : 'button', 'coupe-face coupe-proof', box);
