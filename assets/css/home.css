@@ -207,7 +207,7 @@ section { padding: clamp(72px, 9vw, 128px) 0; }
 .footer-tagline { margin: 16px 0 12px; color: var(--fg); font-weight: 600; }
 .footer-intro p { max-width: 32em; }
 .footer-nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.footer-group h2 { font: 600 1rem var(--sans); color: var(--fg); margin: 0 0 16px; }
+.site-footer .footer-group h2 { font: 600 1rem var(--sans); color: var(--fg); margin: 0 0 16px; }
 .footer-group ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .site-footer a:not(.footer-brand) { color: var(--muted); text-decoration: none; text-underline-offset: .2em; }
 .site-footer a:hover { color: var(--link); text-decoration: underline; }

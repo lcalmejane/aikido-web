@@ -22,6 +22,7 @@ URL: https://www.ai-kido.fr/
 | TAMeshigiri (test bench) | `tameshigiri.html` | `fr/tameshigiri.html` |
 | News | `news.html` | `fr/news.html` |
 | Technical friends (footer only) | `technical-friends.html` | `fr/technical-friends.html` |
+| Legal notice (footer only) | `legal.html` | `fr/legal.html` |
 
 Each page has a language switcher (`EN` / `FR`) and `hreflang` tags (`x-default` = EN).
 When adding a page, create both versions: `page.html` (EN) and `fr/page.html` (FR), and keep both switchers pointing to each other.

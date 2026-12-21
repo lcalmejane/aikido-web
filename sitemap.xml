@@ -126,6 +126,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/technical-friends.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/technical-friends.html"/>
   </url>
+  <url>
+    <loc>https://www.ai-kido.fr/legal.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/legal.html"/>
+  </url>
+  <url>
+    <loc>https://www.ai-kido.fr/fr/legal.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/legal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/legal.html"/>
+  </url>
   <!-- news:begin -->
   <url>
     <loc>https://www.ai-kido.fr/news.html</loc>
