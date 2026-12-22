@@ -44,7 +44,16 @@ function langBlocks(t, lang, here, other) {
   return { sw, foot };
 }
 
-function page(m, { lang, depthPrefix, here, other, title, description, canonical, alt, ogType, extraHead, main, bodyClass }) {
+/** Image de partage d'un article : copie JPG de son illustration sous assets/images/news/og/ (les réseaux lisent mal le WebP), sinon l'image du site. */
+function ogImage(m, asset) {
+  const fallback = { url: `${m.ui.site}/assets/images/og.jpg`, width: 1200, height: 628 };
+  if (!asset) return fallback;
+  const src = /\.(jpe?g|png)$/i.test(asset.src) ? asset.src : `assets/images/news/og/${path.basename(asset.src).replace(/\.[^.]+$/, '')}.jpg`;
+  if (!fs.existsSync(path.join(m.root, src))) return fallback;
+  return { url: `${m.ui.site}/${src}`, width: asset.width, height: asset.height };
+}
+
+function page(m, { lang, depthPrefix, here, other, title, description, canonical, alt, ogType, extraHead, main, bodyClass, asset }) {
   const sh = shell(m, lang);
   const t = m.ui.labels[lang];
   const { sw, foot } = langBlocks(t, lang, here, other);
@@ -52,7 +61,7 @@ function page(m, { lang, depthPrefix, here, other, title, description, canonical
   const header = fix(sh.header).replace(/<span class="lang"[\s\S]*?<\/span>/, sw);
   const footer = fix(sh.footer).replace(/<nav class="footer-languages"[\s\S]*?<\/nav>/, foot);
   const links = fix(sh.headLinks);
-  const img = `${m.ui.site}/assets/images/og.jpg`;
+  const og = ogImage(m, asset);
   // Les liens du <head> de l'historique FR sont déjà relatifs à fr/ (../assets) : le CSS ajouté ici doit remonter d'un niveau de plus.
   const css = `  <link rel="stylesheet" href="${depthPrefix}${lang === 'fr' ? '../' : ''}assets/css/news-layouts.css?v=${m.bundle.cssVersion || 1}">\n`;
   return `<!DOCTYPE html>
@@ -67,14 +76,14 @@ function page(m, { lang, depthPrefix, here, other, title, description, canonical
   <meta property="og:type" content="${ogType}">
   <meta property="og:locale" content="${t.ogLocale}">
   <meta property="og:locale:alternate" content="${t.ogAlt}">
-  <meta property="og:image" content="${img}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="628">
+  <meta property="og:image" content="${og.url}">
+  <meta property="og:image:width" content="${og.width}">
+  <meta property="og:image:height" content="${og.height}">
   <meta property="og:image:alt" content="${esc(alt)}">
   <meta property="og:url" content="${canonical.self}">
   <meta property="og:site_name" content="AI-KIDO">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="${img}">
+  <meta name="twitter:image" content="${og.url}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${canonical.self}">
   <link rel="alternate" hreflang="en" href="${canonical.en}">
@@ -222,7 +231,7 @@ export function renderArticle(m, lang, i) {
     inLanguage: lang, mainEntityOfPage: self, image: `${m.ui.site}/${m.assets[it.image].src}`, author: { '@type': 'Organization', name: 'AI-KIDO' }, publisher: { '@type': 'Organization', name: 'AI-KIDO' } };
   return page(m, {
     lang, depthPrefix: '../', here: `${it.slug}.html`, other: lang === 'fr' ? `../../news/${it.slug}.html` : `../fr/news/${it.slug}.html`,
-    title: `${c.title} – AI-KIDO`, description: c.summary, ogType: 'article', alt: m.assets[it.image].alt[lang],
+    title: `${c.title} – AI-KIDO`, description: c.summary, ogType: 'article', alt: m.assets[it.image].alt[lang], asset: m.assets[it.image],
     canonical: { self, en: urlFor(m, 'en', 'article', it.slug), fr: urlFor(m, 'fr', 'article', it.slug) },
     extraHead: `  <script type="application/ld+json">${jsonLd(ld)}</script>\n  <script src="${up}assets/js/news-navigation.js?v=1" defer></script>\n`, main,
   });

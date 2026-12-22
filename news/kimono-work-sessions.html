@@ -10,14 +10,14 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="fr_FR">
-  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="628">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/news/og/kimono-work-sessions.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="576">
   <meta property="og:image:alt" content="Kido, the small robot in a karate gi, presses a glowing golden seal onto a shared open notebook while three small helper robots kneel around the same low wooden table, brushes in hand">
   <meta property="og:url" content="https://www.ai-kido.fr/news/kimono-work-sessions.html">
   <meta property="og:site_name" content="AI-KIDO">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/news/og/kimono-work-sessions.jpg">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://www.ai-kido.fr/news/kimono-work-sessions.html">
   <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/kimono-work-sessions.html">
@@ -34,7 +34,7 @@
   <script src="../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../assets/css/home.css?v=15">
   <link rel="stylesheet" href="../assets/css/inner.css?v=16">
-  <link rel="stylesheet" href="../assets/css/news-layouts.css?v=5">
+  <link rel="stylesheet" href="../assets/css/news-layouts.css?v=6">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kimono RAG MCP 0.9.19: team knowledge, and one workbench for several agents","description":"From 0.9.10 to 0.9.19, Kimono RAG MCP shares a team’s knowledge, gives agents shorter answers, and lets the agents of one task work in the same folder without overwriting each other.","datePublished":"2026-12-09","inLanguage":"en","mainEntityOfPage":"https://www.ai-kido.fr/news/kimono-work-sessions.html","image":"https://www.ai-kido.fr/assets/images/news/kimono-work-sessions.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
   <script src="../assets/js/news-navigation.js?v=1" defer></script>
 </head>
@@ -122,7 +122,7 @@
         <h2 id="faster-than-one-worktree-per-agent">Faster than one worktree per agent</h2>
         <p>The repository’s test measures the same work done two ways: four agents make ten edits each. With Kimono RAG MCP, they all write through one session, and each saves a checkpoint. With Git alone, each agent has its own worktree, commits after every edit so the others can see it, and the branches are merged at the end.</p>
         <figure class="article-figure diagram">
-          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 160" role="img" aria-label="Horizontal bars compare the time for the same work: 155 ms with one shared Kimono session, 4,460 ms with one Git worktree per agent, one commit per edit and the merges." focusable="false"><title>Four agents, ten edits each (ms, median of 5 runs)</title><text class="dg-t" x="16" y="26">Shared Kimono session</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="8" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">155</text></g><text class="dg-s" x="16" y="70">one worktree for all, one checkpoint per agent</text><text class="dg-t" x="16" y="98">Git worktrees and merges</text><g class="dg-node" style="--i:1"><rect class="dg-track" x="16" y="107" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="107" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="122">4460</text></g><text class="dg-s" x="16" y="142">one worktree per agent, one commit per edit</text></svg>
+          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 160" role="img" aria-label="Horizontal bars compare the time for the same work: 155 ms with one shared Kimono session, 4,460 ms with one Git worktree per agent, one commit per edit and the merges." focusable="false"><title>Four agents, ten edits each (ms, median of 5 runs)</title><text class="dg-t" x="16" y="26">Shared Kimono session</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="8" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">155</text></g><text class="dg-s" x="16" y="70">one worktree for all, one checkpoint per agent</text><text class="dg-t" x="16" y="98">Git worktrees and merges</text><g class="dg-node" style="--i:1"><rect class="dg-track" x="16" y="107" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="107" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="122">4,460</text></g><text class="dg-s" x="16" y="142">one worktree per agent, one commit per edit</text></svg>
           <figcaption>Median of five runs of the test, version v0.9.19, on an Apple M4 Max, 9 December 2026.</figcaption>
         </figure>
         <p>In this test, the session finishes the same work about 29 times faster. The test is small and artificial: the Git way pays for creating worktrees, one commit per edit and the merges, which is exactly the work the session saves the agents.</p>
