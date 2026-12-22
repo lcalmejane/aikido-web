@@ -71,6 +71,7 @@ function page(m, { lang, depthPrefix, here, other, title, description, canonical
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <meta name="author" content="AI-KIDO">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="${ogType}">
@@ -80,7 +81,7 @@ function page(m, { lang, depthPrefix, here, other, title, description, canonical
   <meta property="og:image:width" content="${og.width}">
   <meta property="og:image:height" content="${og.height}">
   <meta property="og:image:alt" content="${esc(alt)}">
-  <meta property="og:url" content="${canonical.self}">
+${ogType === 'article' ? '  <meta property="article:author" content="AI-KIDO">\n' : ''}  <meta property="og:url" content="${canonical.self}">
   <meta property="og:site_name" content="AI-KIDO">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${og.url}">
