@@ -172,7 +172,7 @@ function bars(d, lang) {
     lines.forEach((l, k) => out.push(`<text class="dg-t" x="16" y="${y + 12 + k * 17}">${esc(l)}</text>`));
     y += lines.length * 17 + 4;
     const w = Math.max(6, Math.round((Number(n.value) / max) * 230));
-    out.push(`<g class="dg-node${n.accent ? ' dg-accent' : ''}" style="--i:${i}"><rect class="dg-track" x="16" y="${y}" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="${y}" width="${w}" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="${y + 15}">${esc(tx(n.unit, lang) || String(n.value))}</text></g>`);
+    out.push(`<g class="dg-node${n.accent ? ' dg-accent' : ''}" style="--i:${i}"><rect class="dg-track" x="16" y="${y}" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="${y}" width="${w}" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="${y + 15}">${esc(tx(n.unit, lang) || Number(n.value).toLocaleString(lang))}</text></g>`);
     y += 24;
     if (n.note) { const nl = wrapText(tx(n.note, lang), 52); nl.forEach((l, k) => out.push(`<text class="dg-s" x="16" y="${y + 11 + k * 15}">${esc(l)}</text>`)); y += nl.length * 15 + 2; }
     y += 10;

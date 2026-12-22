@@ -1,0 +1,233 @@
+{
+  "slug": "harness-measured",
+  "nature": "analysis",
+  "domains": [
+    "development",
+    "memory"
+  ],
+  "date": "2026-12-21",
+  "tag": {
+    "en": "Field notes",
+    "fr": "Retour d’expérience"
+  },
+  "image": "hero-harness-measured",
+  "layout": "revue",
+  "en": {
+    "title": "What a harness really changes: we measured Claude with and without AI-KIDO",
+    "summary": "Same tasks, same model, same checks. On a large project, both succeed as often; with the harness, the agent gets there in half the turns. On a small one, the harness writes the map you will need later.",
+    "body": [
+      "<p>You ask your assistant to rename three functions across a large project, or to find where a rule is really applied. It opens a file, searches, opens another, searches again. The answer is often right. What you cannot see is how much wandering it took, and whether giving the assistant a memory and a method changes anything at all.</p>",
+      "<p>We build such a harness, so we are badly placed to judge it by feel. We measured it instead.</p>",
+      {
+        "h2": "The same exam for everyone"
+      },
+      "<p>The first assistant is Claude Code on its own. The second is the same Claude Code, with AI-KIDO in the project: a knowledge base that describes the code, the way to prepare a task, and Kimono RAG MCP to search. Both use the same model, Claude Haiku 5.5, with the same rights and the same starting code.</p>",
+      "<p>The tasks look like an ordinary week: find which file does what, find the value of a setting, rename three identifiers everywhere, move a documentation page and all its links, document six folders, add five features at once. They run on a real project of about 460 files.</p>",
+      "<p>The checks are written before the first result, then never change. Each task starts from a fresh copy of the project and is played three times. {ref:1|TAMeshigiri}, our test bench, runs everything and does the comparison.</p>",
+      {
+        "h2": "Both pass. The road is not the same"
+      },
+      {
+        "stats": [
+          {
+            "value": "17 / 18",
+            "label": "tasks fully passed by Claude alone, and by Claude with AI-KIDO"
+          },
+          {
+            "value": "22 → 11.5",
+            "label": "agent turns per task with AI-KIDO"
+          },
+          {
+            "value": "12.4 → 5.3",
+            "label": "file searches by the agent’s own tools per task"
+          }
+        ]
+      },
+      "<p>The success rate does not move: 17 tasks out of 18 on each side. Claude is already good at this work, and a harness does not make it more clever.</p>",
+      "<p>What changes is the path. The agent reads its map of the project first, groups its questions, then acts. It needs about half the turns, a turn being one round trip between the model and its tools, and less than half the searches.</p>",
+      {
+        "diagram": "harness-measured-bars",
+        "caption": "Average per task on the large project, 18 tasks per side. Both gaps are beyond the margin of error."
+      },
+      "<p>The map has a price: the agent loads it, so the new text it reads per task grows by about a third. The time goes from 98 to 83 seconds and the average cost goes down too, but those two gaps stay within the margin of error. The bench marks them “to be confirmed”, and so do we.</p>",
+      {
+        "figure": "tameshigiri-033-bench-table",
+        "caption": "The full comparison in TAMeshigiri, with each gap and its margin of error. The second column is an earlier version of the harness, without preparation in passes."
+      },
+      {
+        "h2": "A small project today is a large one tomorrow"
+      },
+      "<p>We gave both assistants smaller work too: fix a page count, add a promo code, export a CSV, in a project of a few files. Each passed 30 tasks out of 30. With AI-KIDO just installed and no project memory yet, a task took 32 seconds on average, against 27 without it.</p>",
+      "<p>Those five seconds go into reading the method. What you get for them does not show on the first day: decisions, names and rules are written down while they are fresh, and while the project is still small enough to describe in one sitting.</p>",
+      "<p>Then the project grows. The promo code becomes a pricing engine, a second developer joins, a new session starts without any memory of the last one. The documentation is already there, and it has followed the code. Nobody has to stop for a week to explain five hundred files to an assistant.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "The harness once the project is large",
+            "items": [
+              "The whole code has to be read again",
+              "Past choices have to be guessed or asked",
+              "The detours have already been paid for"
+            ]
+          },
+          "right": {
+            "title": "The harness from day one",
+            "items": [
+              "The documentation grows with the code",
+              "Choices are written down when they are made",
+              "Each new session starts from the map"
+            ]
+          }
+        }
+      },
+      {
+        "h2": "What a failed task taught us"
+      },
+      "<p>One task in the set asked for the exact value of a list of settings. It is the only one that failed, sometimes for one assistant, sometimes for the other. Going through the runs, we found one weak spot in our own advice: an example told the agent to limit its very first search to one folder, which can hide an answer that sits in another.</p>",
+      "<p>{ref:2|AI-KIDO 1.6.4} fixes it: the agent searches the whole project first, and narrows down only to a folder it has seen. We then tried one more rule, written for this task alone. The bench showed no gain, so we took it out: every line of a harness is read at every task, and has to earn its place.</p>",
+      "<p>That is the real use of a measurement like this one. It does not only tell you whether a tool is good. It tells you which advice to keep.</p>",
+      {
+        "callout": "Write the checks before you look at the results, play each task several times, and believe a gap only when it is larger than its margin of error.",
+        "title": "To compare two assistants at home"
+      },
+      {
+        "h2": "Try it on your project"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.4 init --mode STANDARD",
+        "lang": "bash",
+        "caption": "Run it in your project: this shows the files to install; add <code>--yes</code> to apply."
+      },
+      {
+        "steps": [
+          "Install AI-KIDO in the project you are working on, large or just started.",
+          "Ask your assistant for <code>/init-aikido</code>: it reads the code and writes the first map of the project, which you review.",
+          "Give it a task you already know the answer to, once with the harness and once without, and compare the paths."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "TAMeshigiri",
+            "url": "https://www.ai-kido.fr/tameshigiri.html"
+          },
+          {
+            "publisher": "GitHub",
+            "title": "AI-KIDO changelog",
+            "url": "https://github.com/lcalmejane/aikido/blob/main/CHANGELOG.md"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Ce qu’un harnais change vraiment : nous avons mesuré Claude avec et sans AI-KIDO",
+    "summary": "Mêmes tâches, même modèle, mêmes contrôles. Sur un grand projet, l’agent y arrive en deux fois moins de tours avec le harnais. Sur un petit, le harnais écrit déjà la carte dont vous aurez besoin demain.",
+    "body": [
+      "<p>Vous demandez à votre assistant de renommer trois fonctions dans un grand projet, ou de trouver où une règle est vraiment appliquée. Il ouvre un fichier, cherche, en ouvre un autre, cherche encore. La réponse est souvent juste. Ce que vous ne voyez pas, c’est le nombre de détours qu’il a faits, ni si une mémoire et une méthode y changent quelque chose.</p>",
+      "<p>Nous construisons un tel harnais : nous sommes donc mal placés pour le juger à l’impression. Alors nous l’avons mesuré.</p>",
+      {
+        "h2": "Le même examen pour tous"
+      },
+      "<p>Le premier assistant est Claude Code, seul. Le second est le même Claude Code, avec AI-KIDO dans le projet : une base de connaissance qui décrit le code, une façon de préparer les tâches, et Kimono RAG MCP pour chercher. Les deux utilisent le même modèle, Claude Haiku 5.5, avec les mêmes droits et le même code de départ.</p>",
+      "<p>Les tâches ressemblent à une semaine ordinaire : trouver quel fichier fait quoi, retrouver la valeur d’un réglage, renommer trois identifiants partout, déplacer une page de documentation et tous ses liens, documenter six dossiers, ajouter cinq évolutions d’un coup. Elles se jouent sur un vrai projet d’environ 460 fichiers.</p>",
+      "<p>Les contrôles sont écrits avant le premier résultat, puis ne changent plus. Chaque tâche part d’une copie neuve du projet et se joue trois fois. {ref:1|TAMeshigiri}, notre banc de test, lance le tout et fait la comparaison.</p>",
+      {
+        "h2": "Les deux réussissent. Le chemin n’est pas le même"
+      },
+      {
+        "stats": [
+          {
+            "value": "17 / 18",
+            "label": "tâches entièrement réussies par Claude seul, et par Claude avec AI-KIDO"
+          },
+          {
+            "value": "22 → 11,5",
+            "label": "tours de l’agent par tâche avec AI-KIDO"
+          },
+          {
+            "value": "12,4 → 5,3",
+            "label": "recherches par tâche avec les outils natifs de l’agent"
+          }
+        ]
+      },
+      "<p>Le taux de réussite ne bouge pas : 17 tâches sur 18 de chaque côté. Claude sait déjà faire ce travail, et un harnais ne le rend pas plus intelligent.</p>",
+      "<p>Ce qui change, c’est le chemin. L’agent lit d’abord la carte du projet, regroupe ses questions, puis agit. Il lui faut environ deux fois moins de tours, un tour étant un aller-retour entre le modèle et ses outils, et moins de la moitié des recherches.</p>",
+      {
+        "diagram": "harness-measured-bars",
+        "caption": "Moyenne par tâche sur le grand projet, 18 tâches de chaque côté. Les deux écarts dépassent la marge d’erreur."
+      },
+      "<p>Cette carte a un prix : l’agent la charge, et le texte nouveau qu’il lit par tâche augmente d’environ un tiers. Le temps passe de 98 à 83 secondes et le coût moyen baisse aussi, mais ces deux écarts restent dans la marge d’erreur. Le banc les classe « à confirmer », et nous aussi.</p>",
+      {
+        "figure": "tameshigiri-033-bench-table",
+        "caption": "La comparaison complète dans TAMeshigiri, avec chaque écart et sa marge d’erreur. La deuxième colonne est une version antérieure du harnais, sans la préparation par passes."
+      },
+      {
+        "h2": "Un petit projet aujourd’hui est un grand projet demain"
+      },
+      "<p>Nous avons aussi donné aux deux assistants des travaux plus petits : corriger une pagination, ajouter un code promo, exporter un CSV, dans un projet de quelques fichiers. Chacun a réussi 30 tâches sur 30. Avec AI-KIDO tout juste installé, encore sans mémoire du projet, une tâche a pris 32 secondes en moyenne, contre 27 sans lui.</p>",
+      "<p>Ces cinq secondes servent à lire la méthode. Ce qu’elles rapportent ne se voit pas le premier jour : les décisions, les noms et les règles s’écrivent pendant qu’ils sont frais, et pendant que le projet est encore assez petit pour être décrit d’une traite.</p>",
+      "<p>Puis le projet grandit. Le code promo devient un moteur de tarifs, un deuxième développeur arrive, une nouvelle session démarre sans aucun souvenir de la précédente. La documentation est déjà là, et elle a suivi le code. Personne n’a besoin de s’arrêter une semaine pour expliquer cinq cents fichiers à un assistant.</p>",
+      {
+        "compare": {
+          "left": {
+            "title": "Le harnais une fois le projet devenu grand",
+            "items": [
+              "Tout le code est à relire",
+              "Les choix passés sont à deviner ou à demander",
+              "Les détours ont déjà été payés"
+            ]
+          },
+          "right": {
+            "title": "Le harnais dès le premier jour",
+            "items": [
+              "La documentation grandit avec le code",
+              "Les choix s’écrivent quand on les fait",
+              "Chaque nouvelle session part de la carte"
+            ]
+          }
+        }
+      },
+      {
+        "h2": "Ce qu’une tâche ratée nous a appris"
+      },
+      "<p>Une des tâches demandait la valeur exacte d’une liste de réglages. C’est la seule qui a échoué, tantôt pour un assistant, tantôt pour l’autre. En relisant les exécutions, nous avons trouvé un point faible dans nos propres conseils : un exemple disait à l’agent de limiter sa toute première recherche à un dossier, ce qui peut cacher une réponse rangée ailleurs.</p>",
+      "<p>{ref:2|AI-KIDO 1.6.4} le corrige : l’agent cherche d’abord dans tout le projet, et ne se limite ensuite qu’à un dossier qu’il a vu. Nous avons ensuite essayé une règle de plus, écrite pour cette seule tâche. Le banc n’a montré aucun gain, nous l’avons retirée : chaque ligne d’un harnais est relue à chaque tâche, elle doit mériter sa place.</p>",
+      "<p>C’est là le vrai usage d’une telle mesure. Elle ne dit pas seulement si un outil est bon. Elle dit quels conseils garder.</p>",
+      {
+        "callout": "Écrivez les contrôles avant de regarder les résultats, jouez chaque tâche plusieurs fois, et ne croyez un écart que s’il dépasse sa marge d’erreur.",
+        "title": "Pour comparer deux assistants chez vous"
+      },
+      {
+        "h2": "Essayez sur votre projet"
+      },
+      {
+        "code": "npx @aikido-method/cli@1.6.4 init --mode STANDARD",
+        "lang": "bash",
+        "caption": "À lancer dans votre projet : la commande montre les fichiers à installer ; ajoutez <code>--yes</code> pour appliquer."
+      },
+      {
+        "steps": [
+          "Installez AI-KIDO dans le projet sur lequel vous travaillez, grand ou à peine commencé.",
+          "Demandez <code>/init-aikido</code> à votre assistant : il lit le code et écrit la première carte du projet, que vous relisez.",
+          "Donnez-lui une tâche dont vous connaissez déjà la réponse, une fois avec le harnais et une fois sans, puis comparez les chemins."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "TAMeshigiri",
+            "url": "https://www.ai-kido.fr/fr/tameshigiri.html"
+          },
+          {
+            "publisher": "GitHub",
+            "title": "Journal des versions d’AI-KIDO",
+            "url": "https://github.com/lcalmejane/aikido/blob/main/CHANGELOG.md"
+          }
+        ]
+      }
+    ]
+  }
+}

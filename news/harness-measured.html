@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What a harness really changes: we measured Claude with and without AI-KIDO – AI-KIDO</title>
+  <meta name="description" content="Same tasks, same model, same checks. On a large project, both succeed as often; with the harness, the agent gets there in half the turns. On a small one, the harness writes the map you will need later.">
+  <meta property="og:title" content="What a harness really changes: we measured Claude with and without AI-KIDO – AI-KIDO">
+  <meta property="og:description" content="Same tasks, same model, same checks. On a large project, both succeed as often; with the harness, the agent gets there in half the turns. On a small one, the harness writes the map you will need later.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/news/og/harness-measured.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="576">
+  <meta property="og:image:alt" content="In a dojo, Kido, the AI-KIDO robot, and an engineer in a white keikogi compare two identical targets under a golden balance that stands level">
+  <meta property="og:url" content="https://www.ai-kido.fr/news/harness-measured.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/news/og/harness-measured.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/news/harness-measured.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/harness-measured.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/harness-measured.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/harness-measured.html">
+  <link rel="icon" href="../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../assets/css/home.css?v=15">
+  <link rel="stylesheet" href="../assets/css/inner.css?v=16">
+  <link rel="stylesheet" href="../assets/css/news-layouts.css?v=6">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What a harness really changes: we measured Claude with and without AI-KIDO","description":"Same tasks, same model, same checks. On a large project, both succeed as often; with the harness, the agent gets there in half the turns. On a small one, the harness writes the map you will need later.","datePublished":"2026-12-21","inLanguage":"en","mainEntityOfPage":"https://www.ai-kido.fr/news/harness-measured.html","image":"https://www.ai-kido.fr/assets/images/news/harness-measured.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary>Method <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Home</a>
+            <a href="../harness.html">Harness creation</a>
+            <a href="../wysiwyp.html">WYSIWYP</a>
+            <a href="../history.html">History</a>
+          </div>
+        </details>
+        <a href="../install.html">Install</a>
+        <a href="../news.html" aria-current="page">News</a>
+        <details class="nav-group">
+          <summary>Tools <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+            <a href="../tameshigiri.html">TAMeshigiri</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Language">
+          <a class="active" href="harness-measured.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="../fr/news/harness-measured.html" hreflang="fr" lang="fr">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-revue hero-wide w-narrow acc-navy lead-plain h2-numbered title-normal meta-byline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← All news</a></p>
+        <header class="article-head">
+          <p class="news-meta byline"><span class="by">By <strong>AI-KIDO</strong></span><span class="sep" aria-hidden="true">·</span><time datetime="2026-12-21">21 December 2026</time><span class="sep" aria-hidden="true">·</span><span class="read">5 min read</span><span class="tag">Field notes</span></p>
+          <h1>What a harness really changes: we measured Claude with and without AI-KIDO</h1>
+          <p class="lead">Same tasks, same model, same checks. On a large project, both succeed as often; with the harness, the agent gets there in half the turns. On a small one, the harness writes the map you will need later.</p>
+        </header>
+        <img class="article-hero" src="../assets/images/news/harness-measured.webp" alt="In a dojo, Kido, the AI-KIDO robot, and an engineer in a white keikogi compare two identical targets under a golden balance that stands level" width="960" height="576" decoding="async">
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>In this article</summary><nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#the-same-exam-for-everyone">The same exam for everyone</a></li><li><a href="#both-pass-the-road-is-not-the-same">Both pass. The road is not the same</a></li><li><a href="#a-small-project-today-is-a-large-one-tomorrow">A small project today is a large one tomorrow</a></li><li><a href="#what-a-failed-task-taught-us">What a failed task taught us</a></li><li><a href="#try-it-on-your-project">Try it on your project</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Try AI-KIDO</summary><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside></details>
+        </div>
+          <nav class="article-toc" aria-label="In this article"><strong>In this article</strong><ol><li><a href="#the-same-exam-for-everyone">The same exam for everyone</a></li><li><a href="#both-pass-the-road-is-not-the-same">Both pass. The road is not the same</a></li><li><a href="#a-small-project-today-is-a-large-one-tomorrow">A small project today is a large one tomorrow</a></li><li><a href="#what-a-failed-task-taught-us">What a failed task taught us</a></li><li><a href="#try-it-on-your-project">Try it on your project</a></li></ol></nav><aside class="article-cta" aria-label="Try AI-KIDO"><strong>Try AI-KIDO</strong><p>Install the Memory Bank in one command and let your assistant read it.</p><a class="cta-btn" href="../install.html">Install</a></aside>
+          <div class="article-body">
+          <p>You ask your assistant to rename three functions across a large project, or to find where a rule is really applied. It opens a file, searches, opens another, searches again. The answer is often right. What you cannot see is how much wandering it took, and whether giving the assistant a memory and a method changes anything at all.</p>
+        <p>We build such a harness, so we are badly placed to judge it by feel. We measured it instead.</p>
+        <h2 id="the-same-exam-for-everyone">The same exam for everyone</h2>
+        <p>The first assistant is Claude Code on its own. The second is the same Claude Code, with AI-KIDO in the project: a knowledge base that describes the code, the way to prepare a task, and Kimono RAG MCP to search. Both use the same model, Claude Haiku 5.5, with the same rights and the same starting code.</p>
+        <p>The tasks look like an ordinary week: find which file does what, find the value of a setting, rename three identifiers everywhere, move a documentation page and all its links, document six folders, add five features at once. They run on a real project of about 460 files.</p>
+        <p>The checks are written before the first result, then never change. Each task starts from a fresh copy of the project and is played three times. <a class="src" href="https://www.ai-kido.fr/tameshigiri.html" title="AI-KIDO — TAMeshigiri" rel="noopener noreferrer" target="_blank">TAMeshigiri</a>, our test bench, runs everything and does the comparison.</p>
+        <h2 id="both-pass-the-road-is-not-the-same">Both pass. The road is not the same</h2>
+        <ul class="stats">
+          <li><strong>17 / 18</strong><span>tasks fully passed by Claude alone, and by Claude with AI-KIDO</span></li>
+          <li><strong>22 → 11.5</strong><span>agent turns per task with AI-KIDO</span></li>
+          <li><strong>12.4 → 5.3</strong><span>file searches by the agent’s own tools per task</span></li>
+        </ul>
+        <p>The success rate does not move: 17 tasks out of 18 on each side. Claude is already good at this work, and a harness does not make it more clever.</p>
+        <p>What changes is the path. The agent reads its map of the project first, groups its questions, then acts. It needs about half the turns, a turn being one round trip between the model and its tools, and less than half the searches.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 304" role="img" aria-label="Horizontal bars: per task, Claude alone takes 22 turns and 12.4 searches with its own tools; Claude with AI-KIDO takes 11.5 turns and 5.3 searches." focusable="false"><title>Turns and searches per task</title><text class="dg-t" x="16" y="26">Turns, Claude alone</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">22</text></g><text class="dg-s" x="16" y="70">round trips with its tools</text><text class="dg-t" x="16" y="98">Turns, with AI-KIDO</text><g class="dg-node dg-accent" style="--i:1"><rect class="dg-track" x="16" y="107" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="107" width="120" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="122">11.5</text></g><text class="dg-s" x="16" y="142">it prepares, then groups</text><text class="dg-t" x="16" y="170">Searches, Claude alone</text><g class="dg-node" style="--i:2"><rect class="dg-track" x="16" y="179" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="179" width="130" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="194">12.4</text></g><text class="dg-s" x="16" y="214">file by file</text><text class="dg-t" x="16" y="242">Searches, with AI-KIDO</text><g class="dg-node dg-accent" style="--i:3"><rect class="dg-track" x="16" y="251" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="251" width="55" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="266">5.3</text></g><text class="dg-s" x="16" y="286">the rest goes through Kimono</text></svg>
+          <figcaption>Average per task on the large project, 18 tasks per side. Both gaps are beyond the margin of error.</figcaption>
+        </figure>
+        <p>The map has a price: the agent loads it, so the new text it reads per task grows by about a third. The time goes from 98 to 83 seconds and the average cost goes down too, but those two gaps stay within the margin of error. The bench marks them “to be confirmed”, and so do we.</p>
+        <figure class="article-figure">
+          <img src="../assets/images/tameshigiri/tam-bench-table-en.webp" alt="TAMeshigiri comparison table for the large project: Claude alone, AI-KIDO with Kimono, and AI-KIDO with Kimono and preparation in passes, indicator by indicator, each with its margin of error and a verdict of better, worse or to be confirmed" width="1400" height="1217" loading="lazy" decoding="async">
+          <figcaption>The full comparison in TAMeshigiri, with each gap and its margin of error. The second column is an earlier version of the harness, without preparation in passes.</figcaption>
+        </figure>
+        <h2 id="a-small-project-today-is-a-large-one-tomorrow">A small project today is a large one tomorrow</h2>
+        <p>We gave both assistants smaller work too: fix a page count, add a promo code, export a CSV, in a project of a few files. Each passed 30 tasks out of 30. With AI-KIDO just installed and no project memory yet, a task took 32 seconds on average, against 27 without it.</p>
+        <p>Those five seconds go into reading the method. What you get for them does not show on the first day: decisions, names and rules are written down while they are fresh, and while the project is still small enough to describe in one sitting.</p>
+        <p>Then the project grows. The promo code becomes a pricing engine, a second developer joins, a new session starts without any memory of the last one. The documentation is already there, and it has followed the code. Nobody has to stop for a week to explain five hundred files to an assistant.</p>
+        <div class="compare"><div class="compare-col compare-before"><h3>The harness once the project is large</h3><ul><li>The whole code has to be read again</li><li>Past choices have to be guessed or asked</li><li>The detours have already been paid for</li></ul></div><div class="compare-col compare-after"><h3>The harness from day one</h3><ul><li>The documentation grows with the code</li><li>Choices are written down when they are made</li><li>Each new session starts from the map</li></ul></div></div>
+        <h2 id="what-a-failed-task-taught-us">What a failed task taught us</h2>
+        <p>One task in the set asked for the exact value of a list of settings. It is the only one that failed, sometimes for one assistant, sometimes for the other. Going through the runs, we found one weak spot in our own advice: an example told the agent to limit its very first search to one folder, which can hide an answer that sits in another.</p>
+        <p><a class="src" href="https://github.com/lcalmejane/aikido/blob/main/CHANGELOG.md" title="GitHub — AI-KIDO changelog" rel="noopener noreferrer" target="_blank">AI-KIDO 1.6.4</a> fixes it: the agent searches the whole project first, and narrows down only to a folder it has seen. We then tried one more rule, written for this task alone. The bench showed no gain, so we took it out: every line of a harness is read at every task, and has to earn its place.</p>
+        <p>That is the real use of a measurement like this one. It does not only tell you whether a tool is good. It tells you which advice to keep.</p>
+        <aside class="callout"><strong class="callout-title">To compare two assistants at home</strong><p>Write the checks before you look at the results, play each task several times, and believe a gap only when it is larger than its margin of error.</p></aside>
+        <h2 id="try-it-on-your-project">Try it on your project</h2>
+        <figure class="code-block">
+          <div class="code-lang">bash</div>
+          <pre tabindex="0"><code class="language-bash">npx @aikido-method/cli@1.6.4 init --mode STANDARD</code></pre>
+          <figcaption>Run it in your project: this shows the files to install; add <code>--yes</code> to apply.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>Install AI-KIDO in the project you are working on, large or just started.</li>
+          <li>Ask your assistant for <code>/init-aikido</code>: it reads the code and writes the first map of the project, which you review.</li>
+          <li>Give it a task you already know the answer to, once with the harness and once without, and compare the paths.</li>
+        </ol>
+        <ol class="references" aria-label="References">
+          <li id="ref-1"><span class="ref-pub">AI-KIDO</span> <a href="https://www.ai-kido.fr/tameshigiri.html" rel="noopener noreferrer" target="_blank">TAMeshigiri</a></li>
+          <li id="ref-2"><span class="ref-pub">GitHub</span> <a href="https://github.com/lcalmejane/aikido/blob/main/CHANGELOG.md" rel="noopener noreferrer" target="_blank">AI-KIDO changelog</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="News">
+          <a class="older" href="tameshigiri-033.html" rel="prev">Older : TAMeshigiri 0.3.3: a contract on the code you already have, and an agent that works until a run proves it →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Give your AI a memory. Give your team a method.</p>
+          <p>Structure knowledge, share rules and build the harnesses your projects need.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-group">
+            <h2>The method</h2>
+            <ul>
+              <li><a href=".././">Discover AI-KIDO</a></li>
+              <li><a href="../harness.html">Create a harness</a></li>
+              <li><a href="../wysiwyp.html">WYSIWYP</a></li>
+              <li><a href="../history.html">Our story</a></li>
+              <li><a href="../news.html">News</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+              <li><a href="../tameshigiri.html">TAMeshigiri</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Kimono RAG MCP benchmarks</a></li>
+              <li><a href="../technical-friends.html">Technical friends</a></li>
+              <li><a href="../legal.html">Legal notice</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Method licensed under MIT</a>
+        <nav class="footer-languages" aria-label="Language">
+          <a href="harness-measured.html" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="../fr/news/harness-measured.html" hreflang="fr" lang="fr">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Driven by the AI-KIDO method · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

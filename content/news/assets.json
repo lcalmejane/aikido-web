@@ -361,6 +361,15 @@
         "fr": "Panneau Tatami Core Agent, aperçu de développement avec des données de démonstration, relié à un Core Agent distant : une tâche à relire est ouverte, et sa section Sur ce poste explique comment récupérer le résultat : télécharger le lot, puis lancer aikido task result pull --file dans le projet du poste, avec un aperçu d’abord et une écriture sans commit"
       }
     },
+    "hero-harness-measured": {
+      "src": "assets/images/news/harness-measured.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "In a dojo, Kido, the AI-KIDO robot, and an engineer in a white keikogi compare two identical targets under a golden balance that stands level",
+        "fr": "Dans un dojo, Kido, le robot d’AI-KIDO, et une ingénieure en keikogi blanc comparent deux cibles identiques sous une balance dorée à l’équilibre"
+      }
+    },
     "hero-tameshigiri-033": {
       "src": "assets/images/news/tameshigiri-033-kido.webp",
       "width": 960,

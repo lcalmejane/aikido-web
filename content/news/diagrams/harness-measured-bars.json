@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "harness-measured-bars",
+  "type": "bars",
+  "title": {
+    "en": "Turns and searches per task",
+    "fr": "Tours et recherches par tâche"
+  },
+  "desc": {
+    "en": "Horizontal bars: per task, Claude alone takes 22 turns and 12.4 searches with its own tools; Claude with AI-KIDO takes 11.5 turns and 5.3 searches.",
+    "fr": "Barres horizontales : par tâche, Claude seul fait 22 tours et 12,4 recherches avec ses outils natifs ; Claude avec AI-KIDO fait 11,5 tours et 5,3 recherches."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Turns, Claude alone",
+        "fr": "Tours, Claude seul"
+      },
+      "value": 22,
+      "note": {
+        "en": "round trips with its tools",
+        "fr": "allers-retours avec ses outils"
+      }
+    },
+    {
+      "label": {
+        "en": "Turns, with AI-KIDO",
+        "fr": "Tours, avec AI-KIDO"
+      },
+      "value": 11.5,
+      "note": {
+        "en": "it prepares, then groups",
+        "fr": "il prépare, puis regroupe"
+      },
+      "accent": true
+    },
+    {
+      "label": {
+        "en": "Searches, Claude alone",
+        "fr": "Recherches, Claude seul"
+      },
+      "value": 12.4,
+      "note": {
+        "en": "file by file",
+        "fr": "de fichier en fichier"
+      }
+    },
+    {
+      "label": {
+        "en": "Searches, with AI-KIDO",
+        "fr": "Recherches, avec AI-KIDO"
+      },
+      "value": 5.3,
+      "note": {
+        "en": "the rest goes through Kimono",
+        "fr": "le reste passe par Kimono"
+      },
+      "accent": true
+    }
+  ]
+}

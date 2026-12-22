@@ -136,7 +136,7 @@
 .dg-animated .dg-flow { stroke-dasharray: 6 7; animation: dg-dash 1.4s linear infinite; }
 .dg-track { fill: var(--bg-alt); }
 .dg-bar { fill: var(--accent); }
-.dg-accent .dg-bar { fill: var(--nl-accent, var(--accent)); }
+.dg-svg .dg-accent .dg-bar { fill: var(--nl-accent, var(--accent)); }
 .dg-head { fill: var(--accent); }
 .dg-dot { fill: var(--accent); }
 .dg-vs { fill: var(--accent); }
