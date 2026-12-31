@@ -13,8 +13,8 @@
   "image": "hero-tameshigiri-040",
   "layout": "classic",
   "en": {
-    "title": "TAMeshigiri 0.4.0: the score did not move, but one sentence just broke",
-    "summary": "TAMeshigiri now judges every sentence, file or input one by one, names the one that breaks, replays a few well-chosen cases, and measures the real world through any MCP server.",
+    "title": "TAMeshigiri 0.4.2: the score did not move, but one sentence just broke",
+    "summary": "TAMeshigiri now judges every sentence, file or input one by one, names the one that breaks, replays a few well-chosen cases, and measures the real world, through an MCP server or with one of its twelve ready-made probes.",
     "body": [
       "<p>Nora is building the assistant of her home. People talk to it as they would to someone: “Turn on the living room lamp”, “I’m cold”, “Shh, the baby is asleep”. She keeps forty test sentences, and thirty-six of them trigger the right action. This morning she teaches it that “I can’t see a thing” means turning the lamp on, then plays her forty sentences again. Thirty-six, like yesterday.</p>",
       "<p>So nothing moved? In fact one sentence was won and another was lost. “I can’t see a thing with this sun, close the shutters” now turns on the lamp.</p>",
@@ -39,7 +39,7 @@
           }
         }
       },
-      "<p>With version 0.4.0, TAMeshigiri, TAM for short, no longer stops at the percentage. Nora’s program returns what it understood for each sentence, never whether it is right. The bench compares, sentence by sentence, and the run turns red even though the 90 % has not moved.</p>",
+      "<p>With version 0.4.2, TAMeshigiri, TAM for short, no longer stops at the percentage. Nora’s program returns what it understood for each sentence, never whether it is right. The bench compares, sentence by sentence, and the run turns red even though the 90 % has not moved.</p>",
       {
         "figure": "tameshigiri-040-cases",
         "caption": "The run after the change. The lost sentence comes first, with what the assistant did and what was expected; the one just won is marked as passing again. Demonstration project, with a small rule-based assistant."
@@ -97,11 +97,22 @@
       },
       "<p>The same goes for a calendar, a ticketing tool or a database, as soon as an MCP server gives access to it. TAM can start the server itself or join it at an address.</p>",
       {
+        "h2": "What if the probe already exists?"
+      },
+      "<p>Nora wrote that link to the light meter herself. Next time, she will first look at what ships with TAM: twelve ready-made probes, small programs that act on what is tested or measure it. There are some for light, web pages, Windows and Java applications, the terminal, spreadsheets, language models and the mainframe.</p>",
+      "<p>No need to know their names. Her coding agent searches TAM in her own words, “measure the light in a room”, and lands on the light probe. It reads the card of the probe before copying anything: what it measures and in which unit, its settings, what must be installed.</p>",
+      {
+        "code": "$ tameshigiri probe show light\n…\n## ART-light-room\n\nLight measured in the room\n…\n**Measures**\n\n- `lux` (number, lx)\n- `kelvin` (number, K)\n…",
+        "lang": "text",
+        "caption": "Part of the card of the light probe. An agent reads the same card through MCP."
+      },
+      "<p>If it fits, <code>tameshigiri probe get light</code> shows the files to add to the project and writes nothing until it is confirmed. Made-up lamps come with it, so Nora can try it without touching the ones at home. And when no probe fits, libraries for thirteen languages help write a new one.</p>",
+      {
         "h2": "Update and try it"
       },
-      "<p>Error messages now follow your language, English or French, in the web pages, in VS Code and in the terminal. The rest works as before: the benches you already have need no change.</p>",
+      "<p>The VS Code extension now exists in French as well as English: menus, questions and settings. Error messages follow your language everywhere, in the web pages, in VS Code and in the terminal, and they are written in words: “0 is below 200” when the lamp brings nothing. A badly written file no longer blocks the others: TAM says what is wrong in that one and reads the rest. The benches you already have need no change.</p>",
       {
-        "code": "npm install -g @aikido-method/tameshigiri-cli\n\n# judge case by case\ntameshigiri docs get guides/cases.md\n\n# act and measure through an MCP server\ntameshigiri docs get guides/mcp.md",
+        "code": "npm install -g @aikido-method/tameshigiri-cli\n\n# see the probes that ship with TAM\ntameshigiri probe list\n\n# judge case by case\ntameshigiri docs get guides/cases.md\n\n# act and measure through an MCP server\ntameshigiri docs get guides/mcp.md",
         "lang": "bash",
         "caption": "The guides ship with TAM. In VS Code, updating the extension is enough."
       },
@@ -110,6 +121,7 @@
           "Return your sentences, files or inputs as cases.",
           "Accept today’s misses with a reason, from the page of the run.",
           "Label your cases, then replay a few of them at each small change.",
+          "Before writing a probe, check whether it already exists.",
           "New to TAM? Start with the <a href=\"tameshigiri.html#install\">TAMeshigiri page</a>."
         ]
       },
@@ -135,8 +147,8 @@
     ]
   },
   "fr": {
-    "title": "TAMeshigiri 0.4.0 : le score n’a pas bougé, mais une phrase vient de casser",
-    "summary": "TAMeshigiri juge maintenant chaque phrase, fichier ou entrée, nomme ce qui casse, rejoue quelques cas bien choisis et mesure le monde réel à travers n’importe quel serveur MCP.",
+    "title": "TAMeshigiri 0.4.2 : le score n’a pas bougé, mais une phrase vient de casser",
+    "summary": "TAMeshigiri juge maintenant chaque phrase, fichier ou entrée, nomme ce qui casse, rejoue quelques cas bien choisis et mesure le monde réel, par un serveur MCP ou avec l’une de ses douze sondes prêtes à l’emploi.",
     "body": [
       "<p>Nora met au point l’assistant de sa maison. On lui parle comme à quelqu’un : « Allume la lampe du salon », « J’ai froid », « Chut, le bébé dort ». Elle garde quarante phrases d’essai, et trente-six déclenchent la bonne action. Ce matin, elle lui apprend que « On n’y voit rien » veut dire allumer la lampe, puis rejoue ses quarante phrases. Trente-six, comme hier.</p>",
       "<p>Rien n’a bougé, alors ? En fait, une phrase a été gagnée et une autre perdue. « On n’y voit rien avec ce soleil, baisse les volets » allume maintenant la lampe.</p>",
@@ -161,7 +173,7 @@
           }
         }
       },
-      "<p>Avec la version 0.4.0, TAMeshigiri, TAM pour les intimes, ne s’arrête plus au pourcentage. Le programme de Nora rend ce qu’il a compris de chaque phrase, sans jamais dire si c’est juste. Le banc compare, phrase par phrase, et l’exécution passe au rouge alors que les 90 % n’ont pas bougé.</p>",
+      "<p>Avec la version 0.4.2, TAMeshigiri, TAM pour les intimes, ne s’arrête plus au pourcentage. Le programme de Nora rend ce qu’il a compris de chaque phrase, sans jamais dire si c’est juste. Le banc compare, phrase par phrase, et l’exécution passe au rouge alors que les 90 % n’ont pas bougé.</p>",
       {
         "figure": "tameshigiri-040-cases",
         "caption": "L’exécution après la modification. La phrase perdue vient en premier, avec ce que l’assistant a fait et ce qu’on attendait ; celle qui vient d’être gagnée est marquée « Réussit à nouveau ». Projet de démonstration, avec un petit assistant à base de règles."
@@ -219,11 +231,22 @@
       },
       "<p>Il en va de même pour un agenda, un outil de tickets ou une base de données, dès qu’un serveur MCP y donne accès. TAM peut lancer ce serveur lui-même ou le joindre à une adresse.</p>",
       {
+        "h2": "Et si la sonde existait déjà ?"
+      },
+      "<p>Ce lien avec le luxmètre, Nora l’a écrit elle-même. La prochaine fois, elle regardera d’abord ce qui est livré avec TAM : douze sondes prêtes à l’emploi, de petits programmes qui agissent sur ce qu’on teste ou qui le mesurent. Il y en a pour la lumière, les pages web, les applications Windows et Java, le terminal, les tableurs, les modèles de langage et le mainframe.</p>",
+      "<p>Pas besoin d’en connaître le nom. Son agent de code cherche dans TAM avec ses mots à elle, « mesurer la lumière dans une pièce », et tombe sur la sonde de lumière. Il en lit la fiche avant de copier quoi que ce soit : ce qu’elle mesure et dans quelle unité, ses réglages, ce qu’il faut installer.</p>",
+      {
+        "code": "$ tameshigiri probe show light\n…\n## ART-light-room\n\nLight measured in the room\n…\n**Mesures**\n\n- `lux` (number, lx)\n- `kelvin` (number, K)\n…",
+        "lang": "text",
+        "caption": "Extrait de la fiche de la sonde de lumière. Les titres suivent votre langue, les descriptions sont en anglais. Un agent lit la même fiche par MCP."
+      },
+      "<p>Si elle convient, <code>tameshigiri probe get light</code> montre les fichiers à ajouter au projet et n’écrit rien avant la confirmation. Des lampes inventées sont fournies : Nora peut l’essayer sans toucher à celles de la maison. Et quand aucune sonde ne correspond, des bibliothèques pour treize langages aident à écrire la sienne.</p>",
+      {
         "h2": "Mettre à jour et essayer"
       },
-      "<p>Les messages d’erreur suivent maintenant votre langue, français ou anglais, dans les pages web, dans VS Code et dans le terminal. Le reste fonctionne comme avant : vos bancs actuels n’ont rien à changer.</p>",
+      "<p>L’extension VS Code parle maintenant français : menus, questions et réglages. Les messages d’erreur suivent votre langue partout, dans les pages web, dans VS Code et dans le terminal, et ils s’écrivent en mots : « 0 est inférieur à 200 » quand la lampe n’apporte rien. Un fichier mal écrit ne bloque plus les autres : TAM dit ce qui ne va pas dans celui-là et lit le reste. Vos bancs actuels n’ont rien à changer.</p>",
       {
-        "code": "npm install -g @aikido-method/tameshigiri-cli\n\n# juger cas par cas\ntameshigiri docs get guides/cases.md\n\n# agir et mesurer par un serveur MCP\ntameshigiri docs get guides/mcp.md",
+        "code": "npm install -g @aikido-method/tameshigiri-cli\n\n# voir les sondes livrées avec TAM\ntameshigiri probe list\n\n# juger cas par cas\ntameshigiri docs get guides/cases.md\n\n# agir et mesurer par un serveur MCP\ntameshigiri docs get guides/mcp.md",
         "lang": "bash",
         "caption": "Les guides sont livrés avec TAM, en anglais. Dans VS Code, il suffit de mettre à jour l’extension."
       },
@@ -232,6 +255,7 @@
           "Rendez vos phrases, fichiers ou entrées sous forme de cas.",
           "Acceptez les ratés d’aujourd’hui avec une raison, depuis la page de l’exécution.",
           "Étiquetez vos cas, puis rejouez-en quelques-uns à chaque retouche.",
+          "Avant d’écrire une sonde, regardez si elle existe déjà.",
           "Vous découvrez TAM ? Commencez par la <a href=\"tameshigiri.html#install\">page TAMeshigiri</a>."
         ]
       },
