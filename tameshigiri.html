@@ -89,6 +89,8 @@
           <a href="#why">Why a contract</a>
           <a href="#what">What it does</a>
           <a href="#see">See it</a>
+          <a href="#cases">Case by case</a>
+          <a href="#real">Real measures</a>
           <a href="#proof">Proof</a>
           <a href="#languages">Any language</a>
           <a href="#agents">Agents</a>
@@ -111,7 +113,7 @@
           <a class="btn" href="#what">See how it works</a>
           <a class="btn" href="#agents">Use it with your agents</a>
         </div>
-        <p class="note">Also called TAM · Version 0.3.3 · VS Code extension, command line and MCP server for agents</p>
+        <p class="note">Also called TAM · Version 0.4.0 · VS Code extension, command line and MCP server for agents</p>
         </div>
       </div>
     </section>
@@ -172,6 +174,32 @@
         </figure>
       </div>
     </section>
+    <section id="cases" class="alt">
+      <div class="container">
+        <h2>Every case judged, not just the score</h2>
+        <p class="sub">A score of 90 % can stay the same while one case is won and another is lost. TAMeshigiri judges the sentences, files or inputs your program handles in series one by one, and names the one that breaks.</p>
+        <div class="grid cols-3">
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></span><h3>Case by case</h3><p>Your program returns what it obtained for each case, never whether it is right. The bench compares, and the run names each case lost or won.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg></span><h3>Known misses</h3><p>A person accepts what misses today, with a reason. The run stays green as long as nothing new breaks, and tells when a known miss passes again.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><h3>A few well-chosen cases</h3><p>For a small change, TAM picks the fewest cases that touch every label, or only those you aim at, and shows them before playing them.</p></article>
+        </div>
+        <figure class="product-shot">
+          <a href="assets/images/tameshigiri/tam-cases-en.webp"><img src="assets/images/tameshigiri/tam-cases-en.webp" alt="A failing run: 36 of 40 sentences passed, one new miss, three known misses and one passing again; the first row shows the sentence on the shutters, obtained lamp.on, expected shutters.close" width="1120" height="700" loading="lazy" decoding="async"></a>
+          <figcaption>Forty sentences said to a home assistant: 36 pass, before and after a change. The run is red all the same, and the sentence just lost comes first. Demonstration project.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="real">
+      <div class="container">
+        <h2>Measure the real thing, not the system’s word</h2>
+        <p class="sub">A system can say a lamp is on while the bulb is dead. TAMeshigiri acts and measures through any MCP server: a tool sets the lamp, another reads its state, a third reads a light meter. The test names no product; the link to yours fits in one file.</p>
+        <figure class="product-shot">
+          <a href="assets/images/tameshigiri/tam-lamp-en.webp"><img src="assets/images/tameshigiri/tam-lamp-en.webp" alt="A failing run on the hall lamp: its state is on, the light meter reads 38 lux before and after, and the check on what the lamp brings shows 0 where at least 200 was expected" width="1120" height="700" loading="lazy" decoding="async"></a>
+          <figcaption>The hall lamp says it is on, yet the light meter reads 38 lux before and after. TAM puts the lamp back as it found it. Demonstration project, with made-up lamps.</figcaption>
+        </figure>
+        <p class="note">The same goes for a calendar, a ticketing tool or a database, as soon as an MCP server gives access to it. <a href="news/tameshigiri-040.html">Read the article on version 0.4.0</a>.</p>
+      </div>
+    </section>
     <section id="proof" class="alt">
       <div class="container">
         <h2>We measure our own agents with it</h2>
@@ -191,7 +219,7 @@
         <p class="sub">The bench drives and measures the system under test through artefacts: actions and sensors that follow one documented protocol.</p>
         <div class="grid cols-3">
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg></span><h3>Probes in 13 languages</h3><p>Node, Python, Ruby, PHP, Go, Rust, Java, C#, C/C++, Perl, Pascal, PowerShell and REXX. COBOL, Fortran and PL/I are called from a C probe.</p></article>
-          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Ready-made probes</h3><p>Web pages, Windows desktop applications, IBM mainframe and batch jobs, spreadsheets recalculated without Excel, HTTP, SQL and the answers of a language model.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Ready-made probes</h3><p>Web pages, Windows desktop applications, IBM mainframe and batch jobs, spreadsheets recalculated without Excel, HTTP, SQL, the answers of a language model, and the tools of any MCP server.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#home"/></svg></span><h3>Your existing tests</h3><p>Unit test runners and Playwright specs are played as they are, and their cases are traced to your requirements.</p></article>
         </div>
       </div>
@@ -315,6 +343,13 @@ tameshigiri run ci-main --phase ci --step "$BRANCH" --report junit --output repo
 
         <h3 class="tl-title">Timeline</h3>
         <ol class="timeline">
+          <li id="tam-0-4" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-31">31 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 0.4.0</span>Every case judged, the real world measured</h3>
+              <p>Sentences, files or inputs are judged one by one, with known misses a person accepts and a few crossed cases for small changes. Any MCP server can act and measure, and error messages follow your language, English or French. <a href="news/tameshigiri-040.html">Read the article</a>.</p>
+            </div>
+          </li>
           <li id="tam-0-3" class="tl-item tag milestone">
             <p class="tl-date"><time datetime="2026-12-21">21 December 2026</time></p>
             <div class="tl-card">

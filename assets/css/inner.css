@@ -99,6 +99,7 @@
 .inner .quote cite { color: var(--muted); }
 .product-shot { margin-bottom: 0; padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; }
 .product-shot img { width: 100%; height: auto; border-radius: 10px; }
+@media (max-width: 640px) { .product-shot { margin-inline: 0; } }
 .product-shot figcaption { margin-top: 12px; color: var(--muted); font-size: .92rem; }
 
 /* Code et tableaux */

@@ -143,17 +143,31 @@
   <!-- news:begin -->
   <url>
     <loc>https://www.ai-kido.fr/news.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news.html"/>
   </url>
   <url>
     <loc>https://www.ai-kido.fr/fr/news.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news.html"/>
+  </url>
+  <url>
+    <loc>https://www.ai-kido.fr/news/tameshigiri-040.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/tameshigiri-040.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/tameshigiri-040.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/tameshigiri-040.html"/>
+  </url>
+  <url>
+    <loc>https://www.ai-kido.fr/fr/news/tameshigiri-040.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/tameshigiri-040.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/tameshigiri-040.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/tameshigiri-040.html"/>
   </url>
   <url>
     <loc>https://www.ai-kido.fr/news/harness-measured.html</loc>

@@ -1,0 +1,259 @@
+{
+  "slug": "tameshigiri-040",
+  "nature": "release",
+  "domains": [
+    "development",
+    "orchestration"
+  ],
+  "date": "2026-12-31",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-tameshigiri-040",
+  "layout": "classic",
+  "en": {
+    "title": "TAMeshigiri 0.4.0: the score did not move, but one sentence just broke",
+    "summary": "TAMeshigiri now judges every sentence, file or input one by one, names the one that breaks, replays a few well-chosen cases, and measures the real world through any MCP server.",
+    "body": [
+      "<p>Nora is building the assistant of her home. People talk to it as they would to someone: “Turn on the living room lamp”, “I’m cold”, “Shh, the baby is asleep”. She keeps forty test sentences, and thirty-six of them trigger the right action. This morning she teaches it that “I can’t see a thing” means turning the lamp on, then plays her forty sentences again. Thirty-six, like yesterday.</p>",
+      "<p>So nothing moved? In fact one sentence was won and another was lost. “I can’t see a thing with this sun, close the shutters” now turns on the lamp.</p>",
+      {
+        "h2": "A score hides the sentence you lost"
+      },
+      {
+        "compare": {
+          "left": {
+            "title": "Before the change: 36 out of 40",
+            "items": [
+              "“I can’t see a thing”: nothing happens",
+              "“I can’t see a thing with this sun, close the shutters”: the shutters close"
+            ]
+          },
+          "right": {
+            "title": "After the change: 36 out of 40",
+            "items": [
+              "“I can’t see a thing”: the lamp turns on",
+              "“I can’t see a thing with this sun, close the shutters”: the lamp turns on, the shutters stay open"
+            ]
+          }
+        }
+      },
+      "<p>With version 0.4.0, TAMeshigiri, TAM for short, no longer stops at the percentage. Nora’s program returns what it understood for each sentence, never whether it is right. The bench compares, sentence by sentence, and the run turns red even though the 90 % has not moved.</p>",
+      {
+        "figure": "tameshigiri-040-cases",
+        "caption": "The run after the change. The lost sentence comes first, with what the assistant did and what was expected; the one just won is marked as passing again. Demonstration project, with a small rule-based assistant."
+      },
+      "<p>A case can be a sentence, a file to convert, a page to read or a row of a table: anything your program handles in series. Comparing two runs also names the cases lost and won, and the command returns an error as soon as one is lost, so your CI can stop there.</p>",
+      {
+        "h2": "Known misses, accepted by a person"
+      },
+      "<p>Four sentences already missed before the change, such as “It feels like the North Pole”. Nora knows, and will handle them later. She accepts them with a reason, and they become a list kept in the project. From then on, a red run always means something new.</p>",
+      {
+        "diagram": "tameshigiri-known-misses",
+        "caption": "What TAM does with each case, depending on whether it is in the list."
+      },
+      {
+        "stats": [
+          {
+            "value": "36 / 40",
+            "label": "before the change: four known misses, the run is green"
+          },
+          {
+            "value": "36 / 40",
+            "label": "after the change: one new miss, the run is red"
+          },
+          {
+            "value": "37 / 40",
+            "label": "after the fix: three known misses left, the run is green"
+          }
+        ]
+      },
+      "<p>Nora moves her new rule below the one for the shutters, and both sentences work. The sentence she won can then leave the list: if it is lost one day, the run will turn red.</p>",
+      {
+        "h2": "Five sentences to check a small change"
+      },
+      "<p>Forty sentences go fast with a few rules. With a language model or a speech engine, a whole set can take minutes and keep the machine busy. Nora has labelled her sentences: the device, and the way of asking. TAM picks the fewest sentences that touch every label, and shows them before playing anything.</p>",
+      {
+        "code": "tameshigiri simulate home-orders --phase assistant --pick min\n\n  5 of 40 cases, 9 of 9 labels\n   1  Turn on the living room lamp      lamp, order\n  15  Are the office shutters closed?   shutters, question\n  24  I'm cold                          heating, hint\n  33  Don't stop the timer              timer, refusal\n  34  Play some music in the kitchen    music, order",
+        "lang": "bash",
+        "caption": "Output shortened. Replace <code>simulate</code> with <code>run</code> to play these five sentences."
+      },
+      "<p>She can also aim. By asking for the labels <code>shutters</code> and <code>hint</code>, she gets a single sentence: the very one that had just broken. The idea of crossing a few cases is an old one. {ref:1|Studies by NIST}, the American standards institute, showed that most software failures come from one or two parameters.</p>",
+      "<p>This quick check is for the small changes of the day. TAM keeps its result but never counts it in the figures; before delivering, Nora plays all forty sentences.</p>",
+      {
+        "h2": "The lamp says it is on. The room is still dark."
+      },
+      "<p>The assistant understood, the order went out, and the lighting system answers “on”. In the hall, though, nobody sees a thing: the bulb is dead. A test that trusts the system’s answer would pass.</p>",
+      {
+        "figure": "tameshigiri-040-lamp",
+        "caption": "The hall lamp: its system says it is on, yet the light meter reads 38 lux before and after. The lamp should have brought at least 200. Demonstration project, with made-up lamps."
+      },
+      "<p>TAM can now call a tool of any server that speaks {ref:2|MCP}, the open protocol that connects AI assistants to other systems. Here, one tool turns the lamp on, another reads its state, a third reads a light meter. TAM measures the room with the lamp off, then on, keeps the difference so that daylight does not count, and puts the lamp back as it found it.</p>",
+      {
+        "code": "id: IMP-room-light\ntitle: Light measured in the room\nartefact: ART-room-light\nkind: mcp\nmcp:\n  command: node\n  args: [lamps.mjs]\n  tool: meter\n  arguments: {}\n  measures: { lux: /result/lux }",
+        "lang": "yaml",
+        "caption": "The link to the light meter fits in one file. The test itself names no product: another brand of lamps means another file like this one."
+      },
+      "<p>The same goes for a calendar, a ticketing tool or a database, as soon as an MCP server gives access to it. TAM can start the server itself or join it at an address.</p>",
+      {
+        "h2": "Update and try it"
+      },
+      "<p>Error messages now follow your language, English or French, in the web pages, in VS Code and in the terminal. The rest works as before: the benches you already have need no change.</p>",
+      {
+        "code": "npm install -g @aikido-method/tameshigiri-cli\n\n# judge case by case\ntameshigiri docs get guides/cases.md\n\n# act and measure through an MCP server\ntameshigiri docs get guides/mcp.md",
+        "lang": "bash",
+        "caption": "The guides ship with TAM. In VS Code, updating the extension is enough."
+      },
+      {
+        "steps": [
+          "Return your sentences, files or inputs as cases.",
+          "Accept today’s misses with a reason, from the page of the run.",
+          "Label your cases, then replay a few of them at each small change.",
+          "New to TAM? Start with the <a href=\"tameshigiri.html#install\">TAMeshigiri page</a>."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "NIST",
+            "title": "Combinatorial Methods for Trust and Assurance",
+            "url": "https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software"
+          },
+          {
+            "publisher": "Model Context Protocol",
+            "title": "What is the Model Context Protocol (MCP)?",
+            "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "TAMeshigiri",
+            "url": "https://www.ai-kido.fr/tameshigiri.html"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "TAMeshigiri 0.4.0 : le score n’a pas bougé, mais une phrase vient de casser",
+    "summary": "TAMeshigiri juge maintenant chaque phrase, fichier ou entrée, nomme ce qui casse, rejoue quelques cas bien choisis et mesure le monde réel à travers n’importe quel serveur MCP.",
+    "body": [
+      "<p>Nora met au point l’assistant de sa maison. On lui parle comme à quelqu’un : « Allume la lampe du salon », « J’ai froid », « Chut, le bébé dort ». Elle garde quarante phrases d’essai, et trente-six déclenchent la bonne action. Ce matin, elle lui apprend que « On n’y voit rien » veut dire allumer la lampe, puis rejoue ses quarante phrases. Trente-six, comme hier.</p>",
+      "<p>Rien n’a bougé, alors ? En fait, une phrase a été gagnée et une autre perdue. « On n’y voit rien avec ce soleil, baisse les volets » allume maintenant la lampe.</p>",
+      {
+        "h2": "Un score cache la phrase perdue"
+      },
+      {
+        "compare": {
+          "left": {
+            "title": "Avant la modification : 36 sur 40",
+            "items": [
+              "« On n’y voit rien » : il ne se passe rien",
+              "« On n’y voit rien avec ce soleil, baisse les volets » : les volets se ferment"
+            ]
+          },
+          "right": {
+            "title": "Après la modification : 36 sur 40",
+            "items": [
+              "« On n’y voit rien » : la lampe s’allume",
+              "« On n’y voit rien avec ce soleil, baisse les volets » : la lampe s’allume, les volets restent ouverts"
+            ]
+          }
+        }
+      },
+      "<p>Avec la version 0.4.0, TAMeshigiri, TAM pour les intimes, ne s’arrête plus au pourcentage. Le programme de Nora rend ce qu’il a compris de chaque phrase, sans jamais dire si c’est juste. Le banc compare, phrase par phrase, et l’exécution passe au rouge alors que les 90 % n’ont pas bougé.</p>",
+      {
+        "figure": "tameshigiri-040-cases",
+        "caption": "L’exécution après la modification. La phrase perdue vient en premier, avec ce que l’assistant a fait et ce qu’on attendait ; celle qui vient d’être gagnée est marquée « Réussit à nouveau ». Projet de démonstration, avec un petit assistant à base de règles."
+      },
+      "<p>Un cas peut être une phrase, un fichier à convertir, une page à lire ou la ligne d’un tableau : tout ce que votre programme traite en série. La comparaison de deux exécutions nomme aussi les cas perdus et gagnés, et la commande renvoie une erreur dès qu’un cas est perdu : votre CI peut s’arrêter là.</p>",
+      {
+        "h2": "Des ratés connus, acceptés par une personne"
+      },
+      "<p>Quatre phrases rataient déjà avant la modification, comme « On se croirait au pôle Nord ». Nora le sait et les traitera plus tard. Elle les accepte avec une raison, et elles forment une liste gardée dans le projet. Dès lors, une exécution rouge annonce toujours quelque chose de nouveau.</p>",
+      {
+        "diagram": "tameshigiri-known-misses",
+        "caption": "Ce que TAM fait de chaque cas, selon qu’il est dans la liste ou non."
+      },
+      {
+        "stats": [
+          {
+            "value": "36 / 40",
+            "label": "avant la modification : quatre ratés connus, l’exécution est verte"
+          },
+          {
+            "value": "36 / 40",
+            "label": "après la modification : un nouveau raté, l’exécution est rouge"
+          },
+          {
+            "value": "37 / 40",
+            "label": "après la correction : il reste trois ratés connus, l’exécution est verte"
+          }
+        ]
+      },
+      "<p>Nora place sa nouvelle règle après celle des volets, et les deux phrases fonctionnent. La phrase gagnée peut alors sortir de la liste : si elle se perd un jour, l’exécution passera au rouge.</p>",
+      {
+        "h2": "Cinq phrases pour vérifier une retouche"
+      },
+      "<p>Quarante phrases passent vite avec quelques règles. Avec un modèle de langage ou un moteur vocal, un jeu entier peut prendre des minutes et occuper la machine. Nora a étiqueté ses phrases : l’appareil, et la façon de demander. TAM choisit le moins de phrases possible pour toucher toutes les étiquettes, et les montre avant de jouer quoi que ce soit.</p>",
+      {
+        "code": "tameshigiri simulate maison-ordres --phase assistant --pick min\n\n  5 cas sur 40, 9 étiquettes sur 9\n   1  Allume la lampe du salon                 lampe, ordre\n  15  Les volets du bureau sont-ils fermés ?   volets, question\n  24  J'ai froid                               chauffage, sous-entendu\n  33  N'arrête pas le minuteur                 minuteur, refus\n  34  Mets de la musique dans la cuisine       musique, ordre",
+        "lang": "bash",
+        "caption": "Sortie abrégée. Remplacez <code>simulate</code> par <code>run</code> pour jouer ces cinq phrases."
+      },
+      "<p>Elle peut aussi viser. En demandant les étiquettes <code>volets</code> et <code>sous-entendu</code>, elle obtient une seule phrase : justement celle qui venait de casser. L’idée de croiser quelques cas n’est pas neuve. {ref:1|Des études du NIST}, l’institut américain des normes, ont montré que la plupart des pannes logicielles viennent d’un ou deux paramètres.</p>",
+      "<p>Ce contrôle rapide sert aux retouches de la journée. TAM garde son résultat mais ne le compte jamais dans les chiffres ; avant de livrer, Nora joue ses quarante phrases.</p>",
+      {
+        "h2": "La lampe se dit allumée. La pièce reste sombre."
+      },
+      "<p>L’assistant a compris, l’ordre est parti, et le système d’éclairage répond « allumée ». Dans l’entrée, pourtant, on n’y voit toujours rien : l’ampoule est grillée. Un test qui croit le système sur parole serait réussi.</p>",
+      {
+        "figure": "tameshigiri-040-lamp",
+        "caption": "La lampe de l’entrée : son système la dit allumée, mais le luxmètre lit 38 lux avant comme après. Elle devait en apporter au moins 200. Projet de démonstration, avec des lampes inventées."
+      },
+      "<p>TAM peut maintenant appeler un outil de n’importe quel serveur {ref:2|MCP}, le protocole ouvert qui relie les assistants IA à d’autres systèmes. Ici, un outil allume la lampe, un autre lit son état, un troisième lit un luxmètre. TAM mesure la pièce lampe éteinte, puis allumée, et garde la différence pour que la lumière du jour ne compte pas. Il remet ensuite la lampe comme il l’a trouvée.</p>",
+      {
+        "code": "id: IMP-room-light\ntitle: Lumière mesurée dans la pièce\nartefact: ART-room-light\nkind: mcp\nmcp:\n  command: node\n  args: [lamps.mjs]\n  tool: meter\n  arguments: {}\n  measures: { lux: /result/lux }",
+        "lang": "yaml",
+        "caption": "Le lien avec le luxmètre tient dans un fichier. Le test, lui, ne nomme aucun produit : pour une autre marque de lampes, on écrit un autre fichier comme celui-ci."
+      },
+      "<p>Il en va de même pour un agenda, un outil de tickets ou une base de données, dès qu’un serveur MCP y donne accès. TAM peut lancer ce serveur lui-même ou le joindre à une adresse.</p>",
+      {
+        "h2": "Mettre à jour et essayer"
+      },
+      "<p>Les messages d’erreur suivent maintenant votre langue, français ou anglais, dans les pages web, dans VS Code et dans le terminal. Le reste fonctionne comme avant : vos bancs actuels n’ont rien à changer.</p>",
+      {
+        "code": "npm install -g @aikido-method/tameshigiri-cli\n\n# juger cas par cas\ntameshigiri docs get guides/cases.md\n\n# agir et mesurer par un serveur MCP\ntameshigiri docs get guides/mcp.md",
+        "lang": "bash",
+        "caption": "Les guides sont livrés avec TAM, en anglais. Dans VS Code, il suffit de mettre à jour l’extension."
+      },
+      {
+        "steps": [
+          "Rendez vos phrases, fichiers ou entrées sous forme de cas.",
+          "Acceptez les ratés d’aujourd’hui avec une raison, depuis la page de l’exécution.",
+          "Étiquetez vos cas, puis rejouez-en quelques-uns à chaque retouche.",
+          "Vous découvrez TAM ? Commencez par la <a href=\"tameshigiri.html#install\">page TAMeshigiri</a>."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "NIST",
+            "title": "Combinatorial Methods for Trust and Assurance",
+            "url": "https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software"
+          },
+          {
+            "publisher": "Model Context Protocol",
+            "title": "What is the Model Context Protocol (MCP)?",
+            "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+          },
+          {
+            "publisher": "AI-KIDO",
+            "title": "TAMeshigiri",
+            "url": "https://www.ai-kido.fr/tameshigiri.html"
+          }
+        ]
+      }
+    ]
+  }
+}

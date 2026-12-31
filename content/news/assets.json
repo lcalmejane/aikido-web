@@ -379,6 +379,39 @@
         "fr": "Kido, le robot d’AI-KIDO en keikogi blanc, se tient dans un dojo près d’une ingénieure qui tient une tablette affichant des coches dorées, à côté de cibles de tatami roulées"
       }
     },
+    "hero-tameshigiri-040": {
+      "src": "assets/images/news/tameshigiri-040-lanterns.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "A woman in a white keikogi kneels in a dojo beside a row of glowing paper lanterns and lifts the only one that is out",
+        "fr": "Une femme en keikogi blanc, agenouillée dans un dojo près d’une rangée de lanternes de papier allumées, soulève la seule qui est éteinte"
+      }
+    },
+    "tameshigiri-040-cases": {
+      "src": {
+        "en": "assets/images/tameshigiri/tam-cases-en.webp",
+        "fr": "assets/images/tameshigiri/tam-cases-fr.webp"
+      },
+      "width": 1120,
+      "height": 700,
+      "alt": {
+        "en": "A failing run: 36 of 40 sentences passed, one new miss, three known misses and one passing again; the first row shows the sentence on the shutters, obtained lamp.on, expected shutters.close",
+        "fr": "Une exécution en échec : 36 phrases réussies sur 40, un nouveau raté, trois ratés connus et une phrase qui réussit à nouveau ; la première ligne montre la phrase sur les volets, obtenu lampe.allumer, attendu volets.fermer"
+      }
+    },
+    "tameshigiri-040-lamp": {
+      "src": {
+        "en": "assets/images/tameshigiri/tam-lamp-en.webp",
+        "fr": "assets/images/tameshigiri/tam-lamp-fr.webp"
+      },
+      "width": 1120,
+      "height": 700,
+      "alt": {
+        "en": "A failing run on the hall lamp: its state is on, the light meter reads 38 lux before and after, and the check on what the lamp brings shows 0 where at least 200 was expected",
+        "fr": "Une exécution en échec sur la lampe de l’entrée : son état est allumé, le luxmètre lit 38 lux avant et après, et le contrôle de l’apport affiche 0 alors qu’on attendait au moins 200"
+      }
+    },
     "tameshigiri-033-run": {
       "src": {
         "en": "assets/images/tameshigiri/tam-run-en.webp",

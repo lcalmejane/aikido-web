@@ -89,6 +89,8 @@
           <a href="#why">Pourquoi un contrat</a>
           <a href="#what">Ce qu’il fait</a>
           <a href="#see">En images</a>
+          <a href="#cases">Cas par cas</a>
+          <a href="#real">Mesurer le réel</a>
           <a href="#proof">Preuves</a>
           <a href="#languages">Tous les langages</a>
           <a href="#agents">Agents</a>
@@ -111,7 +113,7 @@
           <a class="btn" href="#what">Voir comment ça marche</a>
           <a class="btn" href="#agents">L’utiliser avec vos agents</a>
         </div>
-        <p class="note">Aussi appelé TAM · Version 0.3.3 · Extension VS Code, ligne de commande et serveur MCP pour les agents</p>
+        <p class="note">Aussi appelé TAM · Version 0.4.0 · Extension VS Code, ligne de commande et serveur MCP pour les agents</p>
         </div>
       </div>
     </section>
@@ -172,6 +174,32 @@
         </figure>
       </div>
     </section>
+    <section id="cases" class="alt">
+      <div class="container">
+        <h2>Chaque cas jugé, pas seulement le score</h2>
+        <p class="sub">Un score de 90 % peut rester le même alors qu’un cas est gagné et qu’un autre est perdu. TAMeshigiri juge une à une les phrases, les fichiers ou les entrées que votre programme traite en série, et nomme ce qui casse.</p>
+        <div class="grid cols-3">
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></span><h3>Cas par cas</h3><p>Votre programme rend ce qu’il a obtenu pour chaque cas, sans jamais dire si c’est juste. Le banc compare, et l’exécution nomme chaque cas perdu ou gagné.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg></span><h3>Ratés connus</h3><p>Une personne accepte ce qui rate aujourd’hui, avec une raison. L’exécution reste verte tant que rien de nouveau ne casse, et signale un raté connu qui réussit à nouveau.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg></span><h3>Quelques cas bien choisis</h3><p>Pour une retouche, TAM choisit le moins de cas possible pour toucher toutes les étiquettes, ou seulement ceux que vous visez, et les montre avant de les jouer.</p></article>
+        </div>
+        <figure class="product-shot">
+          <a href="../assets/images/tameshigiri/tam-cases-fr.webp"><img src="../assets/images/tameshigiri/tam-cases-fr.webp" alt="Une exécution en échec : 36 phrases réussies sur 40, un nouveau raté, trois ratés connus et une phrase qui réussit à nouveau ; la première ligne montre la phrase sur les volets, obtenu lampe.allumer, attendu volets.fermer" width="1120" height="700" loading="lazy" decoding="async"></a>
+          <figcaption>Quarante phrases dites à un assistant de maison : 36 réussissent, avant comme après une modification. L’exécution est pourtant rouge, et la phrase qui vient d’être perdue arrive en premier. Projet de démonstration.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="real">
+      <div class="container">
+        <h2>Mesurer le réel, sans croire le système sur parole</h2>
+        <p class="sub">Un système peut dire qu’une lampe est allumée alors que l’ampoule est grillée. TAMeshigiri agit et mesure à travers n’importe quel serveur MCP : un outil règle la lampe, un autre lit son état, un troisième lit un luxmètre. Le test ne nomme aucun produit ; le lien avec le vôtre tient dans un fichier.</p>
+        <figure class="product-shot">
+          <a href="../assets/images/tameshigiri/tam-lamp-fr.webp"><img src="../assets/images/tameshigiri/tam-lamp-fr.webp" alt="Une exécution en échec sur la lampe de l’entrée : son état est allumé, le luxmètre lit 38 lux avant et après, et le contrôle de l’apport affiche 0 alors qu’on attendait au moins 200" width="1120" height="700" loading="lazy" decoding="async"></a>
+          <figcaption>La lampe de l’entrée se dit allumée, mais le luxmètre lit 38 lux avant comme après. TAM remet ensuite la lampe comme il l’a trouvée. Projet de démonstration, avec des lampes inventées.</figcaption>
+        </figure>
+        <p class="note">Il en va de même pour un agenda, un outil de tickets ou une base de données, dès qu’un serveur MCP y donne accès. <a href="news/tameshigiri-040.html">Lire l’article sur la version 0.4.0</a>.</p>
+      </div>
+    </section>
     <section id="proof" class="alt">
       <div class="container">
         <h2>Nous mesurons nos propres agents avec</h2>
@@ -191,7 +219,7 @@
         <p class="sub">Le banc pilote et mesure le système testé par des artefacts : des actions et des capteurs qui suivent un même protocole documenté.</p>
         <div class="grid cols-3">
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg></span><h3>Des sondes en 13 langages</h3><p>Node, Python, Ruby, PHP, Go, Rust, Java, C#, C/C++, Perl, Pascal, PowerShell et REXX. COBOL, Fortran et PL/I sont appelés depuis une sonde C.</p></article>
-          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Des sondes prêtes</h3><p>Pages web, applications Windows, mainframe IBM et traitements batch, tableurs recalculés sans Excel, HTTP, SQL et réponses d’un modèle de langage.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Des sondes prêtes</h3><p>Pages web, applications Windows, mainframe IBM et traitements batch, tableurs recalculés sans Excel, HTTP, SQL, réponses d’un modèle de langage, et outils de n’importe quel serveur MCP.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#home"/></svg></span><h3>Vos tests existants</h3><p>Les lanceurs de tests unitaires et les specs Playwright sont joués tels quels, et leurs cas sont reliés à vos exigences.</p></article>
         </div>
       </div>
@@ -315,6 +343,13 @@ tameshigiri run ci-main --phase ci --step "$BRANCH" --report junit --output repo
 
         <h3 class="tl-title">Chronologie</h3>
         <ol class="timeline">
+          <li id="tam-0-4" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-31">31 décembre 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 0.4.0</span>Chaque cas jugé, le réel mesuré</h3>
+              <p>Les phrases, les fichiers ou les entrées sont jugés un à un, avec des ratés connus qu’une personne accepte et quelques cas croisés pour les retouches. N’importe quel serveur MCP peut agir et mesurer, et les messages d’erreur suivent votre langue, français ou anglais. <a href="news/tameshigiri-040.html">Lire l’article</a>.</p>
+            </div>
+          </li>
           <li id="tam-0-3" class="tl-item tag milestone">
             <p class="tl-date"><time datetime="2026-12-21">21 décembre 2026</time></p>
             <div class="tl-card">

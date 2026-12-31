@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "tameshigiri-known-misses",
+  "type": "quadrant",
+  "title": {
+    "en": "Only a new miss turns the run red",
+    "fr": "Seul un nouveau raté fait passer l’exécution au rouge"
+  },
+  "desc": {
+    "en": "A grid with two axes. Horizontally, a case that is not in the list of known misses on the left, and a listed case on the right. Vertically, the case passes on top and misses at the bottom. A case outside the list that passes is a pass; a listed case that passes is passing again; a listed case that misses is a known miss; a case outside the list that misses is a new miss, the only one that turns the run red.",
+    "fr": "Une grille à deux axes. À l’horizontale, un cas absent de la liste des ratés connus à gauche, et un cas de la liste à droite. À la verticale, le cas réussit en haut et rate en bas. Un cas hors liste qui réussit est réussi ; un cas de la liste qui réussit est réussi à nouveau ; un cas de la liste qui rate est un raté connu ; un cas hors liste qui rate est un nouveau raté, le seul qui fait passer l’exécution au rouge."
+  },
+  "axes": {
+    "x": {
+      "left": { "en": "Not in the list", "fr": "Hors de la liste" },
+      "right": { "en": "In the list", "fr": "Dans la liste" }
+    },
+    "y": {
+      "top": { "en": "The case passes", "fr": "Le cas réussit" },
+      "bottom": { "en": "The case misses", "fr": "Le cas rate" }
+    }
+  },
+  "nodes": [
+    {
+      "cell": "tl",
+      "label": { "en": "Pass", "fr": "Réussi" },
+      "note": { "en": "Nothing to do", "fr": "Rien à faire" }
+    },
+    {
+      "cell": "tr",
+      "label": { "en": "Passing again", "fr": "Réussi à nouveau" },
+      "note": { "en": "It can leave the list", "fr": "Il peut sortir de la liste" }
+    },
+    {
+      "cell": "bl",
+      "accent": true,
+      "label": { "en": "New miss", "fr": "Nouveau raté" },
+      "note": { "en": "The run is red and names the case", "fr": "L’exécution est rouge et nomme le cas" }
+    },
+    {
+      "cell": "br",
+      "muted": true,
+      "label": { "en": "Known miss", "fr": "Raté connu" },
+      "note": { "en": "Accepted by a person, with a reason", "fr": "Accepté par une personne, avec une raison" }
+    }
+  ]
+}
