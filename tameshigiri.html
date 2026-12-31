@@ -113,7 +113,7 @@
           <a class="btn" href="#what">See how it works</a>
           <a class="btn" href="#agents">Use it with your agents</a>
         </div>
-        <p class="note">Also called TAM · Version 0.4.1 · VS Code extension, command line and MCP server for agents</p>
+        <p class="note">Also called TAM · Version 0.4.2 · VS Code extension, command line and MCP server for agents</p>
         </div>
       </div>
     </section>
@@ -222,9 +222,11 @@
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Ready-made probes</h3><p>Web pages, Windows and Java desktop applications, terminal programs, IBM mainframe and batch jobs, spreadsheets recalculated without Excel, language models and agents, the light in a room. HTTP, SQL and MCP servers are called without a probe.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#home"/></svg></span><h3>Your existing tests</h3><p>Unit test runners and Playwright specs are played as they are, and their cases are traced to your requirements.</p></article>
         </div>
-        <h3 id="probes">Copy a probe into your project</h3>
-        <p>Every probe ships with TAMeshigiri. The command shows the files, then writes them to <code>tameshigiri-probes/</code> once you confirm, each probe with its own guide. The light probe can be tried without hardware, on made-up lamps. In VS Code, run <strong>TAMeshigiri: Copy Probes into the Project</strong>.</p>
+        <h3 id="probes">Choose a probe and copy it into your project</h3>
+        <p>Every probe ships with TAMeshigiri. The card of each one says what it measures and in which unit, its settings and what must be installed, before anything is copied. Your agent reads the same card through the MCP server: it knows which probe to take instead of writing one.</p>
+        <p>The copy shows the files, then writes them to <code>tameshigiri-probes/</code> once you confirm. The light probe can be tried without hardware, on made-up lamps. In VS Code, run <strong>TAMeshigiri: Show What a Probe Measures</strong>, then <strong>TAMeshigiri: Copy Probes into the Project</strong>.</p>
         <pre><code>tameshigiri probe list
+tameshigiri probe show light   # its card, nothing is copied
 tameshigiri probe get light
 tameshigiri probe get light --confirm &lt;digest&gt;</code></pre>
       </div>
@@ -351,8 +353,8 @@ tameshigiri run ci-main --phase ci --step "$BRANCH" --report junit --output repo
           <li id="tam-0-4" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-31">31 December 2026</time></p>
             <div class="tl-card">
-              <h3><span class="badge tag">Versions 0.4.0 and 0.4.1</span>Every case judged, the real world measured</h3>
-              <p>Sentences, files or inputs are judged one by one, with known misses a person accepts and a few crossed cases for small changes. Any MCP server can act and measure, and error messages follow your language, English or French. Version 0.4.1 ships every probe, copied with one command. <a href="news/tameshigiri-040.html">Read the article</a>.</p>
+              <h3><span class="badge tag">Versions 0.4.0 to 0.4.2</span>Every case judged, the real world measured</h3>
+              <p>Sentences, files or inputs are judged one by one, with known misses a person accepts and a few crossed cases for small changes. Any MCP server can act and measure, and error messages follow your language, English or French. Version 0.4.1 ships every probe, copied with one command. Version 0.4.2 gives each one a card your agents read before choosing it, puts the VS Code menus in French too, and says what is wrong in a badly written file. <a href="news/tameshigiri-040.html">Read the article</a>.</p>
             </div>
           </li>
           <li id="tam-0-3" class="tl-item tag milestone">

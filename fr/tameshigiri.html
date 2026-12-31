@@ -113,7 +113,7 @@
           <a class="btn" href="#what">Voir comment ça marche</a>
           <a class="btn" href="#agents">L’utiliser avec vos agents</a>
         </div>
-        <p class="note">Aussi appelé TAM · Version 0.4.1 · Extension VS Code, ligne de commande et serveur MCP pour les agents</p>
+        <p class="note">Aussi appelé TAM · Version 0.4.2 · Extension VS Code, ligne de commande et serveur MCP pour les agents</p>
         </div>
       </div>
     </section>
@@ -222,9 +222,11 @@
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Des sondes prêtes</h3><p>Pages web, applications Windows et Java, programmes en terminal, mainframe IBM et traitements batch, tableurs recalculés sans Excel, modèles de langage et agents, lumière d’une pièce. HTTP, SQL et serveurs MCP s’appellent sans sonde.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#home"/></svg></span><h3>Vos tests existants</h3><p>Les lanceurs de tests unitaires et les specs Playwright sont joués tels quels, et leurs cas sont reliés à vos exigences.</p></article>
         </div>
-        <h3 id="probes">Copier une sonde dans votre projet</h3>
-        <p>Toutes les sondes sont livrées avec TAMeshigiri. La commande montre les fichiers, puis les écrit dans <code>tameshigiri-probes/</code> quand vous confirmez, chacune avec son mode d’emploi. Celle de lumière s’essaie sans matériel, sur des lampes inventées. Dans VS Code, lancez <strong>TAMeshigiri: Copy Probes into the Project</strong>.</p>
+        <h3 id="probes">Choisir une sonde et la copier dans votre projet</h3>
+        <p>Toutes les sondes sont livrées avec TAMeshigiri. La fiche de chacune dit ce qu’elle mesure et dans quelle unité, ses réglages et ce qu’il faut installer, avant toute copie. Votre agent lit la même fiche par le serveur MCP : il sait quelle sonde prendre au lieu d’en écrire une.</p>
+        <p>La copie montre les fichiers, puis les écrit dans <code>tameshigiri-probes/</code> quand vous confirmez. La sonde de lumière s’essaie sans matériel, sur des lampes inventées. Dans VS Code, lancez <strong>TAMeshigiri: Voir ce que mesure une sonde</strong> (<em>Show What a Probe Measures</em> si votre éditeur est en anglais), puis <strong>TAMeshigiri: Copier des sondes dans le projet</strong> (<em>Copy Probes into the Project</em>).</p>
         <pre><code>tameshigiri probe list
+tameshigiri probe show light   # sa fiche, sans rien copier
 tameshigiri probe get light
 tameshigiri probe get light --confirm &lt;empreinte&gt;</code></pre>
       </div>
@@ -270,10 +272,10 @@ tameshigiri probe get light --confirm &lt;empreinte&gt;</code></pre>
         <h3 id="in-vscode">Dans VS Code</h3>
         <ol class="howto">
           <li>Installez l’extension : cherchez <strong>TAMeshigiri AI Contract Test</strong> (éditeur AI-KIDO) dans la vue Extensions, ou lancez la commande ci-dessous.</li>
-          <li>Ouvrez votre projet, puis lancez <strong>TAMeshigiri: Create a Bench</strong> depuis la palette de commandes. Choisissez un modèle (voir le tableau plus bas) et le dossier : l’extension montre les fichiers qu’elle va écrire et les écrit quand vous confirmez.</li>
+          <li>Ouvrez votre projet, puis lancez <strong>TAMeshigiri: Créer un banc</strong> depuis la palette de commandes (<em>Create a Bench</em> si votre éditeur est en anglais). Choisissez un modèle (voir le tableau plus bas) et le dossier : l’extension montre les fichiers qu’elle va écrire et les écrit quand vous confirmez.</li>
           <li>Vos tests apparaissent dans le <strong>Test Explorer</strong>, et les erreurs de validation dans la vue <strong>Problems</strong>, sur la ligne de l’objet, avec leur correction.</li>
-          <li>Lancez <strong>TAMeshigiri: Install the Agent Skill</strong> et choisissez votre assistant. Les agents de VS Code voient déjà le banc par le serveur MCP que déclare l’extension.</li>
-          <li>Lancez <strong>TAMeshigiri: Open the Bench</strong> pour suivre le pilotage, les exigences et les exécutions dans un panneau.</li>
+          <li>Lancez <strong>TAMeshigiri: Installer le skill des agents</strong> (<em>Install the Agent Skill</em>) et choisissez votre assistant. Les agents de VS Code voient déjà le banc par le serveur MCP que déclare l’extension.</li>
+          <li>Lancez <strong>TAMeshigiri: Ouvrir le banc</strong> (<em>Open the Bench</em>) pour suivre le pilotage, les exigences et les exécutions dans un panneau.</li>
         </ol>
         <pre><code>code --install-extension ai-kido.tameshigiri</code></pre>
 
@@ -351,8 +353,8 @@ tameshigiri run ci-main --phase ci --step "$BRANCH" --report junit --output repo
           <li id="tam-0-4" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-31">31 décembre 2026</time></p>
             <div class="tl-card">
-              <h3><span class="badge tag">Versions 0.4.0 et 0.4.1</span>Chaque cas jugé, le réel mesuré</h3>
-              <p>Les phrases, les fichiers ou les entrées sont jugés un à un, avec des ratés connus qu’une personne accepte et quelques cas croisés pour les retouches. N’importe quel serveur MCP peut agir et mesurer, et les messages d’erreur suivent votre langue, français ou anglais. La 0.4.1 livre toutes les sondes, à copier en une commande. <a href="news/tameshigiri-040.html">Lire l’article</a>.</p>
+              <h3><span class="badge tag">Versions 0.4.0 à 0.4.2</span>Chaque cas jugé, le réel mesuré</h3>
+              <p>Les phrases, les fichiers ou les entrées sont jugés un à un, avec des ratés connus qu’une personne accepte et quelques cas croisés pour les retouches. N’importe quel serveur MCP peut agir et mesurer, et les messages d’erreur suivent votre langue, français ou anglais. La 0.4.1 livre toutes les sondes, à copier en une commande. La 0.4.2 donne à chacune une fiche que vos agents lisent avant de la choisir, met les menus de VS Code en français et dit ce qui ne va pas dans un fichier mal écrit. <a href="news/tameshigiri-040.html">Lire l’article</a>.</p>
             </div>
           </li>
           <li id="tam-0-3" class="tl-item tag milestone">
