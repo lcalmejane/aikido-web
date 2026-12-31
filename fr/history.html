@@ -320,14 +320,6 @@
             </div>
           </li>
 
-          <li id="kimono-0-11-2" class="tl-item tag">
-            <p class="tl-date"><time datetime="2026-12-21">21 décembre 2026</time></p>
-            <div class="tl-card">
-              <h3><span class="badge tag">Kimono RAG MCP 0.11.2</span>Des agents qui cherchent par le sens dès le départ</h3>
-              <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.2">Kimono RAG MCP 0.11.2</a>, l’extension VS Code transmet ses réglages aux agents : le serveur qu’ils démarrent retrouve les modèles déjà téléchargés et cherche par le sens. Depuis la 0.11.1, une équipe compare, récupère et publie aussi depuis VS Code les mêmes fichiers que le serveur, même pour une grande publication.</p>
-            </div>
-          </li>
-
           <li id="version-1-6-3" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
             <div class="tl-card">
@@ -336,35 +328,11 @@
             </div>
           </li>
 
-          <li id="kimono-0-11-0" class="tl-item tag">
-            <p class="tl-date"><time datetime="2026-12-17">17 décembre 2026</time></p>
-            <div class="tl-card">
-              <h3><span class="badge tag">Kimono RAG MCP 0.11.0</span>Une équipe partage tous les fichiers que lit l’index</h3>
-              <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0">Kimono RAG MCP 0.11.0</a>, la collaboration, les surcouches personnelles et la synchronisation distante transportent tous les fichiers texte que lit l’index, y compris dans les projets RAG, au lieu d’une liste fixe d’extensions AI-KIDO. Les anciens plafonds globaux laissent place aux limites du corpus, et une publication n’écrit que les fichiers modifiés. <a href="news/kimono-011.html">Lire l’article</a>.</p>
-            </div>
-          </li>
-
-          <li id="kimono-0-10-0" class="tl-item tag">
-            <p class="tl-date"><time datetime="2026-12-11">11 décembre 2026</time></p>
-            <div class="tl-card">
-              <h3><span class="badge tag">Kimono RAG MCP 0.10.0</span>Demandez à votre code qui appelle quoi</h3>
-              <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.10.0">Kimono RAG MCP 0.10.0</a>, un graphe du code construit avec Tree-sitter dit aux agents, en un appel, qui appelle une fonction et quels tests une modification atteint. Le glossaire du projet devient une petite ontologie, un nouveau classement place plus souvent le bon code en premier, et plusieurs agents peuvent chercher en même temps sur le même serveur sans s’attendre. <a href="news/kimono-010.html">Lire l’article</a>.</p>
-            </div>
-          </li>
-
           <li id="version-1-6-2" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-11">11 décembre 2026</time></p>
             <div class="tl-card">
               <h3><span class="badge tag">Version 1.6.2</span>Des branches de tâches intégrées dans le bon ordre</h3>
               <p>Avec la <a href="https://github.com/lcalmejane/aikido/releases/tag/1.6.2">version 1.6.2</a>, <code>/aikido-integrate</code> prévoit les conflits entre branches de tâches sans rien écrire, puis intègre chaque tâche en la rebasant sur sa cible, pour un historique linéaire. Les conflits se règlent bloc par bloc, par des choix que la personne confirme, et rien n’est jamais poussé. <code>aikido deps check</code> signale aussi une image bâtie sur une version plus ancienne de Debian ou d’Ubuntu. <a href="news/aikido-1-6-3.html">Lire l’article</a>.</p>
-            </div>
-          </li>
-
-          <li id="kimono-0-9-19" class="tl-item tag">
-            <p class="tl-date"><time datetime="2026-12-09">9 décembre 2026</time></p>
-            <div class="tl-card">
-              <h3><span class="badge tag">Kimono RAG MCP 0.9.19</span>Plusieurs agents, un seul établi</h3>
-              <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19">Kimono RAG MCP 0.9.19</a>, une équipe partage la même connaissance, et les agents reçoivent des réponses plus courtes. Les agents d’une même tâche travaillent aussi ensemble, dans une seule session sur son worktree Git : chacun voit les changements des autres, personne n’écrase personne, et chaque étape terminée devient un commit local. <a href="news/kimono-work-sessions.html">Lire l’article</a>.</p>
             </div>
           </li>
 
@@ -423,21 +391,7 @@
             <p class="tl-date"><time datetime="2026-10-25">25 octobre 2026</time></p>
             <div class="tl-card">
               <h3><span class="badge tag">Kimono RAG MCP</span>Le contexte du projet en local, désormais sur la Marketplace VS Code</h3>
-              <p>Disponible sur la <a href="https://marketplace.visualstudio.com/items?itemName=ai-kido.kimono-rag-mcp">Marketplace VS Code</a>,
-                Kimono RAG MCP retrouve les passages utiles dans le code et les documents, avec ou sans base AI-KIDO.
-                Son ambition : moins de contexte inutile, plus d'efficacité et une consommation de tokens mieux maîtrisée.
-                Deux essais de recherche et de préparation d'un plan mesurent 67,5 % et 71,4 % de tokens d'entrée cumulés en moins ;
-                <a href="kimono.html#performance">découvrez les résultats et leurs limites</a>.</p>
-            </div>
-          </li>
-
-          <li id="kimono-milestone" class="tl-item tag milestone">
-            <p class="tl-date"><time datetime="2026-10-16">16 octobre 2026</time></p>
-            <div class="tl-card">
-              <h3><span class="badge tag">Kimono RAG MCP</span>La Memory Bank s'ouvre aux clients connectés</h3>
-              <p>Avec <a href="https://github.com/lcalmejane/kimono-mcp-server">Kimono RAG MCP</a>, les assistants peuvent retrouver
-                les mêmes documents, commandes, personas et workflows dans une base AI-KIDO partagée.
-                La méthode s'ouvre aux clients connectés pour faciliter la recherche et la réutilisation des connaissances de l'équipe.</p>
+              <p>L’équipe ouvre sa Memory Bank aux assistants connectés avec un petit serveur MCP, puis le partage avec tous neuf jours plus tard sur la <a href="https://marketplace.visualstudio.com/items?itemName=ai-kido.kimono-rag-mcp">Marketplace VS Code</a>. <a href="kimono.html">Kimono RAG MCP</a> retrouve les passages utiles dans le code et les documents, avec ou sans base AI-KIDO : moins de contexte inutile, et une consommation de tokens mieux maîtrisée. <a href="kimono.html#story">Suivez son histoire, version par version</a>.</p>
             </div>
           </li>
 

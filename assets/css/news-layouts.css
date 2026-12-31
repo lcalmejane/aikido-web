@@ -84,11 +84,11 @@
 .compare-col li { margin-bottom: .4em; }
 
 /* Frise */
-.timeline { list-style: none; margin: 1.6em 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
+.timeline:where(:not(:has(> .tl-item))) { list-style: none; margin: 1.6em 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
 .article-body .timeline { padding-left: 22px; }
-.timeline li { position: relative; margin: 0 0 16px; display: flex; flex-direction: column; gap: 2px; }
-.timeline li::before { content: ""; position: absolute; left: -29px; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--nl-accent); box-shadow: 0 0 0 4px var(--bg); }
-.timeline time { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--nl-accent); }
+.timeline:where(:not(:has(> .tl-item))) li { position: relative; margin: 0 0 16px; display: flex; flex-direction: column; gap: 2px; }
+.timeline:where(:not(:has(> .tl-item))) li::before { content: ""; position: absolute; left: -29px; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--nl-accent); box-shadow: 0 0 0 4px var(--bg); }
+.timeline:where(:not(:has(> .tl-item))) time { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--nl-accent); }
 
 /* Questions fréquentes */
 .faq { margin: 1.6em 0; border-top: 1px solid var(--line); }

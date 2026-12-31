@@ -30,7 +30,7 @@
   <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
   <script src="assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="assets/css/home.css?v=15">
-  <link rel="stylesheet" href="assets/css/news-layouts.css?v=6">
+  <link rel="stylesheet" href="assets/css/news-layouts.css?v=7">
   <link rel="stylesheet" href="assets/css/inner.css?v=16">
   <link rel="preload" as="image" href="assets/images/pages/ph-kimono.webp" type="image/webp">
 </head>
@@ -82,6 +82,7 @@
           <a href="#capabilities">0.14.1 capabilities</a>
           <a href="#in-action">See it in action</a>
           <a href="#vscode">Get started</a>
+          <a href="#story">History</a>
         </nav>
       </div>
     </div>
@@ -608,6 +609,84 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
           <article class="card"><h3>You measure your benefit</h3><p>Start with a recurring task. Compare time, context consumption and source relevance before rolling it out to the team.</p></article>
         </div>
         <p class="note">Kimono RAG MCP does not scan contents for secrets. For a shared server, have hosting and access reviewed. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/docs/usage.en.md">Read limits and recommendations</a>.</p>
+      </div>
+    </section>
+    <section id="story">
+      <div class="container">
+        <h2>The story of Kimono RAG MCP</h2>
+        <p class="sub">From a server that opened one shared Memory Bank to a search that reads your whole project.</p>
+        <h3 class="tl-title">Timeline</h3>
+        <ol class="timeline">
+          <li id="kimono-0-14" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-31">31 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Versions 0.14.0 and 0.14.1</span>Mainframe and 4GL code, and writes that never overwrite</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.0">version 0.14.0</a>, COBOL, JCL, PL/I, Natural, RPG, SAS and other 4GL sources are cut by program, paragraph or step, and linked to one another: from a JCL step to the COBOL program it runs. With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1">version 0.14.1</a>, an agent in a shared session cannot change an existing file without the fingerprint it got by reading it.</p>
+            </div>
+          </li>
+          <li id="kimono-0-12" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-22">22–29 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Versions 0.12.0 to 0.13.0</span>Installed models stay in place</h3>
+              <p>In Docker, the models you installed survive a recreated container. The semantic index checks itself again once your edits are committed, the server stops with the editor that started it, and a companion can load the whole project glossary, page by page.</p>
+            </div>
+          </li>
+          <li id="kimono-0-11-2" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-21">21 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 0.11.2</span>Agents search by meaning from the start</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.2">Kimono RAG MCP 0.11.2</a>, the VS Code extension passes its settings on to the agents: the server they start finds the models already downloaded and searches by meaning. Since 0.11.1, a team also compares, pulls and publishes the same files as the server from VS Code, large publications included.</p>
+            </div>
+          </li>
+          <li id="kimono-0-11-0" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-17">17 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 0.11.0</span>A team shares every file the index reads</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.11.0">Kimono RAG MCP 0.11.0</a>, collaboration, per-user overlays and remote sync carry every text file the index reads, in RAG projects too, instead of a fixed list of AI-KIDO extensions. The former global caps give way to the corpus limits, and a publication writes only the files that changed. <a href="news/kimono-011.html">Read the article</a>.</p>
+            </div>
+          </li>
+          <li id="kimono-0-10-0" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-11">11 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 0.10.0</span>Ask your code who calls what</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.10.0">Kimono RAG MCP 0.10.0</a>, a Tree-sitter code graph tells agents in one call who calls a function and which tests a change reaches. The project glossary becomes a small ontology, a new ranking puts the right code first more often, and many agents can search the same server at once without waiting on each other. <a href="news/kimono-010.html">Read the article</a>.</p>
+            </div>
+          </li>
+          <li id="kimono-0-9-19" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-12-09">9 December 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Version 0.9.19</span>Several agents, one shared workbench</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.9.19">Kimono RAG MCP 0.9.19</a>, a team shares the same knowledge, and agents get shorter answers. The agents of one task also work together in one session on its Git worktree: each sees the others’ changes, nobody overwrites anybody, and each finished step becomes a local commit. <a href="news/kimono-work-sessions.html">Read the article</a>.</p>
+            </div>
+          </li>
+          <li id="kimono-0-9-9" class="tl-item tag">
+            <p class="tl-date"><time datetime="2026-11-07">7–11 November 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge tag">Versions 0.9.6 to 0.9.9</span>Several repositories, one search</h3>
+              <p>A project made of several Git repositories is searched as one, and a map of its files comes in a single call. Many more languages are read, one model can serve the code and another the documents, and each prompt works on one fixed view of the project.</p>
+            </div>
+          </li>
+          <li id="kimono-marketplace" class="tl-item tag milestone">
+            <p class="tl-date"><time datetime="2026-10-25">25 October 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge first">VS Code Marketplace</span>Local project context, now on the VS Code Marketplace</h3>
+              <p>Available on the <a href="https://marketplace.visualstudio.com/items?itemName=ai-kido.kimono-rag-mcp">VS Code Marketplace</a>,
+                Kimono RAG MCP finds useful passages in code and documents, with or without an AI-KIDO base.
+                Its ambition: less unnecessary context, more productive work and better control of token consumption.
+                Two research and planning trials measure 67.5% and 71.4% lower cumulative input tokens;
+                <a href="#performance">explore the results and their limitations</a>.</p>
+            </div>
+          </li>
+          <li id="kimono-milestone" class="tl-item tag milestone">
+            <p class="tl-date"><time datetime="2026-10-16">16 October 2026</time></p>
+            <div class="tl-card">
+              <h3><span class="badge first">First version</span>The Memory Bank opens up to connected clients</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server">Kimono RAG MCP</a>, assistants can find
+                the same documents, commands, personas and workflows in a shared AI-KIDO base.
+                The method opens up to connected clients, making the team's knowledge easier to find and reuse.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
     <section class="closing">
