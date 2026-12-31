@@ -79,7 +79,7 @@
           <a href="#why-kimono">Why Kimono RAG MCP?</a>
           <a href="#security">Privacy</a>
           <a href="#performance">Measured gains</a>
-          <a href="#capabilities">0.14.1 capabilities</a>
+          <a href="#capabilities">0.14.2 capabilities</a>
           <a href="#in-action">See it in action</a>
           <a href="#vscode">Get started</a>
           <a href="#story">History</a>
@@ -105,7 +105,7 @@
         </div>
       </div>
     </section>
-    <section class="proof kimono-proof" aria-label="Kimono RAG MCP 0.14.1 capabilities">
+    <section class="proof kimono-proof" aria-label="Kimono RAG MCP 0.14.2 capabilities">
       <div class="wrap">
         <ul>
           <li><b>Team collaboration</b><span>Every indexed text file, without global caps</span></li>
@@ -189,9 +189,9 @@
     </section>
     <section id="capabilities" class="alt kimono-release">
       <div class="container">
-        <span class="tag">Kimono RAG MCP 0.14.1</span>
+        <span class="tag">Kimono RAG MCP 0.14.2</span>
         <h2>Ask your code who calls what, and share one view across agents</h2>
-        <p class="sub">New in 0.14.1: an agent no longer overwrites a file that another one changed. Since 0.14.0: mainframe, IBM i and 4GL code (COBOL, JCL, PL/I, Natural, RPG, SAS…) is split and linked like recent languages. Since 0.13.0: models installed in Docker stay in place when the container is recreated. Since 0.11.2: agents find the models of the VS Code extension and search by meaning from the start. Since 0.11.0: team collaboration carries every text file the index reads, in RAG projects too, without global caps. Since 0.10.0: a Tree-sitter code graph, the whole context of a change in one call, a glossary read as an ontology, better first results, and many agents searching one server at once.</p>
+        <p class="sub">New in 0.14.2: the code graph stays in step with every edit, opens in seconds on large projects, and one file it cannot read no longer blocks the others. Since 0.14.1: an agent no longer overwrites a file that another one changed. Since 0.14.0: mainframe, IBM i and 4GL code (COBOL, JCL, PL/I, Natural, RPG, SAS…) is split and linked like recent languages. Since 0.13.0: models installed in Docker stay in place when the container is recreated. Since 0.11.2: agents find the models of the VS Code extension and search by meaning from the start. Since 0.11.0: team collaboration carries every text file the index reads, in RAG projects too, without global caps. Since 0.10.0: a Tree-sitter code graph, the whole context of a change in one call, a glossary read as an ontology, better first results, and many agents searching one server at once.</p>
         <div class="grid cols-3">
           <article class="card"><span class="tag">Mainframe and IBM i</span><h3>Your legacy programs, read as code</h3><p>COBOL and its copybooks, JCL, PL/I, Natural, assembler, REXX, RPG and CL: passages follow programs, paragraphs, procedures and steps.</p><a href="#kimono-release-legacy">Explore the details</a></article>
           <article class="card"><span class="tag">SAS, 4GL and business</span><h3>Business applications too</h3><p>SAS, Informix 4GL, Progress 4GL, ABAP, PL/SQL, PowerBuilder, Visual Basic 6, FoxPro and Clipper now use the model dedicated to code.</p><a href="#kimono-release-legacy">Explore the details</a></article>
@@ -481,7 +481,7 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
         <details class="kimono-release-detail">
           <summary>Release sources</summary>
           <ol class="references" aria-label="Sources">
-          <li id="ref-8"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.14.1</a></li>
+          <li id="ref-8"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.2/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.14.2</a></li>
           <li id="ref-9"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.0/src/legacy-languages.ts" rel="noopener noreferrer" target="_blank">Mainframe, IBM i and 4GL languages — v0.14.0</a></li>
           <li id="ref-6"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.2/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Changelog — version 0.11.2</a></li>
           <li id="ref-7"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.11.2/docs/local-rag.md" rel="noopener noreferrer" target="_blank">Local RAG guide — v0.11.2</a></li>
@@ -521,7 +521,7 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
         <p>Document indexing is the foundation of the knowledge base: it covers the knowledge and data in the configured corpus, not just code documentation. Text, Markdown, office documents and structured data form one searchable collection of sources. Several people and agents can query the same instance and retrieve the same references without copying the knowledge base into every conversation.</p>
         <p>Specialized parsers enrich that foundation: JSON and JSONC can be split around top-level keys, while compatible parsers cover formats such as YAML and TOML. Without a syntax parser, readable text uses standard text chunking. Code parsing is an additional capability of this document knowledge base, not a requirement for adding knowledge to it.</p>
         <p>Extracted text participates in literal and semantic retrieval alongside the other project sources. Document embeddings are selected separately from code embeddings, so reports and specifications can use a profile suited to their language. When extraction is unavailable or fails, the file remains represented by metadata.</p>
-        <p class="note">Document extraction has been available since 0.6.6 and is included in 0.14.1. PDF extraction requires Poppler on the server host. Configured extensions, corpus exclusions and size limits apply. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/docs/local-rag.md">Supported formats and usage guide</a>.</p>
+        <p class="note">Document extraction has been available since 0.6.6 and is included in 0.14.2. PDF extraction requires Poppler on the server host. Configured extensions, corpus exclusions and size limits apply. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/docs/local-rag.md">Supported formats and usage guide</a>.</p>
       </div>
     </section>
     <section id="in-action">
@@ -551,7 +551,7 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
           <li><h3>Open your project</h3><p>Trust the folder in VS Code, then run <strong>MCP: List Servers</strong>, start <strong>Kimono</strong> and enable its tools in your assistant.</p></li>
           <li><h3>Ask a real question</h3><p>Ask where a feature lives or how a rule works. Open <strong>Kimono: Open Management Panel</strong> to monitor indexing and test search.</p></li>
         </ol>
-        <p class="note" id="kimono-release-install">The server and the VS Code extension are at version 0.14.1. Coming from a version before 0.10.0, reindex your project once after updating. <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1">Release notes</a>.</p>
+        <p class="note" id="kimono-release-install">The server and the VS Code extension are at version 0.14.2. Coming from a version before 0.10.0, reindex your project once after updating. <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.2">Release notes</a>.</p>
         <p class="note">VS Code 1.106 or later and an MCP-capable assistant. Available hosts: macOS Apple Silicon, Linux ARM64/x64 and Windows x64. For remote environments, install the extension on the project host. <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/vscode/README.md">Detailed installation guide</a>.</p>
       </div>
     </section>
@@ -620,8 +620,8 @@ x-kimono-work-session: &lt;taskId&gt;</code></pre>
           <li id="kimono-0-14" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-31">31 December 2026</time></p>
             <div class="tl-card">
-              <h3><span class="badge tag">Versions 0.14.0 and 0.14.1</span>Mainframe and 4GL code, and writes that never overwrite</h3>
-              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.0">version 0.14.0</a>, COBOL, JCL, PL/I, Natural, RPG, SAS and other 4GL sources are cut by program, paragraph or step, and linked to one another: from a JCL step to the COBOL program it runs. With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1">version 0.14.1</a>, an agent in a shared session cannot change an existing file without the fingerprint it got by reading it. <a href="news/kimono-014.html">Read the article</a>.</p>
+              <h3><span class="badge tag">Versions 0.14.0 to 0.14.2</span>Mainframe and 4GL code, and writes that never overwrite</h3>
+              <p>With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.0">version 0.14.0</a>, COBOL, JCL, PL/I, Natural, RPG, SAS and other 4GL sources are cut by program, paragraph or step, and linked to one another: from a JCL step to the COBOL program it runs. With <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1">version 0.14.1</a>, an agent in a shared session cannot change an existing file without the fingerprint it got by reading it. <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.2">Version 0.14.2</a> keeps the code graph in step with every edit, builds it in seconds on a workspace of 7,500 files, and shows the jobs behind a COBOL program. <a href="news/kimono-014.html">Read the article</a>.</p>
             </div>
           </li>
           <li id="kimono-0-12" class="tl-item tag">

@@ -105,7 +105,7 @@
       },
       {
         "steps": [
-          "Update the Kimono RAG MCP extension or server to 0.14.1.",
+          "Update the Kimono RAG MCP extension or server to 0.14.2.",
           "Open the folder of your sources. Give each exported member its extension, such as <code>PAYROLL.cbl</code> or <code>PAYJOB.jcl</code>, and convert EBCDIC files to text first: Kimono recognises the language from there.",
           "Let the index update, then ask your agent which programs and jobs depend on a copybook you know well. You will see at once whether the answer is right."
         ]
@@ -234,7 +234,7 @@
       },
       {
         "steps": [
-          "Mettez à jour l’extension ou le serveur Kimono RAG MCP en 0.14.1.",
+          "Mettez à jour l’extension ou le serveur Kimono RAG MCP en 0.14.2.",
           "Ouvrez le dossier de vos sources. Donnez à chaque membre exporté son extension, par exemple <code>PAYROLL.cbl</code> ou <code>PAYJOB.jcl</code>, et convertissez d’abord en texte les fichiers EBCDIC : c’est ainsi que Kimono reconnaît le langage.",
           "Laissez l’index se mettre à jour, puis demandez à votre agent quels programmes et quels jobs dépendent d’un copybook que vous connaissez bien. Vous verrez tout de suite si la réponse est juste."
         ]
