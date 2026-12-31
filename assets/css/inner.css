@@ -253,8 +253,8 @@ table.data tbody tr:last-child > * { border-bottom: 0; }
 .stats span { font-size: .88rem; color: var(--muted); line-height: 1.4; }
 /* Marche à suivre */
 .article-body .steps { list-style: none; counter-reset: step; padding-left: 0; margin: 1.4em 0; }
-.article-body .steps li { counter-increment: step; position: relative; padding: 4px 0 4px 44px; margin-bottom: 12px; }
-.article-body .steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .9rem; background: var(--btn-bg); color: var(--btn-fg); }
+.article-body .steps li { padding: 18px 20px 20px; }
+.article-body .steps li::before { width: 30px; height: 30px; margin-bottom: 10px; font-size: .9rem; }
 .article-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
 .article-nav a { text-decoration: none; font-weight: 600; }
 .article-nav a:hover { text-decoration: underline; }
