@@ -113,7 +113,7 @@
           <a class="btn" href="#what">Voir comment ça marche</a>
           <a class="btn" href="#agents">L’utiliser avec vos agents</a>
         </div>
-        <p class="note">Aussi appelé TAM · Version 0.4.0 · Extension VS Code, ligne de commande et serveur MCP pour les agents</p>
+        <p class="note">Aussi appelé TAM · Version 0.4.1 · Extension VS Code, ligne de commande et serveur MCP pour les agents</p>
         </div>
       </div>
     </section>
@@ -219,9 +219,14 @@
         <p class="sub">Le banc pilote et mesure le système testé par des artefacts : des actions et des capteurs qui suivent un même protocole documenté.</p>
         <div class="grid cols-3">
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg></span><h3>Des sondes en 13 langages</h3><p>Node, Python, Ruby, PHP, Go, Rust, Java, C#, C/C++, Perl, Pascal, PowerShell et REXX. COBOL, Fortran et PL/I sont appelés depuis une sonde C.</p></article>
-          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Des sondes prêtes</h3><p>Pages web, applications Windows, mainframe IBM et traitements batch, tableurs recalculés sans Excel, HTTP, SQL, réponses d’un modèle de langage, et outils de n’importe quel serveur MCP.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Des sondes prêtes</h3><p>Pages web, applications Windows et Java, programmes en terminal, mainframe IBM et traitements batch, tableurs recalculés sans Excel, modèles de langage et agents, lumière d’une pièce. HTTP, SQL et serveurs MCP s’appellent sans sonde.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#home"/></svg></span><h3>Vos tests existants</h3><p>Les lanceurs de tests unitaires et les specs Playwright sont joués tels quels, et leurs cas sont reliés à vos exigences.</p></article>
         </div>
+        <h3 id="probes">Copier une sonde dans votre projet</h3>
+        <p>Toutes les sondes sont livrées avec TAMeshigiri. La commande montre les fichiers, puis les écrit dans <code>tameshigiri-probes/</code> quand vous confirmez, chacune avec son mode d’emploi. Celle de lumière s’essaie sans matériel, sur des lampes inventées. Dans VS Code, lancez <strong>TAMeshigiri: Copy Probes into the Project</strong>.</p>
+        <pre><code>tameshigiri probe list
+tameshigiri probe get light
+tameshigiri probe get light --confirm &lt;empreinte&gt;</code></pre>
       </div>
     </section>
     <section id="agents" class="alt">
@@ -346,8 +351,8 @@ tameshigiri run ci-main --phase ci --step "$BRANCH" --report junit --output repo
           <li id="tam-0-4" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-31">31 décembre 2026</time></p>
             <div class="tl-card">
-              <h3><span class="badge tag">Version 0.4.0</span>Chaque cas jugé, le réel mesuré</h3>
-              <p>Les phrases, les fichiers ou les entrées sont jugés un à un, avec des ratés connus qu’une personne accepte et quelques cas croisés pour les retouches. N’importe quel serveur MCP peut agir et mesurer, et les messages d’erreur suivent votre langue, français ou anglais. <a href="news/tameshigiri-040.html">Lire l’article</a>.</p>
+              <h3><span class="badge tag">Versions 0.4.0 et 0.4.1</span>Chaque cas jugé, le réel mesuré</h3>
+              <p>Les phrases, les fichiers ou les entrées sont jugés un à un, avec des ratés connus qu’une personne accepte et quelques cas croisés pour les retouches. N’importe quel serveur MCP peut agir et mesurer, et les messages d’erreur suivent votre langue, français ou anglais. La 0.4.1 livre toutes les sondes, à copier en une commande. <a href="news/tameshigiri-040.html">Lire l’article</a>.</p>
             </div>
           </li>
           <li id="tam-0-3" class="tl-item tag milestone">

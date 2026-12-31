@@ -113,7 +113,7 @@
           <a class="btn" href="#what">See how it works</a>
           <a class="btn" href="#agents">Use it with your agents</a>
         </div>
-        <p class="note">Also called TAM · Version 0.4.0 · VS Code extension, command line and MCP server for agents</p>
+        <p class="note">Also called TAM · Version 0.4.1 · VS Code extension, command line and MCP server for agents</p>
         </div>
       </div>
     </section>
@@ -219,9 +219,14 @@
         <p class="sub">The bench drives and measures the system under test through artefacts: actions and sensors that follow one documented protocol.</p>
         <div class="grid cols-3">
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#terminal"/></svg></span><h3>Probes in 13 languages</h3><p>Node, Python, Ruby, PHP, Go, Rust, Java, C#, C/C++, Perl, Pascal, PowerShell and REXX. COBOL, Fortran and PL/I are called from a C probe.</p></article>
-          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Ready-made probes</h3><p>Web pages, Windows desktop applications, IBM mainframe and batch jobs, spreadsheets recalculated without Excel, HTTP, SQL, the answers of a language model, and the tools of any MCP server.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#image"/></svg></span><h3>Ready-made probes</h3><p>Web pages, Windows and Java desktop applications, terminal programs, IBM mainframe and batch jobs, spreadsheets recalculated without Excel, language models and agents, the light in a room. HTTP, SQL and MCP servers are called without a probe.</p></article>
           <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#home"/></svg></span><h3>Your existing tests</h3><p>Unit test runners and Playwright specs are played as they are, and their cases are traced to your requirements.</p></article>
         </div>
+        <h3 id="probes">Copy a probe into your project</h3>
+        <p>Every probe ships with TAMeshigiri. The command shows the files, then writes them to <code>tameshigiri-probes/</code> once you confirm, each probe with its own guide. The light probe can be tried without hardware, on made-up lamps. In VS Code, run <strong>TAMeshigiri: Copy Probes into the Project</strong>.</p>
+        <pre><code>tameshigiri probe list
+tameshigiri probe get light
+tameshigiri probe get light --confirm &lt;digest&gt;</code></pre>
       </div>
     </section>
     <section id="agents" class="alt">
@@ -346,8 +351,8 @@ tameshigiri run ci-main --phase ci --step "$BRANCH" --report junit --output repo
           <li id="tam-0-4" class="tl-item tag">
             <p class="tl-date"><time datetime="2026-12-31">31 December 2026</time></p>
             <div class="tl-card">
-              <h3><span class="badge tag">Version 0.4.0</span>Every case judged, the real world measured</h3>
-              <p>Sentences, files or inputs are judged one by one, with known misses a person accepts and a few crossed cases for small changes. Any MCP server can act and measure, and error messages follow your language, English or French. <a href="news/tameshigiri-040.html">Read the article</a>.</p>
+              <h3><span class="badge tag">Versions 0.4.0 and 0.4.1</span>Every case judged, the real world measured</h3>
+              <p>Sentences, files or inputs are judged one by one, with known misses a person accepts and a few crossed cases for small changes. Any MCP server can act and measure, and error messages follow your language, English or French. Version 0.4.1 ships every probe, copied with one command. <a href="news/tameshigiri-040.html">Read the article</a>.</p>
             </div>
           </li>
           <li id="tam-0-3" class="tl-item tag milestone">
