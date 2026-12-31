@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-014-links-bars",
+  "type": "bars",
+  "title": {
+    "en": "The 299 links between the files of CardDemo",
+    "fr": "Les 299 liens entre les fichiers de CardDemo"
+  },
+  "desc": {
+    "en": "Horizontal bars: 248 links from a COBOL program to a copybook, 19 from a job to a program, 14 from a program to a screen, and 18 others.",
+    "fr": "Barres horizontales : 248 liens d’un programme COBOL vers un copybook, 19 d’un job vers un programme, 14 d’un programme vers un écran, et 18 autres."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "Program → copybook",
+        "fr": "Programme → copybook"
+      },
+      "value": 248,
+      "note": {
+        "en": "the record formats a program copies",
+        "fr": "les fiches qu’un programme recopie"
+      }
+    },
+    {
+      "label": {
+        "en": "Job → program",
+        "fr": "Job → programme"
+      },
+      "value": 19,
+      "note": {
+        "en": "what a batch step runs",
+        "fr": "ce que lance une étape batch"
+      },
+      "accent": true
+    },
+    {
+      "label": {
+        "en": "Program → screen",
+        "fr": "Programme → écran"
+      },
+      "value": 14,
+      "note": {
+        "en": "the CICS screens",
+        "fr": "les écrans CICS"
+      }
+    },
+    {
+      "label": {
+        "en": "Others",
+        "fr": "Autres"
+      },
+      "value": 18,
+      "note": {
+        "en": "program to program, assembler, procedures, IMS",
+        "fr": "programme à programme, assembleur, procédures, IMS"
+      }
+    }
+  ]
+}

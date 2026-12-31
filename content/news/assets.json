@@ -349,6 +349,27 @@
         "fr": "Kido, le petit robot en kimono blanc, se tient dans un dojo lumineux devant une grande bibliothèque ouverte remplie de rouleaux, de cahiers et de feuilles de toutes sortes, tandis que des fils dorés lumineux portent les documents des étagères vers deux petits robots assistants agenouillés à deux bureaux bas séparés"
       }
     },
+    "hero-kimono-014": {
+      "src": "assets/images/news/kimono-old-registers.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Kido, the small robot in a white karate gi, stands in a dojo beside a wall of old wooden archive drawers and takes two glowing golden cards out of an open one",
+        "fr": "Kido, le petit robot en kimono blanc, se tient dans un dojo près d’un mur d’anciens tiroirs d’archives en bois et sort deux fiches dorées lumineuses d’un tiroir ouvert"
+      }
+    },
+    "kimono-014-impact": {
+      "src": {
+        "en": "assets/images/kimono-014-impact-en.webp",
+        "fr": "assets/images/kimono-014-impact-fr.webp"
+      },
+      "width": 900,
+      "height": 712,
+      "alt": {
+        "en": "File graph section of the Kimono panel: impact of app/cpy/COSTM01.CPY, 20 dependents, all sure, with a map that goes from the copybook to the program CBSTM03A.CBL at level 1, then to the job CREASTMT.JCL at level 2",
+        "fr": "Section Graphe des fichiers du panneau Kimono : impact de app/cpy/COSTM01.CPY, 20 dépendants, tous sûrs, avec une carte qui va du copybook au programme CBSTM03A.CBL au niveau 1, puis au job CREASTMT.JCL au niveau 2"
+      }
+    },
     "tatami-163-workstation": {
       "src": {
         "en": "assets/images/tatami-163-workstation-en.png",

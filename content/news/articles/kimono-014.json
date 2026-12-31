@@ -1,0 +1,273 @@
+{
+  "slug": "kimono-014",
+  "nature": "release",
+  "domains": [
+    "search",
+    "development"
+  ],
+  "date": "2026-12-31",
+  "tag": {
+    "en": "Release",
+    "fr": "Version"
+  },
+  "image": "hero-kimono-014",
+  "layout": "reportage",
+  "en": {
+    "title": "Kimono RAG MCP 0.14: change a COBOL copybook, see which batch jobs it reaches",
+    "summary": "Kimono now reads mainframe, IBM i and 4GL code: your agent goes from a copybook to its programs, then to the jobs that run them. In a shared session, an agent no longer overwrites another’s work.",
+    "body": [
+      "<p>Nadia takes over a credit card application written in COBOL. She has to widen one field of the account record. That record is described only once, in a <em>copybook</em>: a file that each program copies in when it is compiled. Before touching it, she wants to know which programs use it, and which batch jobs run those programs.</p>",
+      "<p>The answer is in the code, spread over three kinds of files: the copybook, the COBOL programs, and the JCL, the scripts that launch programs on a mainframe. {ref:1|Kimono RAG MCP 0.14.0} reads all three, and the links between them.</p>",
+      {
+        "h2": "The question, as she types it"
+      },
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "I need to widen a field in the account record, CVACT01Y. Which programs copy it, and which jobs run them? Use Kimono."
+          }
+        ]
+      },
+      "<p>We looked for the answer in {ref:5|CardDemo}, a public mainframe application published by AWS as an example: 44 COBOL programs, 62 copybooks and 55 JCL files. Kimono finds 14 programs that copy the account record. Six of them are each run by a job, and a seventh is declared to CICS, the online system, by another job.</p>",
+      {
+        "diagram": "kimono-014-copybook-tree",
+        "caption": "What a change to the account record reaches in CardDemo, from the links read by Kimono RAG MCP 0.14.1 on 31 December 2026."
+      },
+      {
+        "stats": [
+          {
+            "value": "14",
+            "label": "programs that copy the account record, out of 44"
+          },
+          {
+            "value": "7",
+            "label": "jobs to check after the change, out of 55 JCL files"
+          },
+          {
+            "value": "15",
+            "label": "calls to Kimono for the whole answer, about 4 KB in all"
+          }
+        ]
+      },
+      "<p>A plain text search gives another count: 16 programs. In two of them, COCRDSLC and COCRDUPC, the line that copies the record is commented out. Kimono reads the code, not only the words, so it leaves these two out.</p>",
+      {
+        "h2": "The same view in the editor"
+      },
+      "<p>Nadia can also look for herself. In the <strong>File graph</strong> section of the Kimono panel in VS Code, she types the path of a file and presses <strong>Impact</strong>. Here is a smaller copybook, the one for account statements: one program copies it, CBSTM03A, and one job runs that program, CREASTMT.</p>",
+      {
+        "figure": "kimono-014-impact",
+        "width": 900,
+        "height": 712,
+        "caption": "Impact of a change to the statement copybook, on the right: the program that copies it, then the job that runs this program. Real capture of the Kimono RAG MCP 0.14.1 panel on CardDemo."
+      },
+      {
+        "h2": "From no link to 299"
+      },
+      "<p>We put the same questions to version 0.13.0, on the same files. It knew no link between them. Version 0.14.1 follows 299, each from one file to another.</p>",
+      {
+        "diagram": "kimono-014-links-bars",
+        "caption": "Links between files found in CardDemo by Kimono RAG MCP 0.14.1, among its 221 files in the newly supported languages, 31 December 2026. Version 0.13.0 finds none."
+      },
+      "<p>Search gains from it too: the passages it returns now follow the programs, paragraphs and job steps of the code, and carry their names.</p>",
+      {
+        "h2": "Twenty languages and formats"
+      },
+      {
+        "cards": [
+          {
+            "title": "Mainframe",
+            "text": "COBOL and its copybooks, JCL, PL/I, assembler, REXX, Easytrieve, Natural, CICS and IMS screens, IMS databases."
+          },
+          {
+            "title": "IBM i",
+            "text": "RPG in fixed and free format, CL, and DDS, which describes files and screens."
+          },
+          {
+            "title": "4GL and business languages",
+            "text": "SAS, Informix 4GL, Progress 4GL, ABAP, PL/SQL, PowerBuilder, Visual Basic 6, FoxPro and Clipper."
+          }
+        ]
+      },
+      "<p>Links cross languages: a JCL step leads to its COBOL program, which can lead to a Natural one. The {ref:4|full list} gives the file extensions of each language.</p>",
+      {
+        "h2": "Two agents, one file, nothing lost"
+      },
+      "<p>Nadia then gives the change to two agents. They share a session: a working copy of the project where each sees what the other has written. The first one widens the field. The second one had read the same file a minute earlier; it adds a comment and saves. Its version does not have the wider field: saved as it is, it would erase the first agent’s work.</p>",
+      "<p>With {ref:2|version 0.14.1}, that write does not go through. When an agent reads a file in the session, Kimono gives it the fingerprint of the version it has just read. To change an existing file, the agent must send this fingerprint back. If it is missing, or if the file has changed since, Kimono writes nothing for that file and asks the agent to read it again.</p>",
+      "<p>Kimono already compared fingerprints, but only when the agent sent one: an agent that forgot it could still overwrite the file. The {ref:3|changelog} gives the details for those who write their own clients.</p>",
+      {
+        "callout": "In a shared session, an agent can only change the version of a file that it has really read.",
+        "title": "Key point"
+      },
+      {
+        "h2": "Try it"
+      },
+      {
+        "steps": [
+          "Update the Kimono RAG MCP extension or server to 0.14.1.",
+          "Open the folder of your sources. Give each exported member its extension, such as <code>PAYROLL.cbl</code> or <code>PAYJOB.jcl</code>, and convert EBCDIC files to text first: Kimono recognises the language from there.",
+          "Let the index update, then ask your agent which programs and jobs depend on a copybook you know well. You will see at once whether the answer is right."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Release v0.14.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.0"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Release v0.14.1",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Changelog — versions 0.14.0 and 0.14.1",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/CHANGELOG.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Languages and their file extensions",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/src/legacy-languages.ts"
+          },
+          {
+            "publisher": "AWS Samples",
+            "title": "CardDemo, a mainframe sample application",
+            "url": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Kimono RAG MCP 0.14 : modifiez un copybook COBOL, voyez quels jobs il touche",
+    "summary": "Kimono lit maintenant le code mainframe, IBM i et 4GL : votre agent passe d’un copybook à ses programmes, puis aux jobs qui les lancent. En session partagée, un agent n’écrase plus le travail d’un autre.",
+    "body": [
+      "<p>Nadia reprend une application de cartes bancaires écrite en COBOL. Elle doit élargir un champ de la fiche compte. Cette fiche n’est décrite qu’une fois, dans un <em>copybook</em> : un fichier que chaque programme recopie à la compilation. Avant d’y toucher, elle veut savoir quels programmes l’utilisent, et quels traitements batch lancent ces programmes.</p>",
+      "<p>La réponse est dans le code, répartie entre trois sortes de fichiers : le copybook, les programmes COBOL et le JCL, c’est-à-dire les scripts qui lancent les programmes sur un mainframe. {ref:1|Kimono RAG MCP 0.14.0} lit les trois, ainsi que les liens qui les unissent.</p>",
+      {
+        "h2": "La question, telle qu’elle la tape"
+      },
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Je dois élargir un champ de la fiche compte, CVACT01Y. Quels programmes la recopient, et quels jobs les lancent ? Utilise Kimono."
+          }
+        ]
+      },
+      "<p>Nous avons cherché la réponse dans {ref:5|CardDemo}, une application mainframe publique qu’AWS publie comme exemple : 44 programmes COBOL, 62 copybooks et 55 fichiers JCL. Kimono trouve 14 programmes qui recopient la fiche compte. Six d’entre eux sont lancés chacun par un job, et un septième est déclaré à CICS, le système en ligne, par un autre job.</p>",
+      {
+        "diagram": "kimono-014-copybook-tree",
+        "caption": "Ce que touche une modification de la fiche compte dans CardDemo, d’après les liens lus par Kimono RAG MCP 0.14.1 le 31 décembre 2026."
+      },
+      {
+        "stats": [
+          {
+            "value": "14",
+            "label": "programmes qui recopient la fiche compte, sur 44"
+          },
+          {
+            "value": "7",
+            "label": "jobs à vérifier après la modification, sur 55 fichiers JCL"
+          },
+          {
+            "value": "15",
+            "label": "appels à Kimono pour toute la réponse, environ 4 Ko au total"
+          }
+        ]
+      },
+      "<p>Une simple recherche de texte donne un autre compte : 16 programmes. Dans deux d’entre eux, COCRDSLC et COCRDUPC, la ligne qui recopie la fiche est en commentaire. Kimono lit le code, pas seulement les mots : il écarte ces deux-là.</p>",
+      {
+        "h2": "La même vue dans l’éditeur"
+      },
+      "<p>Nadia peut aussi regarder elle-même. Dans la section <strong>Graphe des fichiers</strong> du panneau Kimono, dans VS Code, elle tape le chemin d’un fichier et clique sur <strong>Impact</strong>. Voici un copybook plus petit, celui des relevés de compte : un programme le recopie, CBSTM03A, et un job lance ce programme, CREASTMT.</p>",
+      {
+        "figure": "kimono-014-impact",
+        "width": 900,
+        "height": 712,
+        "caption": "Impact d’une modification du copybook des relevés, à droite : le programme qui le recopie, puis le job qui lance ce programme. Capture réelle du panneau de Kimono RAG MCP 0.14.1 sur CardDemo."
+      },
+      {
+        "h2": "D’aucun lien à 299"
+      },
+      "<p>Nous avons posé les mêmes questions à la version 0.13.0, sur les mêmes fichiers. Elle ne connaissait aucun lien entre eux. La version 0.14.1 en suit 299, chacun d’un fichier à un autre.</p>",
+      {
+        "diagram": "kimono-014-links-bars",
+        "caption": "Liens entre fichiers trouvés dans CardDemo par Kimono RAG MCP 0.14.1, parmi ses 221 fichiers écrits dans les langages ajoutés, le 31 décembre 2026. La version 0.13.0 n’en trouve aucun."
+      },
+      "<p>La recherche y gagne aussi : les passages qu’elle renvoie suivent maintenant les programmes, les paragraphes et les étapes de job du code, et portent leur nom.</p>",
+      {
+        "h2": "Vingt langages et formats"
+      },
+      {
+        "cards": [
+          {
+            "title": "Mainframe",
+            "text": "COBOL et ses copybooks, JCL, PL/I, assembleur, REXX, Easytrieve, Natural, écrans CICS et IMS, bases IMS."
+          },
+          {
+            "title": "IBM i",
+            "text": "RPG à colonnes fixes et en format libre, CL, et DDS, qui décrit les fichiers et les écrans."
+          },
+          {
+            "title": "4GL et langages de gestion",
+            "text": "SAS, Informix 4GL, Progress 4GL, ABAP, PL/SQL, PowerBuilder, Visual Basic 6, FoxPro et Clipper."
+          }
+        ]
+      },
+      "<p>Les liens passent d’un langage à l’autre : une étape JCL mène à son programme COBOL, qui peut mener à un programme Natural. La {ref:4|liste complète} donne les extensions de fichiers de chaque langage.</p>",
+      {
+        "h2": "Deux agents, un fichier, rien de perdu"
+      },
+      "<p>Nadia confie ensuite la modification à deux agents. Ils partagent une session : une copie de travail du projet où chacun voit ce que l’autre a écrit. Le premier élargit le champ. Le second avait lu le même fichier une minute plus tôt ; il ajoute un commentaire et enregistre. Sa version n’a pas le champ élargi : enregistrée telle quelle, elle effacerait le travail du premier.</p>",
+      "<p>Avec la {ref:2|version 0.14.1}, cette écriture ne passe pas. Quand un agent lit un fichier dans la session, Kimono lui donne l’empreinte de la version qu’il vient de lire. Pour modifier un fichier existant, l’agent doit renvoyer cette empreinte. Si elle manque, ou si le fichier a changé entre-temps, Kimono n’écrit rien pour ce fichier et demande à l’agent de le relire.</p>",
+      "<p>Kimono comparait déjà les empreintes, mais seulement quand l’agent en envoyait une : un agent qui l’oubliait pouvait encore écraser le fichier. Le {ref:3|journal des modifications} donne les détails à ceux qui écrivent leur propre client.</p>",
+      {
+        "callout": "En session partagée, un agent ne peut modifier que la version d’un fichier qu’il a vraiment lue.",
+        "title": "À retenir"
+      },
+      {
+        "h2": "Essayez"
+      },
+      {
+        "steps": [
+          "Mettez à jour l’extension ou le serveur Kimono RAG MCP en 0.14.1.",
+          "Ouvrez le dossier de vos sources. Donnez à chaque membre exporté son extension, par exemple <code>PAYROLL.cbl</code> ou <code>PAYJOB.jcl</code>, et convertissez d’abord en texte les fichiers EBCDIC : c’est ainsi que Kimono reconnaît le langage.",
+          "Laissez l’index se mettre à jour, puis demandez à votre agent quels programmes et quels jobs dépendent d’un copybook que vous connaissez bien. Vous verrez tout de suite si la réponse est juste."
+        ]
+      },
+      {
+        "references": [
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Version v0.14.0",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.0"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Version v0.14.1",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Journal des modifications — versions 0.14.0 et 0.14.1",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/CHANGELOG.md"
+          },
+          {
+            "publisher": "Kimono RAG MCP",
+            "title": "Les langages et leurs extensions de fichiers",
+            "url": "https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/src/legacy-languages.ts"
+          },
+          {
+            "publisher": "AWS Samples",
+            "title": "CardDemo, une application mainframe d’exemple",
+            "url": "https://github.com/aws-samples/aws-mainframe-modernization-carddemo"
+          }
+        ]
+      }
+    ]
+  }
+}

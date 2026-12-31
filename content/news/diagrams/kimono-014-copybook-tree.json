@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "kimono-014-copybook-tree",
+  "type": "tree",
+  "title": {
+    "en": "From the account record to the jobs",
+    "fr": "De la fiche compte aux jobs"
+  },
+  "desc": {
+    "en": "A tree. At the root, the account copybook CVACT01Y. Under it, six programs run by a job: CBACT01C by READACCT, CBACT04C by INTCALC, CBEXPORT by CBEXPORT, CBIMPORT by CBIMPORT, CBSTM03A by CREASTMT, CBTRN02C by POSTTRAN. Then COBIL00C, declared to CICS by CBADMCDJ, and seven other programs that no job names.",
+    "fr": "Un arbre. À la racine, le copybook des comptes CVACT01Y. Dessous, six programmes lancés par un job : CBACT01C par READACCT, CBACT04C par INTCALC, CBEXPORT par CBEXPORT, CBIMPORT par CBIMPORT, CBSTM03A par CREASTMT, CBTRN02C par POSTTRAN. Puis COBIL00C, déclaré à CICS par CBADMCDJ, et sept autres programmes qu’aucun job ne nomme."
+  },
+  "nodes": [
+    {
+      "depth": 0,
+      "label": {
+        "en": "CVACT01Y.cpy",
+        "fr": "CVACT01Y.cpy"
+      },
+      "note": {
+        "en": "the account record",
+        "fr": "la fiche compte"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "CBACT01C",
+        "fr": "CBACT01C"
+      },
+      "note": {
+        "en": "run by the job READACCT",
+        "fr": "lancé par le job READACCT"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "CBACT04C",
+        "fr": "CBACT04C"
+      },
+      "note": {
+        "en": "run by the job INTCALC",
+        "fr": "lancé par le job INTCALC"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "CBEXPORT",
+        "fr": "CBEXPORT"
+      },
+      "note": {
+        "en": "run by the job CBEXPORT",
+        "fr": "lancé par le job CBEXPORT"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "CBIMPORT",
+        "fr": "CBIMPORT"
+      },
+      "note": {
+        "en": "run by the job CBIMPORT",
+        "fr": "lancé par le job CBIMPORT"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "CBSTM03A",
+        "fr": "CBSTM03A"
+      },
+      "note": {
+        "en": "run by the job CREASTMT",
+        "fr": "lancé par le job CREASTMT"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "CBTRN02C",
+        "fr": "CBTRN02C"
+      },
+      "note": {
+        "en": "run by the job POSTTRAN",
+        "fr": "lancé par le job POSTTRAN"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "COBIL00C",
+        "fr": "COBIL00C"
+      },
+      "note": {
+        "en": "declared to CICS by the job CBADMCDJ",
+        "fr": "déclaré à CICS par le job CBADMCDJ"
+      }
+    },
+    {
+      "depth": 1,
+      "label": {
+        "en": "7 other programs",
+        "fr": "7 autres programmes"
+      },
+      "note": {
+        "en": "no job of the sample names them",
+        "fr": "aucun job de l’exemple ne les nomme"
+      }
+    }
+  ]
+}

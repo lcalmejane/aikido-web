@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kimono RAG MCP 0.14 : modifiez un copybook COBOL, voyez quels jobs il touche – AI-KIDO</title>
+  <meta name="description" content="Kimono lit maintenant le code mainframe, IBM i et 4GL : votre agent passe d’un copybook à ses programmes, puis aux jobs qui les lancent. En session partagée, un agent n’écrase plus le travail d’un autre.">
+  <meta name="author" content="AI-KIDO">
+  <meta property="og:title" content="Kimono RAG MCP 0.14 : modifiez un copybook COBOL, voyez quels jobs il touche – AI-KIDO">
+  <meta property="og:description" content="Kimono lit maintenant le code mainframe, IBM i et 4GL : votre agent passe d’un copybook à ses programmes, puis aux jobs qui les lancent. En session partagée, un agent n’écrase plus le travail d’un autre.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/news/og/kimono-old-registers.jpg">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="576">
+  <meta property="og:image:alt" content="Kido, le petit robot en kimono blanc, se tient dans un dojo près d’un mur d’anciens tiroirs d’archives en bois et sort deux fiches dorées lumineuses d’un tiroir ouvert">
+  <meta property="article:author" content="AI-KIDO">
+  <meta property="og:url" content="https://www.ai-kido.fr/fr/news/kimono-014.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/news/og/kimono-old-registers.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/fr/news/kimono-014.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/news/kimono-014.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/news/kimono-014.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/news/kimono-014.html">
+  <link rel="icon" href="../../favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="../../assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="../../assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="../../assets/css/home.css?v=15">
+  <link rel="stylesheet" href="../../assets/css/inner.css?v=16">
+  <link rel="stylesheet" href="../../assets/css/news-layouts.css?v=7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Kimono RAG MCP 0.14 : modifiez un copybook COBOL, voyez quels jobs il touche","description":"Kimono lit maintenant le code mainframe, IBM i et 4GL : votre agent passe d’un copybook à ses programmes, puis aux jobs qui les lancent. En session partagée, un agent n’écrase plus le travail d’un autre.","datePublished":"2026-12-31","inLanguage":"fr","mainEntityOfPage":"https://www.ai-kido.fr/fr/news/kimono-014.html","image":"https://www.ai-kido.fr/assets/images/news/kimono-old-registers.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
+  <script src="../../assets/js/news-navigation.js?v=1" defer></script>
+</head>
+<body class="inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html"><img src="../../assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+        <details class="nav-group">
+          <summary>Méthode <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../index.html">Accueil</a>
+            <a href="../harness.html">Création de harnais</a>
+            <a href="../wysiwyp.html">WYSIWYP</a>
+            <a href="../history.html">Historique</a>
+          </div>
+        </details>
+        <a href="../install.html">Installer</a>
+        <a href="../news.html" aria-current="page">Actualités</a>
+        <details class="nav-group">
+          <summary>Outils <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="../kimono.html">Kimono RAG MCP</a>
+            <a href="../local-designer.html">Local Designer</a>
+            <a href="../tameshigiri.html">TAMeshigiri</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Langue">
+          <a href="../../news/kimono-014.html" hreflang="en" lang="en">EN</a>
+          <a class="active" href="kimono-014.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Passer au thème sombre" data-label-light="Passer au thème clair" aria-label="Passer au thème sombre" title="Passer au thème sombre"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    </header>
+
+  <main id="top">
+    <article class="news-article nl-reportage hero-left w-narrow acc-terra lead-large h2-ruled dropcap title-normal meta-inline body-prose rail-toc-cta">
+      <div class="container">
+        <p class="back"><a href="../news.html">← Toutes les actualités</a></p>
+        <header class="article-head">
+          <p class="news-meta"><span class="tag">Version</span><time datetime="2026-12-31">31 décembre 2026</time></p>
+          <h1>Kimono RAG MCP 0.14 : modifiez un copybook COBOL, voyez quels jobs il touche</h1>
+          <p class="lead">Kimono lit maintenant le code mainframe, IBM i et 4GL : votre agent passe d’un copybook à ses programmes, puis aux jobs qui les lancent. En session partagée, un agent n’écrase plus le travail d’un autre.</p>
+        </header>
+        <div class="article-grid">
+          <div class="article-mobile-tools">
+          <details name="article-tools"><summary>Dans cet article</summary><nav class="article-toc" aria-label="Dans cet article"><strong>Dans cet article</strong><ol><li><a href="#la-question-telle-qu-elle-la-tape">La question, telle qu’elle la tape</a></li><li><a href="#la-meme-vue-dans-l-editeur">La même vue dans l’éditeur</a></li><li><a href="#d-aucun-lien-a-299">D’aucun lien à 299</a></li><li><a href="#vingt-langages-et-formats">Vingt langages et formats</a></li><li><a href="#deux-agents-un-fichier-rien-de-perdu">Deux agents, un fichier, rien de perdu</a></li><li><a href="#essayez">Essayez</a></li></ol></nav></details>
+          <details name="article-tools"><summary>Essayer AI-KIDO</summary><aside class="article-cta" aria-label="Essayer AI-KIDO"><strong>Essayer AI-KIDO</strong><p>Installez la Memory Bank en une commande et laissez votre assistant la lire.</p><a class="cta-btn" href="../install.html">Installer</a></aside></details>
+        </div>
+          <aside class="article-side"><img class="article-hero" src="../../assets/images/news/kimono-old-registers.webp" alt="Kido, le petit robot en kimono blanc, se tient dans un dojo près d’un mur d’anciens tiroirs d’archives en bois et sort deux fiches dorées lumineuses d’un tiroir ouvert" width="960" height="576" decoding="async"><nav class="article-toc" aria-label="Dans cet article"><strong>Dans cet article</strong><ol><li><a href="#la-question-telle-qu-elle-la-tape">La question, telle qu’elle la tape</a></li><li><a href="#la-meme-vue-dans-l-editeur">La même vue dans l’éditeur</a></li><li><a href="#d-aucun-lien-a-299">D’aucun lien à 299</a></li><li><a href="#vingt-langages-et-formats">Vingt langages et formats</a></li><li><a href="#deux-agents-un-fichier-rien-de-perdu">Deux agents, un fichier, rien de perdu</a></li><li><a href="#essayez">Essayez</a></li></ol></nav><aside class="article-cta" aria-label="Essayer AI-KIDO"><strong>Essayer AI-KIDO</strong><p>Installez la Memory Bank en une commande et laissez votre assistant la lire.</p><a class="cta-btn" href="../install.html">Installer</a></aside></aside>
+          <div class="article-body">
+          <p>Nadia reprend une application de cartes bancaires écrite en COBOL. Elle doit élargir un champ de la fiche compte. Cette fiche n’est décrite qu’une fois, dans un <em>copybook</em> : un fichier que chaque programme recopie à la compilation. Avant d’y toucher, elle veut savoir quels programmes l’utilisent, et quels traitements batch lancent ces programmes.</p>
+        <p>La réponse est dans le code, répartie entre trois sortes de fichiers : le copybook, les programmes COBOL et le JCL, c’est-à-dire les scripts qui lancent les programmes sur un mainframe. <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.0" title="Kimono RAG MCP — Version v0.14.0" rel="noopener noreferrer" target="_blank">Kimono RAG MCP 0.14.0</a> lit les trois, ainsi que les liens qui les unissent.</p>
+        <h2 id="la-question-telle-qu-elle-la-tape">La question, telle qu’elle la tape</h2>
+        <ol class="chat" aria-label="Prompt">
+          <li class="chat-msg chat-you"><span class="chat-who">Vous</span><div class="chat-bubble"><span class="chat-text">Je dois élargir un champ de la fiche compte, CVACT01Y. Quels programmes la recopient, et quels jobs les lancent ? Utilise Kimono.</span></div></li>
+        </ol>
+        <p>Nous avons cherché la réponse dans <a class="src" href="https://github.com/aws-samples/aws-mainframe-modernization-carddemo" title="AWS Samples — CardDemo, une application mainframe d’exemple" rel="noopener noreferrer" target="_blank">CardDemo</a>, une application mainframe publique qu’AWS publie comme exemple : 44 programmes COBOL, 62 copybooks et 55 fichiers JCL. Kimono trouve 14 programmes qui recopient la fiche compte. Six d’entre eux sont lancés chacun par un job, et un septième est déclaré à CICS, le système en ligne, par un autre job.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-tree" viewBox="0 0 360 606" role="img" aria-label="Un arbre. À la racine, le copybook des comptes CVACT01Y. Dessous, six programmes lancés par un job : CBACT01C par READACCT, CBACT04C par INTCALC, CBEXPORT par CBEXPORT, CBIMPORT par CBIMPORT, CBSTM03A par CREASTMT, CBTRN02C par POSTTRAN. Puis COBIL00C, déclaré à CICS par CBADMCDJ, et sept autres programmes qu’aucun job ne nomme." focusable="false"><title>De la fiche compte aux jobs</title><g class="dg-node dg-accent" style="--i:0"><rect class="dg-box" x="16" y="12" width="328" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">CVACT01Y.cpy</tspan></text><text class="dg-s" x="180" y="50.5" text-anchor="middle"><tspan x="180" dy="0">la fiche compte</tspan></text></g><path class="dg-flow" d="M28 66 V105 H42" fill="none"/><g class="dg-node " style="--i:1"><rect class="dg-box" x="42" y="78" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="96.5" text-anchor="middle"><tspan x="193" dy="0">CBACT01C</tspan></text><text class="dg-s" x="193" y="116.5" text-anchor="middle"><tspan x="193" dy="0">lancé par le job READACCT</tspan></text></g><path class="dg-flow" d="M28 66 V171 H42" fill="none"/><g class="dg-node " style="--i:2"><rect class="dg-box" x="42" y="144" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="162.5" text-anchor="middle"><tspan x="193" dy="0">CBACT04C</tspan></text><text class="dg-s" x="193" y="182.5" text-anchor="middle"><tspan x="193" dy="0">lancé par le job INTCALC</tspan></text></g><path class="dg-flow" d="M28 66 V237 H42" fill="none"/><g class="dg-node " style="--i:3"><rect class="dg-box" x="42" y="210" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="228.5" text-anchor="middle"><tspan x="193" dy="0">CBEXPORT</tspan></text><text class="dg-s" x="193" y="248.5" text-anchor="middle"><tspan x="193" dy="0">lancé par le job CBEXPORT</tspan></text></g><path class="dg-flow" d="M28 66 V303 H42" fill="none"/><g class="dg-node " style="--i:4"><rect class="dg-box" x="42" y="276" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="294.5" text-anchor="middle"><tspan x="193" dy="0">CBIMPORT</tspan></text><text class="dg-s" x="193" y="314.5" text-anchor="middle"><tspan x="193" dy="0">lancé par le job CBIMPORT</tspan></text></g><path class="dg-flow" d="M28 66 V369 H42" fill="none"/><g class="dg-node " style="--i:5"><rect class="dg-box" x="42" y="342" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="360.5" text-anchor="middle"><tspan x="193" dy="0">CBSTM03A</tspan></text><text class="dg-s" x="193" y="380.5" text-anchor="middle"><tspan x="193" dy="0">lancé par le job CREASTMT</tspan></text></g><path class="dg-flow" d="M28 66 V435 H42" fill="none"/><g class="dg-node " style="--i:6"><rect class="dg-box" x="42" y="408" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="426.5" text-anchor="middle"><tspan x="193" dy="0">CBTRN02C</tspan></text><text class="dg-s" x="193" y="446.5" text-anchor="middle"><tspan x="193" dy="0">lancé par le job POSTTRAN</tspan></text></g><path class="dg-flow" d="M28 66 V501 H42" fill="none"/><g class="dg-node " style="--i:7"><rect class="dg-box" x="42" y="474" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="492.5" text-anchor="middle"><tspan x="193" dy="0">COBIL00C</tspan></text><text class="dg-s" x="193" y="512.5" text-anchor="middle"><tspan x="193" dy="0">déclaré à CICS par le job CBADMCDJ</tspan></text></g><path class="dg-flow" d="M28 66 V567 H42" fill="none"/><g class="dg-node " style="--i:8"><rect class="dg-box" x="42" y="540" width="302" height="54" rx="10"/><text class="dg-t dg-b" x="193" y="558.5" text-anchor="middle"><tspan x="193" dy="0">7 autres programmes</tspan></text><text class="dg-s" x="193" y="578.5" text-anchor="middle"><tspan x="193" dy="0">aucun job de l’exemple ne les nomme</tspan></text></g></svg>
+          <figcaption>Ce que touche une modification de la fiche compte dans CardDemo, d’après les liens lus par Kimono RAG MCP 0.14.1 le 31 décembre 2026.</figcaption>
+        </figure>
+        <ul class="stats">
+          <li><strong>14</strong><span>programmes qui recopient la fiche compte, sur 44</span></li>
+          <li><strong>7</strong><span>jobs à vérifier après la modification, sur 55 fichiers JCL</span></li>
+          <li><strong>15</strong><span>appels à Kimono pour toute la réponse, environ 4 Ko au total</span></li>
+        </ul>
+        <p>Une simple recherche de texte donne un autre compte : 16 programmes. Dans deux d’entre eux, COCRDSLC et COCRDUPC, la ligne qui recopie la fiche est en commentaire. Kimono lit le code, pas seulement les mots : il écarte ces deux-là.</p>
+        <h2 id="la-meme-vue-dans-l-editeur">La même vue dans l’éditeur</h2>
+        <p>Nadia peut aussi regarder elle-même. Dans la section <strong>Graphe des fichiers</strong> du panneau Kimono, dans VS Code, elle tape le chemin d’un fichier et clique sur <strong>Impact</strong>. Voici un copybook plus petit, celui des relevés de compte : un programme le recopie, CBSTM03A, et un job lance ce programme, CREASTMT.</p>
+        <figure class="article-figure">
+          <img src="../../assets/images/kimono-014-impact-fr.webp" alt="Section Graphe des fichiers du panneau Kimono : impact de app/cpy/COSTM01.CPY, 20 dépendants, tous sûrs, avec une carte qui va du copybook au programme CBSTM03A.CBL au niveau 1, puis au job CREASTMT.JCL au niveau 2" width="900" height="712" loading="lazy" decoding="async">
+          <figcaption>Impact d’une modification du copybook des relevés, à droite : le programme qui le recopie, puis le job qui lance ce programme. Capture réelle du panneau de Kimono RAG MCP 0.14.1 sur CardDemo.</figcaption>
+        </figure>
+        <h2 id="d-aucun-lien-a-299">D’aucun lien à 299</h2>
+        <p>Nous avons posé les mêmes questions à la version 0.13.0, sur les mêmes fichiers. Elle ne connaissait aucun lien entre eux. La version 0.14.1 en suit 299, chacun d’un fichier à un autre.</p>
+        <figure class="article-figure diagram">
+          <svg class="dg-svg dg-type-bars" viewBox="0 0 360 304" role="img" aria-label="Barres horizontales : 248 liens d’un programme COBOL vers un copybook, 19 d’un job vers un programme, 14 d’un programme vers un écran, et 18 autres." focusable="false"><title>Les 299 liens entre les fichiers de CardDemo</title><text class="dg-t" x="16" y="26">Programme → copybook</text><g class="dg-node" style="--i:0"><rect class="dg-track" x="16" y="35" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="35" width="230" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="50">248</text></g><text class="dg-s" x="16" y="70">les fiches qu’un programme recopie</text><text class="dg-t" x="16" y="98">Job → programme</text><g class="dg-node dg-accent" style="--i:1"><rect class="dg-track" x="16" y="107" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="107" width="18" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="122">19</text></g><text class="dg-s" x="16" y="142">ce que lance une étape batch</text><text class="dg-t" x="16" y="170">Programme → écran</text><g class="dg-node" style="--i:2"><rect class="dg-track" x="16" y="179" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="179" width="13" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="194">14</text></g><text class="dg-s" x="16" y="214">les écrans CICS</text><text class="dg-t" x="16" y="242">Autres</text><g class="dg-node" style="--i:3"><rect class="dg-track" x="16" y="251" width="230" height="20" rx="10"/><rect class="dg-bar" x="16" y="251" width="17" height="20" rx="10"/><text class="dg-t dg-b" x="254" y="266">18</text></g><text class="dg-s" x="16" y="286">programme à programme, assembleur, procédures, IMS</text></svg>
+          <figcaption>Liens entre fichiers trouvés dans CardDemo par Kimono RAG MCP 0.14.1, parmi ses 221 fichiers écrits dans les langages ajoutés, le 31 décembre 2026. La version 0.13.0 n’en trouve aucun.</figcaption>
+        </figure>
+        <p>La recherche y gagne aussi : les passages qu’elle renvoie suivent maintenant les programmes, les paragraphes et les étapes de job du code, et portent leur nom.</p>
+        <h2 id="vingt-langages-et-formats">Vingt langages et formats</h2>
+        <ul class="mini-cards">
+          <li><strong>Mainframe</strong><span>COBOL et ses copybooks, JCL, PL/I, assembleur, REXX, Easytrieve, Natural, écrans CICS et IMS, bases IMS.</span></li>
+          <li><strong>IBM i</strong><span>RPG à colonnes fixes et en format libre, CL, et DDS, qui décrit les fichiers et les écrans.</span></li>
+          <li><strong>4GL et langages de gestion</strong><span>SAS, Informix 4GL, Progress 4GL, ABAP, PL/SQL, PowerBuilder, Visual Basic 6, FoxPro et Clipper.</span></li>
+        </ul>
+        <p>Les liens passent d’un langage à l’autre : une étape JCL mène à son programme COBOL, qui peut mener à un programme Natural. La <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/src/legacy-languages.ts" title="Kimono RAG MCP — Les langages et leurs extensions de fichiers" rel="noopener noreferrer" target="_blank">liste complète</a> donne les extensions de fichiers de chaque langage.</p>
+        <h2 id="deux-agents-un-fichier-rien-de-perdu">Deux agents, un fichier, rien de perdu</h2>
+        <p>Nadia confie ensuite la modification à deux agents. Ils partagent une session : une copie de travail du projet où chacun voit ce que l’autre a écrit. Le premier élargit le champ. Le second avait lu le même fichier une minute plus tôt ; il ajoute un commentaire et enregistre. Sa version n’a pas le champ élargi : enregistrée telle quelle, elle effacerait le travail du premier.</p>
+        <p>Avec la <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1" title="Kimono RAG MCP — Version v0.14.1" rel="noopener noreferrer" target="_blank">version 0.14.1</a>, cette écriture ne passe pas. Quand un agent lit un fichier dans la session, Kimono lui donne l’empreinte de la version qu’il vient de lire. Pour modifier un fichier existant, l’agent doit renvoyer cette empreinte. Si elle manque, ou si le fichier a changé entre-temps, Kimono n’écrit rien pour ce fichier et demande à l’agent de le relire.</p>
+        <p>Kimono comparait déjà les empreintes, mais seulement quand l’agent en envoyait une : un agent qui l’oubliait pouvait encore écraser le fichier. Le <a class="src" href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/CHANGELOG.md" title="Kimono RAG MCP — Journal des modifications — versions 0.14.0 et 0.14.1" rel="noopener noreferrer" target="_blank">journal des modifications</a> donne les détails à ceux qui écrivent leur propre client.</p>
+        <aside class="callout"><strong class="callout-title">À retenir</strong><p>En session partagée, un agent ne peut modifier que la version d’un fichier qu’il a vraiment lue.</p></aside>
+        <h2 id="essayez">Essayez</h2>
+        <ol class="steps">
+          <li>Mettez à jour l’extension ou le serveur Kimono RAG MCP en 0.14.1.</li>
+          <li>Ouvrez le dossier de vos sources. Donnez à chaque membre exporté son extension, par exemple <code>PAYROLL.cbl</code> ou <code>PAYJOB.jcl</code>, et convertissez d’abord en texte les fichiers EBCDIC : c’est ainsi que Kimono reconnaît le langage.</li>
+          <li>Laissez l’index se mettre à jour, puis demandez à votre agent quels programmes et quels jobs dépendent d’un copybook que vous connaissez bien. Vous verrez tout de suite si la réponse est juste.</li>
+        </ol>
+        <ol class="references" aria-label="Références">
+          <li id="ref-1"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.0" rel="noopener noreferrer" target="_blank">Version v0.14.0</a></li>
+          <li id="ref-2"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/releases/tag/v0.14.1" rel="noopener noreferrer" target="_blank">Version v0.14.1</a></li>
+          <li id="ref-3"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/CHANGELOG.md" rel="noopener noreferrer" target="_blank">Journal des modifications — versions 0.14.0 et 0.14.1</a></li>
+          <li id="ref-4"><span class="ref-pub">Kimono RAG MCP</span> <a href="https://github.com/lcalmejane/kimono-mcp-server/blob/v0.14.1/src/legacy-languages.ts" rel="noopener noreferrer" target="_blank">Les langages et leurs extensions de fichiers</a></li>
+          <li id="ref-5"><span class="ref-pub">AWS Samples</span> <a href="https://github.com/aws-samples/aws-mainframe-modernization-carddemo" rel="noopener noreferrer" target="_blank">CardDemo, une application mainframe d’exemple</a></li>
+        </ol>
+        </div>
+        </div>
+        <nav class="article-nav" aria-label="Actualités">
+          <a class="older" href="tameshigiri-040.html" rel="prev">Plus ancien : TAMeshigiri 0.4.2 : le score n’a pas bougé, mais une phrase vient de casser →</a>
+        </nav>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href=".././">AI-KIDO</a>
+          <p class="footer-tagline">Une mémoire pour l’IA. Une méthode pour votre équipe.</p>
+          <p>Structurez les connaissances, partagez les règles et construisez les harnais adaptés à vos projets.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Navigation de pied de page">
+          <div class="footer-group">
+            <h2>La méthode</h2>
+            <ul>
+              <li><a href=".././">Découvrir AI-KIDO</a></li>
+              <li><a href="../harness.html">Créer un harnais</a></li>
+              <li><a href="../wysiwyp.html">WYSIWYP</a></li>
+              <li><a href="../history.html">L’histoire</a></li>
+              <li><a href="../news.html">Actualités</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Les outils</h2>
+            <ul>
+              <li><a href="../install.html">Installation</a></li>
+              <li><a href="../kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="../local-designer.html">Local Designer</a></li>
+              <li><a href="../tameshigiri.html">TAMeshigiri</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Ressources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Mesures Kimono RAG MCP</a></li>
+              <li><a href="../technical-friends.html">Sites amis techniques</a></li>
+              <li><a href="../legal.html">Mentions légales</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Méthode sous licence MIT</a>
+        <nav class="footer-languages" aria-label="Langue">
+          <a href="../../news/kimono-014.html" hreflang="en" lang="en">English</a>
+          <a href="kimono-014.html" hreflang="fr" lang="fr" aria-current="page">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Propulsé par la méthode AI-KIDO · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
