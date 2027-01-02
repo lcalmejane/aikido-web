@@ -36,7 +36,7 @@
   <script src="../../assets/js/theme.js?v=1"></script>
   <link rel="stylesheet" href="../../assets/css/home.css?v=15">
   <link rel="stylesheet" href="../../assets/css/inner.css?v=16">
-  <link rel="stylesheet" href="../../assets/css/news-layouts.css?v=7">
+  <link rel="stylesheet" href="../../assets/css/news-layouts.css?v=8">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TAMeshigiri 0.3.3 : un contrat sur le code que vous avez déjà, et un agent qui travaille jusqu’à ce qu’une exécution le prouve","description":"TAMeshigiri AI Contract Test arrive sur le VS Code Marketplace et npm. Tout code, dans tout langage, peut être modifié par l’IA sous contrat et en test d’abord, sans nouveau langage.","datePublished":"2026-12-21","inLanguage":"fr","mainEntityOfPage":"https://www.ai-kido.fr/fr/news/tameshigiri-033.html","image":"https://www.ai-kido.fr/assets/images/news/tameshigiri-033-kido.webp","author":{"@type":"Organization","name":"AI-KIDO"},"publisher":{"@type":"Organization","name":"AI-KIDO"}}</script>
   <script src="../../assets/js/news-navigation.js?v=1" defer></script>
 </head>
@@ -69,6 +69,7 @@
             <a href="../kimono.html">Kimono RAG MCP</a>
             <a href="../local-designer.html">Local Designer</a>
             <a href="../tameshigiri.html">TAMeshigiri</a>
+            <a href="../simple-hue-mcp.html">Simple Hue MCP</a>
           </div>
         </details>
         <a href="https://github.com/lcalmejane/aikido">GitHub</a>
@@ -121,7 +122,7 @@
         </figure>
         <h2 id="nous-mesurons-nos-propres-agents-avec">Nous mesurons nos propres agents avec</h2>
         <p>Nous utilisons TAMeshigiri pour mesurer le harnais AI-KIDO. Les mêmes tâches, écrites avec leurs contrôles avant tout résultat, sont jouées par Claude seul et par Claude avec le harnais, chacune dans une copie neuve du projet, trois fois par variante. Une tâche coupée par un quota ou un délai est montrée à part et ne compte ni comme un succès ni comme un échec.</p>
-        <p>C’est possible parce que TAM fournit des capteurs LLM. Ils lisent ce que l’assistant lui-même rapporte, pour la plupart des assistants en ligne de commande du marché : Claude Code, Codex, OpenCode, GitHub Copilot, Gemini CLI, Antigravity, Kiro et les agents Tatami. Tokens, coût, temps, tours, recherches, lectures de fichiers, outils et sous-agents deviennent des mesures comme les autres. Un contrat peut alors fixer un budget de tokens, un coût ou un temps, mais aussi des exigences plus floues : la pertinence d’une réponse jugée par rapport à une référence, la complexité du code produit mesurée par l’outil de votre choix, le nombre de recherches, et ainsi de suite.</p>
+        <p>C’est possible parce que TAM fournit des capteurs LLM. Ils lisent ce que l’assistant lui-même rapporte, pour la plupart des assistants en ligne de commande du marché : Claude Code, Codex, OpenCode, GitHub Copilot, Antigravity CLI, Kiro et les agents Tatami. Tokens, coût, temps, tours, recherches, lectures de fichiers, outils et sous-agents deviennent des mesures comme les autres. Un contrat peut alors fixer un budget de tokens, un coût ou un temps, mais aussi des exigences plus floues : la pertinence d’une réponse jugée par rapport à une référence, la complexité du code produit mesurée par l’outil de votre choix, le nombre de recherches, et ainsi de suite.</p>
         <ul class="stats">
           <li><strong>17 / 18</strong><span>tâches entièrement réussies sur un grand projet, avec ou sans le harnais : les mêmes contrôles jugent les deux</span></li>
           <li><strong>22 → 11,5</strong><span>tours de l’agent par tâche avec le harnais et sa préparation par passes</span></li>
@@ -195,6 +196,7 @@ tameshigiri skill install --host claude --mcp</code></pre>
               <li><a href="../kimono.html">Kimono RAG MCP</a></li>
               <li><a href="../local-designer.html">Local Designer</a></li>
               <li><a href="../tameshigiri.html">TAMeshigiri</a></li>
+              <li><a href="../simple-hue-mcp.html">Simple Hue MCP</a></li>
             </ul>
           </div>
           <div class="footer-group">

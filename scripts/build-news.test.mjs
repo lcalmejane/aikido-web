@@ -573,3 +573,15 @@ test('validation et rendu du schéma quadrant (deux axes, cases, bande)', () => 
   assert.match(html, /dg-type-quadrant/);
   assert.match(html, /Greenfield/);
 });
+
+test('validation et rendu du schéma light (bandes de lumière, niveaux, repères de temps)', () => {
+  const c = cloneModel(model());
+  c.diagrams['simple-hue-light-moves'].nodes[0].stops = [[0, 'orange'], [100, '#ffffff']];
+  c.diagrams['simple-hue-light-moves'].nodes[4].colors = ['#ffffff'];
+  const errors = errorsOf(c);
+  assert.match(errors, /nœud 0 requiert stops/);
+  assert.match(errors, /nœud 4 requiert stops .* ou levels et colors/);
+  const html = fs.readFileSync(path.join(root, 'news/simple-hue-mcp.html'), 'utf8');
+  assert.equal((html.match(/<linearGradient /g) || []).length, 4);
+  assert.match(html, />0:26<\/text>/);
+});

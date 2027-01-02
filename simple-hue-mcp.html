@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Hue MCP – Tell your assistant the mood, the lights follow</title>
+  <meta name="description" content="Simple Hue MCP is a small open source MCP server for Philips Hue lamps, over Bluetooth or with a bridge: one sentence, one checked plan, twelve ambiances. Shared by the AI-KIDO team under the MIT licence.">
+  <meta property="og:title" content="Simple Hue MCP – Say the mood, the lights follow">
+  <meta property="og:description" content="A small MCP server for your Hue lamps, over Bluetooth or with a bridge. Written for our tests, shared under the MIT licence.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta property="og:url" content="https://www.ai-kido.fr/simple-hue-mcp.html">
+  <meta property="og:site_name" content="AI-KIDO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ai-kido.fr/assets/images/og.jpg">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://www.ai-kido.fr/simple-hue-mcp.html">
+  <link rel="alternate" hreflang="en" href="https://www.ai-kido.fr/simple-hue-mcp.html">
+  <link rel="alternate" hreflang="fr" href="https://www.ai-kido.fr/fr/simple-hue-mcp.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.ai-kido.fr/simple-hue-mcp.html">
+  <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-48.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/icon-192.png?v=3">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6efe0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111524" media="(prefers-color-scheme: dark)">
+  <script src="assets/js/theme.js?v=1"></script>
+  <link rel="stylesheet" href="assets/css/home.css?v=15">
+  <link rel="stylesheet" href="assets/css/inner.css?v=16">
+  <link rel="stylesheet" href="assets/css/news-layouts.css?v=8">
+  <link rel="preload" as="image" href="assets/images/pages/ph-simple-hue-mcp.webp" type="image/webp">
+</head>
+<body class="hue-page inner">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 2.8 0l.2.2a2 2 0 0 1 0 2.8L8 19zM14.5 6.5l3 3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h10a1 1 0 0 1 1 1V20l-6-4-6 4V5.5a1 1 0 0 1 1-1z"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 4.5-9 4.5-9-4.5zM3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></symbol>
+<symbol id="image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+<symbol id="terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 10l3 2.5-3 2.5M13 15h4"/></symbol>
+<symbol id="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5M6.5 10v10h11V10M10 20v-5h4v5"/></symbol>
+<symbol id="alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.2"/></symbol>
+</svg>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/images/favicon-48.png?v=2" alt="" width="30" height="30"><span class="word">AI<span>-</span>KIDO</span></a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-controls="site-nav">
+      <label class="nav-burger" for="nav-toggle"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg> Menu</label>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary>Method <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="index.html">Home</a>
+            <a href="harness.html">Harness creation</a>
+            <a href="wysiwyp.html">WYSIWYP</a>
+            <a href="history.html">History</a>
+          </div>
+        </details>
+        <a href="install.html">Install</a>
+        <a href="news.html">News</a>
+        <details class="nav-group current">
+          <summary>Tools <svg class="icon" aria-hidden="true"><use href="#chevron-down"/></svg></summary>
+          <div class="nav-panel">
+            <a href="kimono.html">Kimono RAG MCP</a>
+            <a href="local-designer.html">Local Designer</a>
+            <a href="tameshigiri.html">TAMeshigiri</a>
+            <a href="simple-hue-mcp.html" aria-current="page">Simple Hue MCP</a>
+          </div>
+        </details>
+        <a href="https://github.com/lcalmejane/aikido">GitHub</a>
+        <span class="lang" role="group" aria-label="Language">
+          <a class="active" href="simple-hue-mcp.html" hreflang="en" lang="en" aria-current="true">EN</a>
+          <a href="fr/simple-hue-mcp.html" hreflang="fr" lang="fr">FR</a>
+        </span>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark="Switch to dark theme" data-label-light="Switch to light theme" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+    </div>
+    <div class="subnav">
+      <div class="container">
+        <nav aria-label="Page sections">
+          <span class="subnav-label">On this page</span>
+          <a href="#what">What it does</a>
+          <a href="#ambiances">Ambiances</a>
+          <a href="#animations">Animations and scenes</a>
+          <a href="#tests">Our tests</a>
+          <a href="#more">Going further</a>
+          <a href="#install">Install</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="page-head">
+      <img class="bg" src="assets/images/pages/ph-simple-hue-mcp.webp" width="1344" height="512" alt="">
+      <div class="container">
+        <div class="text">
+        <span class="eyebrow">Simple Hue MCP · A small open source MCP server</span>
+        <h1>Say the mood.<br><em>The lights</em> follow.</h1>
+        <p class="lead">Tell your assistant that it is film night: the kitchen goes dark, the living room turns midnight blue, and everything comes back afterwards. We wrote this little server for our own tests; we are happy to share it with everyone who practises.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#install">Install with your assistant</a>
+          <a class="btn" href="#ambiances">See the ambiances</a>
+          <a class="btn" href="https://github.com/lcalmejane/simple-hue-mcp">Source on GitHub</a>
+        </div>
+        <p class="note">Version 0.1.0 · MIT licence · Bluetooth bulbs or a Hue bridge · Independent project, not affiliated with Signify or Philips Hue</p>
+        </div>
+      </div>
+    </section>
+    <section id="what">
+      <div class="container">
+        <h2>A film night in two sentences</h2>
+        <p class="sub">The assistant sends the whole plan in a single call. The server checks it, then acts.</p>
+        <ol class="steps">
+          <li><h3>You say what you want</h3><p>“Film night: turn the kitchen off and give the living room a cinema mood.” Lamps, rooms and ambiances go by their everyday names.</p></li>
+          <li><h3>The server checks, then acts</h3><p>“The kitchen is off, and the living room's sofa and floor lamps are now a dim midnight blue at 15%.” Had one name been wrong, nothing would have changed: the assistant would have received the names that exist.</p></li>
+          <li><h3>You go back</h3><p>“The film is over, put everything back as it was.” The sofa lamp returns to 80%, the floor lamp to 70% and the kitchen worktop to 100%, all in warm white.</p></li>
+        </ol>
+        <p class="note">Real conversation with Claude Code, on a demonstration home with made-up lamps. Going back in one sentence works with Bluetooth bulbs; with a bridge, save a scene first, then recall it.</p>
+      </div>
+    </section>
+    <section id="ambiances" class="alt">
+      <div class="container">
+        <h2>Twelve ambiances, ready to name</h2>
+        <p class="sub">Ask for one by name, adjust it in the same sentence, then save the result as a scene of your own.</p>
+        <ul class="style-grid">
+          <li><figure><img src="assets/images/pages/hue/concentrate.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Concentrate, 100%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/warm.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Warm white</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/cool.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Cool white</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/cocooning.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Cocooning, 35%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/nightlight.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Nightlight, 5%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/cinema.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Cinema, 15%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/romantic.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Romantic, 30%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/candle.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Candle, 40%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/fireplace.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Fireplace, 55%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/underwater.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Underwater, 60%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/cosmos.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Cosmos, 40%</figcaption></figure></li>
+          <li><figure><img src="assets/images/pages/hue/enchant.webp" alt="" width="384" height="256" loading="lazy" decoding="async"><figcaption>Enchant, 50%</figcaption></figure></li>
+        </ul>
+        <p class="note">Illustration: one image of this site, its light recalculated with the brightness and colour of each ambiance. Warm and cool white keep the brightness you had. The last five also ask the bulb for a moving effect; many Bluetooth bulbs ignore it and keep the colour.</p>
+      </div>
+    </section>
+    <section id="animations">
+      <div class="container">
+        <h2>Make the light move, keep the one you like</h2>
+        <p class="sub">The assistant composes, the server plays in the background and remembers. You only need the name you gave.</p>
+        <div class="duo">
+          <article class="card"><h3>Five ways to animate a lamp</h3><p>Each strip shows a lamp over time, from left to right. The instructions given to the assistant forbid more than three flashes per second, for photosensitive people.</p>
+            <svg class="dg-svg dg-type-light" viewBox="0 0 360 456" role="img" aria-label="Five strips of light over time. The bulb's own effect flickers like a candle. A fade goes from night blue to warm white, like a sunrise. A pulse lights up on each beat. A timed story changes colour at 0:12, 0:26 and 0:40, with a flash of lightning. The last strip rises and falls with a sound." focusable="false"><title>Five ways to make a light move</title><text class="dg-t dg-b" x="16" y="26">The bulb’s own effect</text><text class="dg-s" x="16" y="43">candle, sparkle, prism, depending on the bulb</text><defs><linearGradient id="dg-simple-hue-light-moves-en-0"><stop offset="0%" stop-color="#ffb45a"/><stop offset="9%" stop-color="#e8862f"/><stop offset="16%" stop-color="#ffc774"/><stop offset="27%" stop-color="#d9742a"/><stop offset="36%" stop-color="#ffb45a"/><stop offset="44%" stop-color="#f09a3e"/><stop offset="52%" stop-color="#ffd08a"/><stop offset="61%" stop-color="#d9742a"/><stop offset="70%" stop-color="#ffbe66"/><stop offset="80%" stop-color="#e8862f"/><stop offset="90%" stop-color="#ffc774"/><stop offset="100%" stop-color="#f09a3e"/></linearGradient></defs><rect x="16" y="52" width="328" height="30" rx="8" fill="url(#dg-simple-hue-light-moves-en-0)"/><text class="dg-t dg-b" x="16" y="112">A fade</text><text class="dg-s" x="16" y="129">a sunrise, as slow as you like</text><defs><linearGradient id="dg-simple-hue-light-moves-en-1"><stop offset="0%" stop-color="#0b1030"/><stop offset="25%" stop-color="#3a1d4f"/><stop offset="45%" stop-color="#b0362f"/><stop offset="65%" stop-color="#f07a2c"/><stop offset="85%" stop-color="#ffc46b"/><stop offset="100%" stop-color="#fff1d6"/></linearGradient></defs><rect x="16" y="138" width="328" height="30" rx="8" fill="url(#dg-simple-hue-light-moves-en-1)"/><text class="dg-t dg-b" x="16" y="198">A pulse on the beat</text><text class="dg-s" x="16" y="215">you give the tempo, the server keeps it</text><defs><linearGradient id="dg-simple-hue-light-moves-en-2"><stop offset="0%" stop-color="#ff2fb2"/><stop offset="4%" stop-color="#ff2fb2"/><stop offset="15%" stop-color="#3a0d2c"/><stop offset="25%" stop-color="#3a0d2c"/><stop offset="25%" stop-color="#ff2fb2"/><stop offset="29%" stop-color="#ff2fb2"/><stop offset="40%" stop-color="#3a0d2c"/><stop offset="50%" stop-color="#3a0d2c"/><stop offset="50%" stop-color="#ff2fb2"/><stop offset="54%" stop-color="#ff2fb2"/><stop offset="65%" stop-color="#3a0d2c"/><stop offset="75%" stop-color="#3a0d2c"/><stop offset="75%" stop-color="#ff2fb2"/><stop offset="79%" stop-color="#ff2fb2"/><stop offset="90%" stop-color="#3a0d2c"/><stop offset="100%" stop-color="#3a0d2c"/></linearGradient></defs><rect x="16" y="224" width="328" height="30" rx="8" fill="url(#dg-simple-hue-light-moves-en-2)"/><text class="dg-t dg-b" x="16" y="284">A timed story</text><text class="dg-s" x="16" y="301">each colour lands at its moment</text><defs><linearGradient id="dg-simple-hue-light-moves-en-3"><stop offset="0%" stop-color="#c9772e"/><stop offset="22%" stop-color="#c9772e"/><stop offset="22%" stop-color="#1c3f8f"/><stop offset="48%" stop-color="#1c3f8f"/><stop offset="48%" stop-color="#eaf2ff"/><stop offset="51%" stop-color="#eaf2ff"/><stop offset="51%" stop-color="#14244f"/><stop offset="74%" stop-color="#14244f"/><stop offset="74%" stop-color="#f2a545"/><stop offset="100%" stop-color="#f2a545"/></linearGradient></defs><rect x="16" y="310" width="328" height="30" rx="8" fill="url(#dg-simple-hue-light-moves-en-3)"/><text class="dg-s" x="16.0" y="354">0:00</text><text class="dg-s" x="88.2" y="354">0:12</text><text class="dg-s" x="173.4" y="354">0:26</text><text class="dg-s" x="258.7" y="354">0:40</text><text class="dg-t dg-b" x="16" y="386">A sound to follow</text><text class="dg-s" x="16" y="403">brightness and colour follow a voice, live</text><rect x="16.0" y="438" width="7.1" height="4" rx="2" fill="#4143a8"/><rect x="25.1" y="428" width="7.1" height="14" rx="2" fill="#824ec6"/><rect x="34.2" y="420" width="7.1" height="22" rx="2" fill="#c07d96"/><rect x="43.3" y="419" width="7.1" height="23" rx="2" fill="#cc888b"/><rect x="52.4" y="425" width="7.1" height="17" rx="2" fill="#985bbc"/><rect x="61.6" y="437" width="7.1" height="5" rx="2" fill="#4744ab"/><rect x="70.7" y="426" width="7.1" height="16" rx="2" fill="#9155c2"/><rect x="79.8" y="417" width="7.1" height="25" rx="2" fill="#d59082"/><rect x="88.9" y="417" width="7.1" height="25" rx="2" fill="#d79280"/><rect x="98.0" y="425" width="7.1" height="17" rx="2" fill="#9d5fb7"/><rect x="107.1" y="437" width="7.1" height="5" rx="2" fill="#4d45ad"/><rect x="116.2" y="436" width="7.1" height="6" rx="2" fill="#5045af"/><rect x="125.3" y="434" width="7.1" height="8" rx="2" fill="#5a47b4"/><rect x="134.4" y="435" width="7.1" height="7" rx="2" fill="#5847b3"/><rect x="143.6" y="429" width="7.1" height="13" rx="2" fill="#7b4cc2"/><rect x="152.7" y="437" width="7.1" height="5" rx="2" fill="#4b44ad"/><rect x="161.8" y="433" width="7.1" height="9" rx="2" fill="#6449b8"/><rect x="170.9" y="427" width="7.1" height="15" rx="2" fill="#8c51c7"/><rect x="180.0" y="423" width="7.1" height="19" rx="2" fill="#a667ae"/><rect x="189.1" y="426" width="7.1" height="16" rx="2" fill="#8f53c5"/><rect x="198.2" y="435" width="7.1" height="7" rx="2" fill="#5446b1"/><rect x="207.3" y="430" width="7.1" height="12" rx="2" fill="#794cc1"/><rect x="216.4" y="420" width="7.1" height="22" rx="2" fill="#c27f94"/><rect x="225.6" y="416" width="7.1" height="26" rx="2" fill="#dc967b"/><rect x="234.7" y="422" width="7.1" height="20" rx="2" fill="#b271a3"/><rect x="243.8" y="434" width="7.1" height="8" rx="2" fill="#5e48b5"/><rect x="252.9" y="436" width="7.1" height="6" rx="2" fill="#4e45ae"/><rect x="262.0" y="434" width="7.1" height="8" rx="2" fill="#5e48b5"/><rect x="271.1" y="418" width="7.1" height="24" rx="2" fill="#d38e84"/><rect x="280.2" y="423" width="7.1" height="19" rx="2" fill="#a667ae"/><rect x="289.3" y="434" width="7.1" height="8" rx="2" fill="#5e48b5"/><rect x="298.4" y="432" width="7.1" height="10" rx="2" fill="#6749ba"/><rect x="307.6" y="426" width="7.1" height="16" rx="2" fill="#8f53c5"/><rect x="316.7" y="426" width="7.1" height="16" rx="2" fill="#9155c2"/><rect x="325.8" y="430" width="7.1" height="12" rx="2" fill="#754bc0"/><rect x="334.9" y="435" width="7.1" height="7" rx="2" fill="#5847b3"/></svg>
+          </article>
+          <article class="card"><h3>Four things worth keeping</h3><p>Call a scene “cinema” and it takes the place of the ready-made ambiance in that room. The light before and named states need Bluetooth bulbs; with a bridge, scenes do that job.</p>
+            <svg class="dg-svg dg-type-layers" viewBox="0 0 360 264" role="img" aria-label="Four things the server keeps, each with the sentence that calls it back. The light before, kept by itself: put everything back as it was. A scene, a room as you like it: give me the reading evening. An animation, its steps and its tempo: play the sunrise. A named state, effect included: go back to before the story." focusable="false"><title>What the server keeps, and the sentence that calls it back</title><g class="dg-node dg-layer dg-l0" style="--i:0"><rect class="dg-box" x="20" y="12" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="30.5" text-anchor="middle"><tspan x="180" dy="0">The light before, kept by itself</tspan></text><text class="dg-s" x="180" y="50.5" text-anchor="middle"><tspan x="180" dy="0">“Put everything back as it was.”</tspan></text></g><g class="dg-node dg-layer dg-l1" style="--i:1"><rect class="dg-box" x="20" y="74" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="92.5" text-anchor="middle"><tspan x="180" dy="0">A scene: a room as you like it</tspan></text><text class="dg-s" x="180" y="112.5" text-anchor="middle"><tspan x="180" dy="0">“Give me the reading evening.”</tspan></text></g><g class="dg-node dg-layer dg-l2" style="--i:2"><rect class="dg-box" x="20" y="136" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="154.5" text-anchor="middle"><tspan x="180" dy="0">An animation: its steps and its tempo</tspan></text><text class="dg-s" x="180" y="174.5" text-anchor="middle"><tspan x="180" dy="0">“Play the sunrise.”</tspan></text></g><g class="dg-node dg-layer dg-l3" style="--i:3"><rect class="dg-box" x="20" y="198" width="320" height="54" rx="10"/><text class="dg-t dg-b" x="180" y="216.5" text-anchor="middle"><tspan x="180" dy="0">A named state, effect included</tspan></text><text class="dg-s" x="180" y="236.5" text-anchor="middle"><tspan x="180" dy="0">“Go back to before the story.”</tspan></text></g></svg>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="tests" class="alt">
+      <div class="container">
+        <h2>Why we wrote it: to test on something real</h2>
+        <p class="sub">Our agents and our test bench act on real tools. A lamp is a good first partner: an order changes it, a tool reads its state, and anyone in the room can see who is right.</p>
+        <figure class="product-shot">
+          <a href="assets/images/pages/hue/tam-film-en.webp"><img src="assets/images/pages/hue/tam-film-en.webp" alt="The film night run in TAMeshigiri: four checks out of four pass, the sofa at 15, the bedroom still at 40, the kitchen off, the sofa back at 80, and both requirements are verified" width="1120" height="842" loading="lazy" decoding="async"></a>
+          <figcaption>The same film night, replayed by TAMeshigiri, our test bench. The sofa drops to 15%, the bedroom does not move, the kitchen is off, and the sofa is back at 80% at the end. Demonstration project, with made-up lamps.</figcaption>
+        </figure>
+        <p class="note">The bench calls the same tools as your assistant. <a href="tameshigiri.html#real">See how TAMeshigiri measures the real thing</a>.</p>
+      </div>
+    </section>
+    <section id="more">
+      <div class="container">
+        <h2>Once the lights are on</h2>
+        <div class="grid cols-3">
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#home"/></svg></span><h3>Places and rooms</h3><p>“Turn the office off” is enough: lamps are arranged by place and room. When two rooms share a name, “Workshop/Office” settles it.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#eye"/></svg></span><h3>The light you really have</h3><p>With an X-Rite or Calibrite probe and ArgyllCMS, the server measures the room and adjusts the lamps: 300 lux at 4000 K to read, for example.</p></article>
+          <article class="card"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></span><h3>Nothing runs behind your back</h3><p>The assistant sends typed actions, never code to run on your computer. A dry run shows which lamps are concerned, and the HTTP server asks for a token.</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="install" class="alt">
+      <div class="container">
+        <h2>Let your assistant install it</h2>
+        <p class="sub">There is no app to open and no button to click: Simple Hue MCP is a server for AI assistants. Your command-line assistant installs it and guides you. You need Python 3.11 or later, uv, and Hue bulbs with Bluetooth or a Hue bridge.</p>
+        <ol class="steps">
+          <li><h3>Ask for the installation</h3><p>Open Claude Code, Codex, Antigravity CLI or opencode and paste the request below. The assistant explains each step before running it.</p></li>
+          <li><h3>Say “Find my lamps”</h3><p>In a new session, the server is there. The assistant looks for the Bluetooth bulbs nearby, or pairs your Hue bridge, and tells you what to do.</p></li>
+          <li><h3>Say what you want to see</h3><p>“Give the living room a cinema mood.” From there on, everything happens in the conversation.</p></li>
+        </ol>
+        <div class="code-block"><pre><code>Install the MCP server https://github.com/lcalmejane/simple-hue-mcp by following its README: clone it, prepare it with uv, start it over HTTP, then declare it for yourself with its install command. Explain each step before you run it.</code></pre></div>
+        <h3>The commands behind the request</h3>
+        <p class="sub">What your assistant runs, if you prefer to do it yourself in a terminal.</p>
+        <div class="code-block"><pre><code>git clone https://github.com/lcalmejane/simple-hue-mcp.git
+cd simple-hue-mcp
+uv sync
+
+# start the server, shared by all your assistants
+uv run hue-mcp serve --http
+
+# in a second terminal: declare it and copy its skill
+uv run hue-mcp install
+
+# optional: find the lamps without an assistant
+uv run hue-mcp setup            # or: setup --bridge</code></pre></div>
+        <div class="table-wrap" role="region" aria-label="Assistants declared by the install command" tabindex="0">
+          <table class="data">
+            <thead><tr><th scope="col">Assistant</th><th scope="col">What <code>install</code> does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Claude Code</th><td>Declares the server with its token and copies the skill.</td></tr>
+              <tr><th scope="row">Codex</th><td>Declares the server and copies the skill. Export <code>HUE_MCP_TOKEN</code> in your shell.</td></tr>
+              <tr><th scope="row">Antigravity CLI</th><td>Declares the server with its token and copies the skill.</td></tr>
+              <tr><th scope="row">opencode</th><td>Declares the server with its token and copies the skill.</td></tr>
+              <tr><th scope="row">Another MCP client</th><td>Point it to the local address with the token, or let it start the server itself over stdio.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">A bulb already set up in the Hue app must be made visible there first (Settings, Voice assistants). On macOS, <code>scripts/hue-server.sh install</code> starts the server with your session. The server's messages, its skill and its documentation are in French; your assistant answers in your language.</p>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/lcalmejane/simple-hue-mcp#installation">Installation details</a>
+          <a class="btn" href="https://github.com/lcalmejane/simple-hue-mcp#tools">All the tools</a>
+          <a class="btn" href="https://github.com/lcalmejane/simple-hue-mcp">Source on GitHub</a>
+        </div>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="container">
+        <h2>A small tool, shared with pleasure</h2>
+        <p class="sub">The AI-KIDO team opens its little light server under the MIT licence, for the comfort of everyone who practises: take it, adapt it, improve it. Thank you to Thomas Rohde, whose <a href="https://github.com/thomasrohde/hue-mcp">hue-mcp</a> inspired it, and to the authors of <a href="https://github.com/flip-dots/HueBLE">HueBLE</a> and <a href="https://github.com/home-assistant-libs/aiohue">aiohue</a>.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="#install">Install with your assistant</a>
+          <a class="btn" href="news/simple-hue-mcp.html">Read the article</a>
+          <a class="btn" href="tameshigiri.html">Discover TAMeshigiri</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-intro">
+          <a class="footer-brand" href="./">AI-KIDO</a>
+          <p class="footer-tagline">Give your AI a memory. Give your team a method.</p>
+          <p>Structure knowledge, share rules and build the harnesses your projects need.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-group">
+            <h2>The method</h2>
+            <ul>
+              <li><a href="./">Discover AI-KIDO</a></li>
+              <li><a href="harness.html">Create a harness</a></li>
+              <li><a href="wysiwyp.html">WYSIWYP</a></li>
+              <li><a href="history.html">Our story</a></li>
+              <li><a href="news.html">News</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Tools</h2>
+            <ul>
+              <li><a href="install.html">Installation</a></li>
+              <li><a href="kimono.html">Kimono RAG MCP</a></li>
+              <li><a href="local-designer.html">Local Designer</a></li>
+              <li><a href="tameshigiri.html">TAMeshigiri</a></li>
+              <li><a href="simple-hue-mcp.html">Simple Hue MCP</a></li>
+            </ul>
+          </div>
+          <div class="footer-group">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="https://github.com/lcalmejane/aikido">Documentation</a></li>
+              <li><a href="https://github.com/lcalmejane/kimono-mcp-server/blob/main/benchmarks/results/current.md">Kimono RAG MCP benchmarks</a></li>
+              <li><a href="technical-friends.html">Technical friends</a></li>
+              <li><a href="legal.html">Legal notice</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <a href="https://github.com/lcalmejane/aikido/blob/main/LICENSE">Method licensed under MIT</a>
+        <nav class="footer-languages" aria-label="Language">
+          <a href="simple-hue-mcp.html" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="fr/simple-hue-mcp.html" hreflang="fr" lang="fr">Français</a>
+        </nav>
+      </div>
+      <p class="footer-driven">Driven by the AI-KIDO method · <a href="https://github.com/lcalmejane/aikido" lang="en">AI-KIDO: The Self-Forged Engine</a></p>
+    </div>
+  </footer>
+</body>
+</html>

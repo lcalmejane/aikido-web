@@ -1,5 +1,5 @@
 // Schémas SVG générés à partir de content/news/diagrams/<id>.json (textes EN/FR dans le JSON).
-// Types : flow, cycle, layers, hub, funnel, versus, tree, timeline, bars (statistique), pyramid (hiérarchique), quadrant (deux axes).
+// Types : flow, cycle, layers, hub, funnel, versus, tree, timeline, bars (statistique), pyramid (hiérarchique), quadrant (deux axes), light (lumière dans le temps).
 // Statiques par défaut ; `"animate": true` fait circuler les flèches des types de flux (FLOW_TYPES) uniquement.
 import { esc, wrapText } from './util.mjs';
 import { W, tx, box, arrowDown, wrap, centerText } from './dg-kit.mjs';
@@ -213,7 +213,34 @@ function quadrant(d, lang) {
   return { h: y + 2, inner: out.join('') };
 }
 
-const TYPES = { flow, cycle, fork, layers, hub, funnel, versus, tree, timeline, bars, pyramid, quadrant };
+/** Couleur à la position t (0 à 1) d'un dégradé de couleurs #rrggbb. */
+function colorAt(colors, t) {
+  const p = Math.min(1, Math.max(0, t)) * (colors.length - 1); const k = Math.min(Math.floor(p), colors.length - 2);
+  const rgb = (c) => [1, 3, 5].map((j) => parseInt(c.slice(j, j + 2), 16)); const b = rgb(colors[k + 1]);
+  return `#${rgb(colors[k]).map((v, j) => Math.round(v + (b[j] - v) * (p - k)).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** Lumière d'une lampe dans le temps, une bande par nœud : stops [[position %, couleur]…], ou levels [0..1…] colorés selon colors. ticks : [[position %, texte]…]. */
+function light(d, lang) {
+  const X = 16; const BW = 328; const H = 30; const out = []; let y = 14;
+  d.nodes.forEach((n, i) => {
+    out.push(`<text class="dg-t dg-b" x="${X}" y="${y + 12}">${esc(tx(n.label, lang))}</text>`); y += 18;
+    if (n.note) { const nl = wrapText(tx(n.note, lang), 54); nl.forEach((l, k) => out.push(`<text class="dg-s" x="${X}" y="${y + 11 + k * 15}">${esc(l)}</text>`)); y += nl.length * 15 + 5; }
+    if (n.levels) {
+      const step = BW / n.levels.length;
+      n.levels.forEach((v, k) => { const h = Math.max(3, Math.round(v * H)); out.push(`<rect x="${(X + k * step).toFixed(1)}" y="${y + H - h}" width="${(step - 2).toFixed(1)}" height="${h}" rx="2" fill="${colorAt(n.colors, v)}"/>`); });
+    } else {
+      const id = `dg-${d.id}-${lang}-${i}`;
+      out.push(`<defs><linearGradient id="${id}">${n.stops.map(([at, c]) => `<stop offset="${at}%" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect x="${X}" y="${y}" width="${BW}" height="${H}" rx="8" fill="url(#${id})"/>`);
+    }
+    y += H;
+    if (n.ticks) { n.ticks.forEach(([at, t]) => out.push(`<text class="dg-s" x="${(X + (at * BW) / 100).toFixed(1)}" y="${y + 14}">${esc(t)}</text>`)); y += 16; }
+    y += 18;
+  });
+  return { h: y - 4, inner: out.join('') };
+}
+
+const TYPES = { flow, cycle, fork, layers, hub, funnel, versus, tree, timeline, bars, pyramid, quadrant, light };
 export const DIAGRAM_TYPES = Object.keys(TYPES);
 /** Types qui montrent un flux : les seuls pour lesquels `animate: true` a un sens. */
 export const FLOW_TYPES = ['flow', 'cycle', 'fork', 'funnel', 'tree', 'timeline'];

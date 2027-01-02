@@ -1,0 +1,300 @@
+{
+  "slug": "simple-hue-mcp",
+  "nature": "presentation",
+  "domains": [
+    "development"
+  ],
+  "date": "2027-01-02",
+  "tag": {
+    "en": "Tools",
+    "fr": "Outils"
+  },
+  "image": "hero-simple-hue-mcp",
+  "layout": "affiche",
+  "en": {
+    "title": "Film night: nobody gets up for the lights",
+    "summary": "After training, one sentence dims the living room. The AI-KIDO team shares Simple Hue MCP, the small lamp server it wrote for its own tests, under the MIT licence.",
+    "body": [
+      "<p>Friday evening, after training. The sofa is full, the popcorn goes round, the film is about to start, and the kitchen light is still on. Usually someone sighs and gets up. Tonight, someone just says it.</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Film night: turn the kitchen off and give the living room a cinema mood."
+          },
+          {
+            "role": "assistant",
+            "text": "The kitchen is off, and the living room's sofa and floor lamps are now a dim midnight blue at 15%. If you'd like a warm glow instead, or want everything back as it was after the film, just say so. Enjoy the movie!"
+          },
+          {
+            "role": "you",
+            "text": "The film is over, put everything back as it was."
+          },
+          {
+            "role": "assistant",
+            "text": "Everything is back as it was: the kitchen worktop is on at 100%, and in the living room the sofa lamp is at 80% and the floor lamp at 70%, all in warm white."
+          }
+        ]
+      },
+      "<p>The conversation is real; the home is a demonstration, with made-up lamps. The assistant is Claude Code, and it talks to {ref:1|Simple Hue MCP}, a small server for Philips Hue lamps. The server speaks {ref:2|MCP}, the open protocol that connects AI assistants to other systems. The AI-KIDO team wrote it for its own tests, and is happy to share it today under the MIT licence.</p>",
+      {
+        "h2": "From the sentence to the lamp"
+      },
+      "<p>The assistant sends the whole plan at once: turn the kitchen off, give the living room the cinema mood. The server finds the lamps behind those names and checks every value. Only then does it act, and it remembers how things were before.</p>",
+      "<p>What if the assistant gets a name wrong? We tried, by asking for a living room called “Salone”. No lamp moved, not even the kitchen, whose name was right. The server answered that nothing had changed, that nothing was called “Salone”, and listed the names it knows. The assistant only has to correct itself.</p>",
+      {
+        "h2": "Twelve moods, ready to name"
+      },
+      "<p>Cinema is one of twelve ambiances the server already knows. Concentrate lights the desk in bright, neutral white. Cocooning drops to 35% in a very warm white. Nightlight leaves 5%, enough to cross the hallway.</p>",
+      {
+        "figure": "simple-hue-ambiances",
+        "caption": "The twelve ambiances and their brightness; warm and cool white keep the one you had. Illustration: a single image of our site, its light recalculated for each ambiance."
+      },
+      {
+        "h2": "A light that moves"
+      },
+      "<p>A mood can come alive, too. Ask for a slow sunrise, or a pulse in time with a song: the assistant composes the steps, and the server plays them in the background while you carry on. For a bedtime story, each colour can arrive at its moment, with a flash of lightning when the storm breaks.</p>",
+      {
+        "diagram": "simple-hue-light-moves",
+        "caption": "Each strip shows a lamp over time, from left to right. When an animation ends, Bluetooth lamps return to the light they had."
+      },
+      "<p>The instructions given to the assistant forbid more than three flashes per second. That is the threshold of the {ref:3|W3C accessibility guidelines} for web pages, set for people sensitive to flashes.</p>",
+      {
+        "h2": "Keep the light you like"
+      },
+      "<p>Start from an ambiance and adjust it: “cocooning, a little brighter near the armchair”. When the light is right, ask to keep it under a name, and one sentence brings it back. Call your scene “cinema”, and it takes the place of the ready-made ambiance in that room.</p>",
+      {
+        "diagram": "simple-hue-saved-lights",
+        "caption": "Scenes and animations are kept by name. The light before and named states need Bluetooth bulbs; with a Hue bridge, scenes do that job."
+      },
+      {
+        "h2": "Why lamps, when you build tools for agents?"
+      },
+      "<p>Because we needed something real to command. An agent can write that everything is done; a lamp is on or off, and the whole room sees it. TAMeshigiri, our test bench, therefore replays the film night. It calls the same tools as the assistant, reads the lamps after each step and checks four things: the sofa drops to 15%, the bedroom does not move, the kitchen goes dark, and the sofa is back at 80% at the end.</p>",
+      {
+        "figure": "simple-hue-tam-film",
+        "caption": "The film night played by TAMeshigiri: four checks, and two requirements written in plain words. Demonstration project, with made-up lamps."
+      },
+      "<p>On real lamps, it is the most pleasant of our tests: when it passes, the room changes mood. TAM can also <a href=\"news/tameshigiri-040.html\">measure the light in the room</a> when a lamp claims to be on.</p>",
+      {
+        "h2": "Small comforts for practitioners"
+      },
+      "<p>A tool made for tests can make an evening nicer too. Here is what we would ask before adopting it.</p>",
+      {
+        "faq": [
+          {
+            "q": "Do I need a Hue bridge?",
+            "a": "<p>No. Hue bulbs with Bluetooth are enough, within range of the computer. If you have a bridge, the server goes through it; you then recall a saved scene, because “put everything back as it was” only works over Bluetooth.</p>"
+          },
+          {
+            "q": "Can it find the right light for reading?",
+            "a": "<p>With an X-Rite or Calibrite probe and the ArgyllCMS software, the server measures the light in the room and adjusts the lamps, to 300 lux at 4000 K for example.</p>"
+          },
+          {
+            "q": "Who can command my lamps?",
+            "a": "<p>The server runs on your computer and asks each assistant for a token. The assistant sends typed actions, such as “turn off” or “ambiance”, never code to run.</p>"
+          },
+          {
+            "q": "Which language does it speak?",
+            "a": "<p>Its messages, its skill and its documentation are in French. Your assistant answers in your language.</p>"
+          }
+        ]
+      },
+      {
+        "h2": "Take it home"
+      },
+      "<p>There is no app to open and no button to click. Simple Hue MCP is a server for assistants, so your command-line assistant is also your guide. Open Claude Code, Codex, Antigravity CLI or opencode and ask:</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Install the MCP server https://github.com/lcalmejane/simple-hue-mcp by following its README: clone it, prepare it with uv, start it over HTTP, then declare it for yourself with its install command. Explain each step before you run it."
+          },
+          {
+            "role": "you",
+            "text": "Find my lamps."
+          }
+        ]
+      },
+      "<p>The second sentence goes into a new session, once the server is declared. The assistant looks for the Bluetooth bulbs nearby, or pairs your Hue bridge, and tells you what to do at each step. You need Python 3.11 or later, uv and a few Hue lamps.</p>",
+      "<p>The <a href=\"simple-hue-mcp.html\">Simple Hue MCP page</a> lists the commands behind these steps. Take it, adapt it, improve it: the MIT licence is there for that. Thank you to Thomas Rohde, whose {ref:4|hue-mcp} inspired this project, and to the authors of {ref:5|HueBLE} and {ref:6|aiohue}, which carry every order to the lamps. Simple Hue MCP is an independent project, not affiliated with Signify or Philips Hue.</p>",
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "simple-hue-mcp",
+            "url": "https://github.com/lcalmejane/simple-hue-mcp"
+          },
+          {
+            "publisher": "Model Context Protocol",
+            "title": "What is the Model Context Protocol (MCP)?",
+            "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+          },
+          {
+            "publisher": "W3C",
+            "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
+            "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+          },
+          {
+            "publisher": "Thomas Rohde",
+            "title": "hue-mcp",
+            "url": "https://github.com/thomasrohde/hue-mcp"
+          },
+          {
+            "publisher": "flip-dots",
+            "title": "HueBLE",
+            "url": "https://github.com/flip-dots/HueBLE"
+          },
+          {
+            "publisher": "Home Assistant Libraries",
+            "title": "aiohue",
+            "url": "https://github.com/home-assistant-libs/aiohue"
+          }
+        ]
+      }
+    ]
+  },
+  "fr": {
+    "title": "Soirée film : personne ne se lève pour la lumière",
+    "summary": "Après l’entraînement, une phrase suffit pour tamiser le salon. L’équipe AI-KIDO partage sous licence MIT Simple Hue MCP, le petit serveur de lampes écrit pour ses propres tests.",
+    "body": [
+      "<p>Vendredi soir, après l’entraînement. Le canapé est plein, le pop-corn circule, le film va commencer, et la cuisine est restée allumée. D’habitude, quelqu’un soupire et se lève. Ce soir, il suffit de le dire.</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "On regarde un film ce soir : éteins la cuisine et mets le salon en ambiance cinéma."
+          },
+          {
+            "role": "assistant",
+            "text": "C'est prêt : la cuisine est éteinte, et le canapé et le lampadaire du salon sont en ambiance cinéma, un bleu tamisé à 15 %.\n\nSi c'est trop sombre ou trop bleu, dites-le-moi et j'ajuste. Je peux aussi tout remettre comme avant après le film. Bonne séance !"
+          },
+          {
+            "role": "you",
+            "text": "Le film est fini, remets comme avant."
+          },
+          {
+            "role": "assistant",
+            "text": "Tout est revenu comme avant le film, en blanc chaud : le canapé à 80 %, le lampadaire à 70 %, et le plan de travail de la cuisine rallumé à 100 %."
+          }
+        ]
+      },
+      "<p>La conversation est réelle ; la maison est une démonstration, avec des lampes fictives. L’assistant est Claude Code, et il s’adresse à {ref:1|Simple Hue MCP}, un petit serveur pour les lampes Philips Hue. Ce serveur parle {ref:2|MCP}, le protocole ouvert qui relie les assistants IA à d’autres systèmes. L’équipe AI-KIDO l’a écrit pour ses propres tests, et elle est contente de le partager aujourd’hui sous licence MIT.</p>",
+      {
+        "h2": "De la phrase à la lampe"
+      },
+      "<p>L’assistant envoie tout le plan d’un coup : éteindre la cuisine, mettre le salon en ambiance cinéma. Le serveur retrouve les lampes derrière ces noms et vérifie chaque valeur. Ensuite seulement, il agit, en gardant en mémoire l’état d’avant.</p>",
+      "<p>Et si l’assistant se trompe de nom ? Nous avons essayé, en demandant un salon appelé « Salone ». Aucune lampe n’a bougé, pas même la cuisine, dont le nom était juste. Le serveur a répondu que rien n’avait changé, que rien ne s’appelait « Salone », et il a donné les noms qu’il connaît. L’assistant n’a plus qu’à se corriger.</p>",
+      {
+        "h2": "Douze ambiances, prêtes à l’emploi"
+      },
+      "<p>Cinéma est l’une des douze ambiances que le serveur connaît déjà. Concentration éclaire le bureau d’un blanc neutre et vif. Cocooning descend à 35 %, dans un blanc très chaud. Veilleuse laisse 5 %, assez pour traverser le couloir.</p>",
+      {
+        "figure": "simple-hue-ambiances",
+        "caption": "Les douze ambiances et leur luminosité ; les blancs chaud et froid gardent celle en place. Illustration : une seule image de notre site, dont la lumière est recalculée pour chaque ambiance."
+      },
+      {
+        "h2": "Une lumière qui bouge"
+      },
+      "<p>Une ambiance peut aussi prendre vie. Demandez un lent lever de soleil, ou une pulsation au rythme d’un morceau : l’assistant compose les étapes, et le serveur les joue en arrière-plan pendant que vous faites autre chose. Pour une histoire du soir, chaque couleur peut arriver à son moment, avec un éclair quand l’orage éclate.</p>",
+      {
+        "diagram": "simple-hue-light-moves",
+        "caption": "Chaque bande montre une lampe dans le temps, de gauche à droite. À la fin d’une animation, les lampes Bluetooth retrouvent la lumière d’avant."
+      },
+      "<p>Les consignes données à l’assistant interdisent plus de trois flashs par seconde. C’est le seuil des {ref:3|règles d’accessibilité du W3C} pour les pages web, fixé pour les personnes sensibles aux flashs.</p>",
+      {
+        "h2": "Gardez la lumière qui vous plaît"
+      },
+      "<p>Partez d’une ambiance et ajustez-la : « cocooning, un peu plus clair près du fauteuil ». Quand la lumière est bonne, demandez de la garder sous un nom, et une phrase la fait revenir. Appelez votre scène « cinéma », et elle prend la place de l’ambiance toute prête dans cette pièce.</p>",
+      {
+        "diagram": "simple-hue-saved-lights",
+        "caption": "Scènes et animations se gardent par leur nom. La lumière d’avant et les états nommés demandent des ampoules Bluetooth ; avec un pont Hue, les scènes font ce travail."
+      },
+      {
+        "h2": "Pourquoi des lampes, quand on fabrique des outils pour agents ?"
+      },
+      "<p>Parce qu’il nous fallait quelque chose de réel à commander. Un agent peut écrire que tout est fait ; une lampe est allumée ou éteinte, et toute la pièce le voit. TAMeshigiri, notre banc de test, rejoue donc la soirée film. Il appelle les mêmes outils que l’assistant, relit les lampes après chaque étape et contrôle quatre choses : le canapé descend à 15 %, la chambre ne bouge pas, la cuisine s’éteint, et le canapé est revenu à 80 % à la fin.</p>",
+      {
+        "figure": "simple-hue-tam-film",
+        "caption": "La soirée film jouée par TAMeshigiri : quatre contrôles, et deux exigences écrites avec des mots de tous les jours. Projet de démonstration, avec des lampes fictives."
+      },
+      "<p>Sur de vraies lampes, c’est le plus agréable de nos tests : quand il réussit, la pièce change d’ambiance. TAM sait aussi <a href=\"news/tameshigiri-040.html\">mesurer la lumière de la pièce</a> quand une lampe se dit allumée.</p>",
+      {
+        "h2": "Du confort pour les pratiquants"
+      },
+      "<p>Un outil fait pour les tests peut aussi rendre une soirée plus douce. Voici ce que nous demanderions avant de l’adopter.</p>",
+      {
+        "faq": [
+          {
+            "q": "Faut-il un pont Hue ?",
+            "a": "<p>Non. Des ampoules Hue avec Bluetooth suffisent, à portée de l’ordinateur. Si vous avez un pont, le serveur passe par lui ; vous rappelez alors une scène enregistrée, car « remets comme avant » ne fonctionne qu’en Bluetooth.</p>"
+          },
+          {
+            "q": "Sait-il trouver la bonne lumière pour lire ?",
+            "a": "<p>Avec une sonde X-Rite ou Calibrite et le logiciel ArgyllCMS, le serveur mesure la lumière de la pièce et ajuste les lampes, à 300 lux et 4000 K par exemple.</p>"
+          },
+          {
+            "q": "Qui peut commander mes lampes ?",
+            "a": "<p>Le serveur tourne sur votre ordinateur et demande un jeton à chaque assistant. L’assistant envoie des actions typées, comme « éteindre » ou « ambiance », jamais du code à exécuter.</p>"
+          },
+          {
+            "q": "Quelle langue parle-t-il ?",
+            "a": "<p>Ses messages, son skill et sa documentation sont en français. Votre assistant répond dans votre langue.</p>"
+          }
+        ]
+      },
+      {
+        "h2": "Emportez-le chez vous"
+      },
+      "<p>Il n’y a pas d’application à ouvrir, ni de bouton à cliquer. Simple Hue MCP est un serveur pour assistants : votre assistant en ligne de commande est donc aussi votre guide. Ouvrez Claude Code, Codex, Antigravity CLI ou opencode, et demandez-lui :</p>",
+      {
+        "chat": [
+          {
+            "role": "you",
+            "text": "Installe le serveur MCP https://github.com/lcalmejane/simple-hue-mcp en suivant son README : clone-le, prépare-le avec uv, démarre-le en HTTP, puis déclare-le pour toi avec sa commande install. Explique-moi chaque étape avant de la lancer."
+          },
+          {
+            "role": "you",
+            "text": "Trouve mes lampes."
+          }
+        ]
+      },
+      "<p>La seconde phrase se dit dans une nouvelle session, une fois le serveur déclaré. L’assistant cherche les ampoules Bluetooth proches, ou appaire votre pont Hue, et vous dit quoi faire à chaque étape. Il faut Python 3.11 ou plus, uv et quelques lampes Hue.</p>",
+      "<p>La <a href=\"simple-hue-mcp.html\">page Simple Hue MCP</a> donne les commandes derrière ces étapes. Prenez-le, adaptez-le, améliorez-le : la licence MIT est là pour cela. Merci à Thomas Rohde, dont {ref:4|hue-mcp} a inspiré ce projet, et aux auteurs de {ref:5|HueBLE} et d’{ref:6|aiohue}, qui portent chaque ordre jusqu’aux lampes. Simple Hue MCP est un projet indépendant, sans lien avec Signify ni Philips Hue.</p>",
+      {
+        "references": [
+          {
+            "publisher": "AI-KIDO",
+            "title": "simple-hue-mcp",
+            "url": "https://github.com/lcalmejane/simple-hue-mcp"
+          },
+          {
+            "publisher": "Model Context Protocol",
+            "title": "What is the Model Context Protocol (MCP)?",
+            "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+          },
+          {
+            "publisher": "W3C",
+            "title": "Understanding Success Criterion 2.3.1: Three Flashes or Below Threshold",
+            "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+          },
+          {
+            "publisher": "Thomas Rohde",
+            "title": "hue-mcp",
+            "url": "https://github.com/thomasrohde/hue-mcp"
+          },
+          {
+            "publisher": "flip-dots",
+            "title": "HueBLE",
+            "url": "https://github.com/flip-dots/HueBLE"
+          },
+          {
+            "publisher": "Home Assistant Libraries",
+            "title": "aiohue",
+            "url": "https://github.com/home-assistant-libs/aiohue"
+          }
+        ]
+      }
+    ]
+  }
+}

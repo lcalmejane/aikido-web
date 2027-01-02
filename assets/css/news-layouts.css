@@ -167,7 +167,7 @@
 
 /* Options de mise en page éditoriales (références : eesel.ai, fidesio.com) */
 .news-article.title-caps .article-head h1 { text-transform: uppercase; letter-spacing: -.01em; line-height: 1.04; }
-.news-article.title-huge .article-head h1 { text-transform: uppercase; font-size: clamp(2.1rem, 7.2vw, 4.4rem); line-height: .98; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.news-article.title-huge .article-head h1 { text-transform: uppercase; font-size: clamp(2.1rem, 7.2vw, 4.4rem); line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .news-article.meta-mono .news-meta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; gap: 18px; }
 .news-article .news-meta .read { color: var(--muted); }
 .news-article .news-meta.byline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .92rem; color: var(--muted); }

@@ -57,6 +57,10 @@ function diagramErrors(diagrams) {
     if (d.type === 'bars') (d.nodes || []).forEach((n, i) => { if (!(Number(n?.value) > 0)) errors.push(`${at}: barre ${i} sans value numérique positive`); });
     if (d.type === 'hub' && !d.center) errors.push(`${at}: center requis`);
     if (d.type === 'fork' && (d.nodes?.length < 4 || d.nodes?.length > 5 || !Array.isArray(d.nodes))) errors.push(`${at}: fork requiert un début, 2 ou 3 branches et une fin`);
+    if (d.type === 'light') {
+      const hex = (c) => /^#[0-9a-f]{6}$/.test(c);
+      (d.nodes || []).forEach((n, i) => { if (!(n?.levels ? n.levels.length > 1 && n.colors?.length > 1 && n.colors.every(hex) : n?.stops?.length > 1 && n.stops.every(([at, c]) => at >= 0 && at <= 100 && hex(c)))) errors.push(`${at}: nœud ${i} requiert stops [[position %, #rrggbb]…] ou levels et colors`); });
+    }
     if (d.type === 'versus' && !(d.left?.items?.length && d.right?.items?.length)) errors.push(`${at}: left.items et right.items requis`);
     if (d.type === 'quadrant') {
       for (const [ax, ks] of [['x', ['left', 'right']], ['y', ['top', 'bottom']]]) for (const k of ks) if (!bi(d.axes?.[ax]?.[k])) errors.push(`${at}: axes.${ax}.${k} EN/FR requis`);

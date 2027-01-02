@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "id": "simple-hue-light-moves",
+  "type": "light",
+  "title": {
+    "en": "Five ways to make a light move",
+    "fr": "Cinq façons de faire vivre la lumière"
+  },
+  "desc": {
+    "en": "Five strips of light over time. The bulb's own effect flickers like a candle. A fade goes from night blue to warm white, like a sunrise. A pulse lights up on each beat. A timed story changes colour at 0:12, 0:26 and 0:40, with a flash of lightning. The last strip rises and falls with a sound.",
+    "fr": "Cinq bandes de lumière dans le temps. L’effet de l’ampoule vacille comme une bougie. Un fondu va du bleu nuit au blanc chaud, comme un lever de soleil. Une pulsation s’allume à chaque temps. Un récit minuté change de couleur à 0:12, 0:26 et 0:40, avec un éclair. La dernière bande monte et descend avec un son."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "The bulb’s own effect",
+        "fr": "L’effet de l’ampoule"
+      },
+      "note": {
+        "en": "candle, sparkle, prism, depending on the bulb",
+        "fr": "bougie, scintillement, prisme, selon l’ampoule"
+      },
+      "stops": [
+        [
+          0,
+          "#ffb45a"
+        ],
+        [
+          9,
+          "#e8862f"
+        ],
+        [
+          16,
+          "#ffc774"
+        ],
+        [
+          27,
+          "#d9742a"
+        ],
+        [
+          36,
+          "#ffb45a"
+        ],
+        [
+          44,
+          "#f09a3e"
+        ],
+        [
+          52,
+          "#ffd08a"
+        ],
+        [
+          61,
+          "#d9742a"
+        ],
+        [
+          70,
+          "#ffbe66"
+        ],
+        [
+          80,
+          "#e8862f"
+        ],
+        [
+          90,
+          "#ffc774"
+        ],
+        [
+          100,
+          "#f09a3e"
+        ]
+      ]
+    },
+    {
+      "label": {
+        "en": "A fade",
+        "fr": "Un fondu"
+      },
+      "note": {
+        "en": "a sunrise, as slow as you like",
+        "fr": "un lever de soleil, aussi lent que vous voulez"
+      },
+      "stops": [
+        [
+          0,
+          "#0b1030"
+        ],
+        [
+          25,
+          "#3a1d4f"
+        ],
+        [
+          45,
+          "#b0362f"
+        ],
+        [
+          65,
+          "#f07a2c"
+        ],
+        [
+          85,
+          "#ffc46b"
+        ],
+        [
+          100,
+          "#fff1d6"
+        ]
+      ]
+    },
+    {
+      "label": {
+        "en": "A pulse on the beat",
+        "fr": "Une pulsation en rythme"
+      },
+      "note": {
+        "en": "you give the tempo, the server keeps it",
+        "fr": "vous donnez le tempo, le serveur le tient"
+      },
+      "stops": [
+        [
+          0,
+          "#ff2fb2"
+        ],
+        [
+          4,
+          "#ff2fb2"
+        ],
+        [
+          15,
+          "#3a0d2c"
+        ],
+        [
+          25,
+          "#3a0d2c"
+        ],
+        [
+          25,
+          "#ff2fb2"
+        ],
+        [
+          29,
+          "#ff2fb2"
+        ],
+        [
+          40,
+          "#3a0d2c"
+        ],
+        [
+          50,
+          "#3a0d2c"
+        ],
+        [
+          50,
+          "#ff2fb2"
+        ],
+        [
+          54,
+          "#ff2fb2"
+        ],
+        [
+          65,
+          "#3a0d2c"
+        ],
+        [
+          75,
+          "#3a0d2c"
+        ],
+        [
+          75,
+          "#ff2fb2"
+        ],
+        [
+          79,
+          "#ff2fb2"
+        ],
+        [
+          90,
+          "#3a0d2c"
+        ],
+        [
+          100,
+          "#3a0d2c"
+        ]
+      ]
+    },
+    {
+      "label": {
+        "en": "A timed story",
+        "fr": "Un récit minuté"
+      },
+      "note": {
+        "en": "each colour lands at its moment",
+        "fr": "chaque couleur arrive à son moment"
+      },
+      "stops": [
+        [
+          0,
+          "#c9772e"
+        ],
+        [
+          22,
+          "#c9772e"
+        ],
+        [
+          22,
+          "#1c3f8f"
+        ],
+        [
+          48,
+          "#1c3f8f"
+        ],
+        [
+          48,
+          "#eaf2ff"
+        ],
+        [
+          51,
+          "#eaf2ff"
+        ],
+        [
+          51,
+          "#14244f"
+        ],
+        [
+          74,
+          "#14244f"
+        ],
+        [
+          74,
+          "#f2a545"
+        ],
+        [
+          100,
+          "#f2a545"
+        ]
+      ],
+      "ticks": [
+        [
+          0,
+          "0:00"
+        ],
+        [
+          22,
+          "0:12"
+        ],
+        [
+          48,
+          "0:26"
+        ],
+        [
+          74,
+          "0:40"
+        ]
+      ]
+    },
+    {
+      "label": {
+        "en": "A sound to follow",
+        "fr": "Un son à suivre"
+      },
+      "note": {
+        "en": "brightness and colour follow a voice, live",
+        "fr": "luminosité et couleur suivent une voix, en direct"
+      },
+      "colors": [
+        "#2a3f9e",
+        "#8a4fc9",
+        "#ffb45a"
+      ],
+      "levels": [
+        0.12,
+        0.46,
+        0.73,
+        0.78,
+        0.56,
+        0.15,
+        0.53,
+        0.82,
+        0.83,
+        0.58,
+        0.18,
+        0.2,
+        0.25,
+        0.24,
+        0.42,
+        0.17,
+        0.3,
+        0.51,
+        0.62,
+        0.52,
+        0.22,
+        0.41,
+        0.74,
+        0.85,
+        0.67,
+        0.27,
+        0.19,
+        0.27,
+        0.81,
+        0.62,
+        0.27,
+        0.32,
+        0.52,
+        0.53,
+        0.39,
+        0.24
+      ]
+    }
+  ]
+}

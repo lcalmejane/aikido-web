@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "simple-hue-saved-lights",
+  "type": "layers",
+  "title": {
+    "en": "What the server keeps, and the sentence that calls it back",
+    "fr": "Ce que le serveur garde, et la phrase qui le rappelle"
+  },
+  "desc": {
+    "en": "Four things the server keeps, each with the sentence that calls it back. The light before, kept by itself: put everything back as it was. A scene, a room as you like it: give me the reading evening. An animation, its steps and its tempo: play the sunrise. A named state, effect included: go back to before the story.",
+    "fr": "Quatre choses que le serveur garde, chacune avec la phrase qui la rappelle. La lumière d’avant, gardée toute seule : remets comme avant. Une scène, une pièce à votre goût : mets la soirée lecture. Une animation, ses étapes et son tempo : joue le lever de soleil. Un état nommé, effet compris : reviens à avant l’histoire."
+  },
+  "nodes": [
+    {
+      "label": {
+        "en": "The light before, kept by itself",
+        "fr": "La lumière d’avant, gardée toute seule"
+      },
+      "note": {
+        "en": "“Put everything back as it was.”",
+        "fr": "« Remets comme avant. »"
+      }
+    },
+    {
+      "label": {
+        "en": "A scene: a room as you like it",
+        "fr": "Une scène : une pièce à votre goût"
+      },
+      "note": {
+        "en": "“Give me the reading evening.”",
+        "fr": "« Mets la soirée lecture. »"
+      }
+    },
+    {
+      "label": {
+        "en": "An animation: its steps and its tempo",
+        "fr": "Une animation : ses étapes, son tempo"
+      },
+      "note": {
+        "en": "“Play the sunrise.”",
+        "fr": "« Joue le lever de soleil. »"
+      }
+    },
+    {
+      "label": {
+        "en": "A named state, effect included",
+        "fr": "Un état nommé, effet compris"
+      },
+      "note": {
+        "en": "“Go back to before the story.”",
+        "fr": "« Reviens à avant l’histoire. »"
+      }
+    }
+  ]
+}

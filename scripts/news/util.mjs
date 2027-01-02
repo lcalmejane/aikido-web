@@ -35,7 +35,7 @@ export const assetSrc = (asset, lang) => (typeof asset.src === 'string' ? asset.
 export function wrapText(text, max) {
   const lines = [];
   let cur = '';
-  for (const w of String(text).split(/\s+/)) {
+  for (const w of String(text).split(/[ \t\n]+/)) {
     if (cur && (cur + ' ' + w).length > max) { lines.push(cur); cur = w; } else cur = cur ? `${cur} ${w}` : w;
   }
   if (cur) lines.push(cur);

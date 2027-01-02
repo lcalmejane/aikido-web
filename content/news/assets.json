@@ -480,6 +480,39 @@
         "en": "TAMeshigiri evolution charts for the large project: one point per run for each indicator, one colour per variant, from tasks fully passed to agents launched together",
         "fr": "Graphiques d’évolution TAMeshigiri du grand projet : un point par exécution pour chaque indicateur, une couleur par variante, des tâches entièrement réussies aux agents lancés ensemble"
       }
+    },
+    "hero-simple-hue-mcp": {
+      "src": "assets/images/news/simple-hue-mcp-film.webp",
+      "width": 960,
+      "height": 576,
+      "alt": {
+        "en": "Three friends in keikogi laugh on a sofa with bowls of popcorn; an amber lamp glows on the left and a tall midnight blue lamp on the right",
+        "fr": "Trois amis en keikogi rient sur un canapé avec des bols de pop-corn ; une lampe ambrée éclaire la gauche, un grand lampadaire bleu nuit la droite"
+      }
+    },
+    "simple-hue-ambiances": {
+      "src": {
+        "en": "assets/images/news/simple-hue-ambiances-en.webp",
+        "fr": "assets/images/news/simple-hue-ambiances-fr.webp"
+      },
+      "width": 1200,
+      "height": 757,
+      "alt": {
+        "en": "The same garden lantern in twelve lights: concentrate 100%, warm white, cool white, cocooning 35%, nightlight 5%, cinema 15%, romantic 30%, candle 40%, fireplace 55%, underwater 60%, cosmos 40%, enchant 50%",
+        "fr": "La même lanterne de jardin sous douze lumières : concentration 100 %, blanc chaud, blanc froid, cocooning 35 %, veilleuse 5 %, cinéma 15 %, romantique 30 %, bougie 40 %, cheminée 55 %, sous l’eau 60 %, ciel étoilé 40 %, enchanté 50 %"
+      }
+    },
+    "simple-hue-tam-film": {
+      "src": {
+        "en": "assets/images/pages/hue/tam-film-en.webp",
+        "fr": "assets/images/pages/hue/tam-film-fr.webp"
+      },
+      "width": 1120,
+      "height": 842,
+      "alt": {
+        "en": "The film night run in TAMeshigiri: four checks out of four pass, the sofa at 15, the bedroom still at 40, the kitchen off, the sofa back at 80, and both requirements are verified",
+        "fr": "L’exécution de la soirée film dans TAMeshigiri : quatre contrôles sur quatre réussis, le canapé à 15, la chambre toujours à 40, la cuisine éteinte, le canapé revenu à 80, et les deux exigences vérifiées"
+      }
     }
   }
 }
